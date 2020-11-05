@@ -32,9 +32,9 @@ For this purpose, the `/src/main/resources/Configuration.json` file is used
 ## Functionalities
 - [ ] Links to separate pages, explain in detail how to run each
 * [[Scenarios|Running-Scenarios]]
-* Match-making
-* Node resource control
-* AdvantEDGE Integration
+* [[Match-making|Running-Match-making]]
+* [[Node resource control|Running-Node-Resource-Limit]]
+* [[AdvantEDGE Integration|Running-with-AdvantEDGE]]
 
 # Exiting
 - [ ] How to finish the execution
