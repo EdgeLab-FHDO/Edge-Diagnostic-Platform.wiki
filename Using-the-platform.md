@@ -31,7 +31,7 @@ For this purpose, the `/src/main/resources/Configuration.json` file is used
 - [ ] Show and explain current config file
 ## Functionalities
 - [ ] Links to separate pages, explain in detail how to run each
-* [[Scenarios|Running\Running-Scenarios]]
+* [[Scenarios|Running-Scenarios]]
 * Match-making
 * Node resource control
 * AdvantEDGE Integration
