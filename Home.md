@@ -1,1 +1,1 @@
-Welcome to the Edge-Diagnostic-Platform wiki!
+The Edge Diagnostic Platform and in concrete, its Infrastructure Manager, is software developed to facilitate Edge infrastructural analysis as well as event management, node assignment and resource control in Edge based deployments.
