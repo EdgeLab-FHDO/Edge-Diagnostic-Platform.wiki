@@ -1,4 +1,6 @@
-The Edge Diagnostic Platform and in concrete, its Infrastructure Manager, is software developed to facilitate Edge infrastructural analysis as well as event management, node assignment and resource control in Edge based deployments.
+# About
+
+The Edge Diagnostic Platform and in concrete, its Infrastructure Manager, is a tool developed to facilitate Edge infrastructural analysis as well as event management, node assignment and resource control in Edge based deployments.
 
 The diagram below, shows the relationship between the platform and external agents in a detailed way:
 
@@ -28,4 +30,17 @@ The platform is a work in progress, therefore not all the functionalities shown 
 - Control node resources (Limit CPU utilization)
 - Interact with AdvantEDGE (controller software that helps with deployment of edge applications in a simulated network environment) being able to create, deploy and terminate AdvantEDGE scenarios, as well as defining and updating network characteristics (latency, jitter, throughput and packet loss) for a given running scenario.
 
+# Get started
+
+## Basics
+
+In the [[Basics]] sections, key terms and concepts are explained. These are refered to in the whole documentation of the project and its importart to have a good grasp before using or developing in the system.
+
+## Users
+
+For detailed instructions on how to configure and use the platform, check out the [[Using-the-platform]] section.
+
+## Developers
+
+For contributing to the development of the platform, or to understand the implementation and how the platform works, check out the [[Sofware-Design-and-Development]] section.
 
