@@ -18,7 +18,7 @@ In concrete, the platform will provide:
 - Control of performance events (CPU load, GPU load, network traffic).
 - Scenario configuration and execution (Series of events of any type with guaranteed execution timing)
 - Limited support for applications that are not modified to work with this platform.
-- Compatibility with other infrastructure managers and platforms (e.g. AdvantEDGE) as well as with and virtualized hardware.
+- Compatibility with other infrastructure managers and platforms (e.g. [AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki)) as well as with real and virtualized hardware.
 - Easy-to-use GUI with live status and visualizations.
 - Template scenarios for common edge use cases (e.g. AR, automotive, drone, IoT).
 
@@ -28,7 +28,7 @@ The platform is a work in progress, therefore not all the functionalities shown 
 - Perform Matchmaking to allocate nodes to applications
 - Create, read, and execute series of events (Scenarios) with defined execution time for each event.
 - Control node resources (Limit CPU utilization)
-- Interact with AdvantEDGE (controller software that helps with deployment of edge applications in a simulated network environment) being able to create, deploy and terminate AdvantEDGE scenarios, as well as defining and updating network characteristics (latency, jitter, throughput and packet loss) for a given running scenario.
+- Interact with [AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki) (controller software that helps with deployment of edge applications in a simulated network environment) being able to create, deploy and terminate AdvantEDGE scenarios, as well as defining and updating network characteristics (latency, jitter, throughput and packet loss) for a given running scenario.
 
 # Get started
 
