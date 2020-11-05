@@ -2,7 +2,8 @@ The Edge Diagnostic Platform and in concrete, its Infrastructure Manager, is sof
 
 The diagram below, shows the relationship between the platform and external agents in a detailed way:
 
-[[img\context.png]]
+![Context Diagram](https://user-images.githubusercontent.com/64461123/98236161-30730600-1f63-11eb-9bbe-d9ebbb710f28.png)
+
 
 In general, the platform aims to act as an intermediary between client applications (both edge native and not) and an Edge infrastructure (real or virtualized) and facilitate the different operations needed for correct deployment, while also allowing to evaluate the current state of the infrastructure in terms of performance.
 
