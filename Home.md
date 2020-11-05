@@ -38,9 +38,9 @@ In the [[Basics]] sections, key terms and concepts are explained. These are refe
 
 ## Users
 
-For detailed instructions on how to configure and use the platform, check out the [[Using-the-platform]] section.
+For detailed instructions on how to configure and use the platform, check out the [[Using the platform|Using-the-platform]] section.
 
 ## Developers
 
-For contributing to the development of the platform, or to understand the implementation and how the platform works, check out the [[Sofware-Design-and-Development]] section.
+For contributing to the development of the platform, or to understand the implementation and how the platform works, check out the [[Sofware Design and Development|Sofware-Design-and-Development]] section.
 
