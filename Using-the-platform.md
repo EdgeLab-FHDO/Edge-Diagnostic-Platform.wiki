@@ -1,6 +1,6 @@
 # Installation
 
-There is no installation needed to run to the platform, because it is developed as a [Gradle]() project. 
+There is no installation needed to run to the platform, because it is developed as a [Gradle](https://docs.gradle.org/6.6/userguide/userguide.html) project. 
 
 This means the source code comes with a `gradlew` wrapper that runs gradle even if not installed in your system
 
@@ -31,7 +31,7 @@ In the `ioData` section, under `inputs`, the different inputs are defined. The b
   ```json
   {"type": "RestInput","name": "rest_in", "port":4567}
   ```
-  
+
 > Is important to mention that there always needs to be an input defined with `name : "console_in`. This is required by the platform to create the main thread and start working. Therefore, and to assure that commands can always be send from console, we recommend always having the following input defined:
   ```json
   {"type": "ConsoleInput","name": "console_in"}
