@@ -49,6 +49,9 @@ To define it:
 
 An input of this type, allows to use a [[Scenario|Scenario-Definition]] as an input for the system. This is useful for declaring the different connections for the different events of the scenario in a clear way. 
 
+An input of this type is required for executing:
+- Scenario Execution
+
 To define an input of this type:
 ```json
 {"type": "Scenario", "name" : $SCENARIO_NAME}
