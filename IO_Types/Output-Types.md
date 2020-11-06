@@ -66,8 +66,8 @@ In order to drive an output of this type, the following commands need to be used
 - `restOut limit $TAG $CPU_LIMIT $PERIOD_US`: Limits the CPU usage of a node. To do this, creates a REST resource, that is later consumed by the [[limit BASH script|Limit-Script]] running in the node.
     - `$TAG`: is the ID of the node to limit (ideally any running instance of an application should have the edge node name as part of the command that was used to start it)
 
-    - `$CPU_LIMIT`: Is the percentage of cores or cpus that the node will be limited too. E.g/ 0.5
-    
+    - `$CPU_LIMIT`: Is the percentage of cores or cpus that the node will be limited to. E.g/ 0.5
+
     - `$PERIOD_US`: Based on how the CPU bandwidth is [limited](https://www.kernel.org/doc/Documentation/scheduler/sched-bwc.txt), this parameter allows to set the period (in microseconds) in which the tasks of the node to be limited will be executed. The quota is then calculated automatically having the period and cpu%. **This is an optional parameter, if not set, it will be set to `100000` by default**
 
 
