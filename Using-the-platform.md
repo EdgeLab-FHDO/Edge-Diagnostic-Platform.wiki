@@ -19,6 +19,9 @@ Its also important to understand that the platform runs a different thread for e
 In order to specify all of this, the `/src/main/resources/Configuration.json` file is used in the following way:
 
 ## Inputs
+
+Inputs are command sources for the platform. Based on what is read on an input, the platform perform a specific action or activates a specific output. 
+
 In the `ioData` section, under `inputs`, the different inputs are defined. The basic definition of an input looks like:
 ```json
 {"type": "ConsoleInput","name": "console_in"}
@@ -38,9 +41,22 @@ In the `ioData` section, under `inputs`, the different inputs are defined. The b
   ```
 
 ## Outputs
-- [ ] Explain the output definition in the JSON
+
+Outputs are the platform's command targets. Based on readings from the inputs, or specific actions inside the program, the platform triggers the outputs to perform certain functionality or produce some resource.
+
+Also in the `ioData` section of the configuration file, under `outputs`, the output instances are defined. The format is the same as with the inputs:
+
+```json
+{"type": "ConsoleOutput","name": "console_out"}
+```
+- For the available output types, and their functionality, refer to the [[Output Types|Output-Types]] page.
+- As well as for the inputs, certain output types can include a port definition, for example:
+
+    ```json
+    {"type": "AdvantEdgeClient","name": "advant_e","port" : 10500}
+    ```
+
 - [ ] Explain each output
-- [ ] Section with available commands(?)
 ## Connections
 - [ ] Explain connection definition and meaning
 
