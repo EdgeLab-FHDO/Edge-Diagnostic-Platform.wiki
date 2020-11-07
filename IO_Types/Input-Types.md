@@ -25,6 +25,7 @@ This input type refers to the incomming REST requests and using it in the config
 
 An input of this type is required for executing:
 - Commands via REST requests
+- Registration of both applications and nodes to the platform
 - Match-making
 
 To define it:

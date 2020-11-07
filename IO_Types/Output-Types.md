@@ -128,12 +128,68 @@ In order to drive an output of this type, the following commands need to be used
 
 - `dispatcher stop`: Stops a running scenario, in the sense that all events that havent being executed yet, will not be executed ever. Cannot stop paused Scenarios
 
-
 # AdvantEDGE Client
+
+This type of output is used for interaction with [AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki).
+
+AdvantEDGE is a controller software that emulates an edge intrastructure and network environment and provides a platform to deploy and test Edge applications in the form of *AdvantEDGE Scenarios* while also allowing to simulate many constraints including network characteristics. For more information, refer to [AdvantEDGE Documentation](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts)
+
+It provides the following functionalities:
+- AdvantEDGE Scenario creation
+- AdvantEDGE Scenario deployment
+- AdvantEDGE Scenario termination
+- AdvantEDGE Scenario network characteristics definition (latency, jitter, throughput and packet loss)
+
+AdvantEDGE is a REST-ful service and thus, when deployed, exposes [REST APIs](https://github.com/InterDigitalInc/AdvantEDGE/wiki/API-Documentation) to allow external connection. The platform uses this API, which although by default  is exposed on port 80 & 443 of the node where AdvantEDGE is deployed, can be exposed in any port, therefore requiring a port definition in the configuration.
+
+To add it in the configuration file:
 ```json
 {"type": "AdvantEdgeClient","name": $NAME,"port" : $ADVANT_EDGE_API_PORT}
 ```
+## Commands
+
+In order to drive an output of this type, the following commands need to be used:
+
+- `advantEdge create $SCENARIO_NAME $SCENARIO_PATH`: Reads an AdvantEDGE Scenario from a JSON or YAML file located in `$PATH`. It then assigns it a `$SCENARIO_NAME` and sends it as a POST request to AdvantEDGE's API where the scenario is added to the platform scenario store.
+
+- `advantEdge deploy $SCENARIO_NAME`: Deploys an Scenario (that should be in the scenario store first). It does so by creating a sandbox in the AdvantEDGE environment and deploying the scenario inside. The sandbox's name is given by `sandbox_$SCENARIO_NAME`, so for a scenario called `dummy`, the sandbox name will be `sandbox_dummy`
+
+- `advantEdge terminate $SANDBOX_NAME` Terminates the scenario currently deployed on the sandbox with name `$SANDBOX_NAME` in AdvantEDGE.
+
+- `advantEdge networkUpdate $SANDBOX_NAME, $ELEMENT_NAME $ELEMENT_TYPE $THROUGHPUT_DL $THROUGHPUT_UL $LATENCY $LATENCY_VARIATION $PACKET_LOSS`: Perform an update of the network characteristics of a certain element in a deployment (sandbox)
+    - `$SANDBOX_NAME`: Name of the sandbox where the scenario is deployed
+    - `$ELEMENT_NAME`: name of the element in the simulated network to which the network characteristic update will be applied.
+    - `$ELEMENT_TYPE`: Type of element. Can be one of the following: SCENARIO, OPERATOR, OPERATOR-CELLULAR, ZONE, POA, POA-CELLULAR, EDGE, FOG, UE, DC, UE-APP, EDGE-APP, CLOUD-APP
+    - The rest of the parameters of the command are the network characteristics. They are clearly defined [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts#network-characteristics)
+
 # Match Making
+
+One of the main functionalities of the system is to perform match making (assignment of a node to an application by request).
+
+This is done with a `MatchMaker` which is both an [[[input|Input-Types]] and an output for the platform, and needs to be the same instance (same name).
+
+In this case, using the output role of the MatchMaker allows to handle client (applications) and node registrations as well as performing the Matchmaking operation based on a defined algorithm
+
+It provides the following functionalities:
+- Client and Node registration for match making (Separate for the one in the [REST input](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#rest-input) to allow multiple match makers to work)
+- Match-making
+
+To add it in the configuration file:
 ```json
 {"type": "MatchMaker","name": $NAME}
 ```
+## Commands
+
+In a normal use case, these commands will be triggered by an input of type [REST input](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#rest-input), although they can also be triggered by any other input.
+
+In order to drive an output of this type, the following commands are used:
+
+- `matchMaker register_client $CLIENT_AS_JSON_STRING`: Creates a client based on its [JSON representation](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#edge-client) and registers it for match making. Normally comes straight from a RestInput, where the JSON was sent by the client as body of the request.
+
+- `matchMaker register_node $NODE_AS_JSON_STRING`: Creates a node based on its [JSON representation](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#edge-node) and registers it as available for match making. Normally comes straight from a RestInput, where the JSON was sent by the node as body of the request. 
+
+- `matchMaker assign_client $CLIENT_ID`: Perform match-making on the client given by `$CLIENT_ID`, selecting a node from the available registered node list. The match-making process is done according to a previously defined algorithm. Supported algorithms are:
+    - Random
+
+
+
