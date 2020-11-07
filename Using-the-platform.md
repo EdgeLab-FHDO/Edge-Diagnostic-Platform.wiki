@@ -55,8 +55,7 @@ Also in the `ioData` section of the configuration file, under `outputs`, the out
     ```json
     {"type": "AdvantEdgeClient","name": "advant_e","port" : 10500}
     ```
-
-- [ ] Explain each output
+    
 ## Connections
 - [ ] Explain connection definition and meaning
 

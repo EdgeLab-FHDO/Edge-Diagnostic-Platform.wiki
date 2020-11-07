@@ -166,7 +166,7 @@ In order to drive an output of this type, the following commands need to be used
 
 One of the main functionalities of the system is to perform match making (assignment of a node to an application by request).
 
-This is done with a `MatchMaker` which is both an [[[input|Input-Types]] and an output for the platform, and needs to be the same instance (same name).
+This is done with a `MatchMaker` which is both an [input](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#match-making) and an output for the platform, and needs to be the same instance (same name).
 
 In this case, using the output role of the MatchMaker allows to handle client (applications) and node registrations as well as performing the Matchmaking operation based on a defined algorithm
 
