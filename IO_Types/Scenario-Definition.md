@@ -33,7 +33,7 @@ Note that:
 
 # Example
 
-An example definition of an Scenario could be:
+Assume we have a defined scenario in a in a JSON file (located in `some/folder/scenario.json`) like :
 ```json
 {
   "name" : "dummy" ,
@@ -92,6 +92,6 @@ In the Configuration.json file:
   ]
 }
 ```
-After running the scenario, the result would be:
+After running the scenario (by typing `load_scenario some/folder/scenario.json` followed by `run_scenario` in the terminal), the result would be:
 - After 1 second, the command `deploy_application` is executed, and `helmChartExecution` is printed on the standard output.
 - 2 seconds after that (Total of 3 seconds), the command `update_gui` is executed, and `GUIUpdateExecution` is printed on the standard output.
