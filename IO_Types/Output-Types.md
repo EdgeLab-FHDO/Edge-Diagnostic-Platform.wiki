@@ -63,7 +63,7 @@ In order to drive an output of this type, the following commands need to be used
     - `$NODE_ID`: ID of the node assigned to the client.
 
 
-- `restOut limit $TAG $CPU_LIMIT $PERIOD_US`: Limits the CPU usage of a node. To do this, creates a REST resource, that is later consumed by the [[limit BASH script|Limit-Script]] running in the node.
+- `restOut limit $TAG $CPU_LIMIT [$PERIOD_US]`: Limits the CPU usage of a node. To do this, creates a REST resource, that is later consumed by the [[limit BASH script|Limit-Script]] running in the node.
     - `$TAG`: is the ID of the node to limit (ideally any running instance of an application should have the edge node name as part of the command that was used to start it)
 
     - `$CPU_LIMIT`: Is the percentage of cores or cpus that the node will be limited to. E.g/ 0.5
@@ -73,13 +73,62 @@ In order to drive an output of this type, the following commands need to be used
 
 
 # Scenario Editor
+This type of output is used for creating and modifying [[Scenarios|Scenario-Definition]].
+
+It provides the following functionalities:
+- Create a Scenario from scratch
+- Add and delete Events from a Scenario
+- Load exisiting Scenarios from a JSON file and editting them
+- Saving Scenarios to a JSON file
+
+To add it in the configuration file:
 ```json
 {"type": "ScenarioEditor","name": $NAME}
 ```
+## Commands
+
+In order to drive an output of this type, the following commands need to be used:
+
+- `editor create $SCENARIO_NAME`: Creates an empty scenario with `$SCENARIO_NAME` as name.
+- `editor addEvent $EVENT_NAME $EXECUTION_TIME`: Adds an event to an already created scenario. The event description (See [[here|Scenario-Definition]]) requires: 
+    - `$EVENT_NAME`: Command that the event will execute
+    - `$EXECUTION_TIME`: Time point in which the event will be executed.
+- `editor deleteEvent`: Deletes the last event added to an existing Scenario.
+- `editor toFile $PATH`: Saves a scenario to a JSON file in `$PATH`. The file will have the format defined in the [[Scenario Definition|Scenario|Definition]]
+- `editor fromFile $PATH`: Alternative to creating an Scenario from zero to start editing, this command imports a Scenario JSON file from `$PATH` and creates an Scenario based on it. This scenario can then be editted and leter saved again.
+
 # Scenario Dispatcher
+
+This type of output is used for loading and executing (including running, pausing and stopping) [[Scenarios|Scenario-Definition]]..
+
+It provides the following functionalities:
+- Loading a Scenario from a JSON file
+- Running a loaded Scenario
+- Pausing a running Scenario
+- Resuming a paused Scenario
+- Stopping an Scenario's exection
+
+To add it in the configuration file:
 ```json
 {"type": "ScenarioDispatcher","name": $NAME}
 ```
+## Commands
+
+In order to drive an output of this type, the following commands need to be used:
+
+- `dispatcher fromFile $PATH`: Loads an Scenario JSON file from `$PATH`.
+
+- `dispatcher run [-d (-r|-a) $START_TIME]`: Runs the loaded Scenario. 
+    - If the command is only `dispatcher run` the scenario is run right away.
+    - If the `-d` flag is used, a delayed `$START_TIME` can be given using either the `-r` flag for a relative time or `-a` flag for an absolute time input (Milliseconds since UNIX epoch).
+
+- `dispatcher pause`: Pauses the running Scenario. The paused scenario can only continue when the resume command is passed.
+
+- `dispatcher resume`: Resumes a paused Scenario. If called on a non paused Scenario, it will have no effect.
+
+- `dispatcher stop`: Stops a running scenario, in the sense that all events that havent being executed yet, will not be executed ever. Cannot stop paused Scenarios
+
+
 # AdvantEDGE Client
 ```json
 {"type": "AdvantEdgeClient","name": $NAME,"port" : $ADVANT_EDGE_API_PORT}
