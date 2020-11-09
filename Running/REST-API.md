@@ -1,33 +1,3 @@
-# Command Execution
-  Execute a command in the platform. 
-
-## **URL**
-
-  `/node/execute/:command`
-
-## **Method:**
-  
-   `POST`
-
-##  **URL Params**
-
-   **Required:**
- 
-   `command=[String]`: Command to be executed (RestInput will generate this as reading)
-
-## **Data**
-
-    *None*
-
-## **Response:**
-
-    - **200**: Success
-
-## **Sample Call:**
-
- ```
- curl http://localhost:4567/node/execute/exit 
- ```
 # Node Resource Control
   Fetch the resource used to [[limit|Limit-Script]] a node's CPU usage
 

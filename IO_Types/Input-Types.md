@@ -24,7 +24,6 @@ To communicate with both clients (applications) and nodes, the platform provides
 This input type refers to the incoming REST requests and using it in the configuration, allows the platform to act based on the incoming request and perform different operations. It also defines the port in which the REST server will be deployed. 
 
 An input of this type is required for executing:
-- Commands via REST requests
 - Registration of both applications and nodes to the platform
 - Match-making
 
