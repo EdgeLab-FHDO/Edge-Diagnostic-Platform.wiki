@@ -150,7 +150,7 @@ Fetch a resource containing connecting information about an assigned node for a 
 ## **Response:**
 
 - **200**: Success, the client had an assigned node
-    - Content: JSON containing the node information (Same schema as [here]())
+    - Content: JSON containing the node information (Same schema as [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/REST-API#node-registration))
 - **404**: Not found, there is not a registered client with the given ID or it has not been assigned a node yet 
   
 

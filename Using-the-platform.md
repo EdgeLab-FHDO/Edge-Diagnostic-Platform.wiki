@@ -117,17 +117,98 @@ Finally, is important to know that a separation by a space is enforced while rea
 - `start_runner $runner name`
 - Among others
 
+## Example Configuration
+It should be clear that the configuration file varies depending on the use case of the platform. However, in order to provide a clear view of all previously explained concepts and constraints, here is an example of a very basic configuration file:
+ ```json
+ {
+  "ioData": {
+      "inputs": [
+        {"type": "ConsoleInput","name": "console_in"}
+      ],
+      "outputs": [
+        {"type": "ConsoleOutput","name": "console_out"},
+        {"type": "MasterUtility","name": "util"}
+      ]
+    },
+  "connections" : [
+    {
+      "in" : "console_in",
+      "out" : "console_out",
+      "commands" : {
+        "command1" : "console response1" ,
+        "command2" : "console response2",
+        "command3" : "console response3" ,
+        "command4" : "console response4"
+      }
+    },
+    {
+      "in" : "console_in",
+      "out" : "util",
+      "commands" : {
+        "exitPlatform" : "util exit"
+      }
+    }
+  ]
+}
+ ```
+With these example configuration, the platform will accept the defined commands in the console input and print the defined response in the standard output. When the command `exitPlatform` is typed in, the application would end.
+
 # Running the app
-- [ ] Mention how to run and also build(?)
-- [ ] How to run from command line, show gif
-## Default Configuration
-- [ ] Show and explain current config file
-## Functionalities
+
+As mentioned before, the platform is developed as a [Gradle](https://docs.gradle.org/6.6/userguide/userguide.html) project, therefore making it very simple to run, and not depending on any third party installs.
+
+Once the configuration file is defined as explained in the last section, to run the platform follow these steps:
+
+1. Open a Terminal (For example CMD or Powershell in Windows or Terminal in Linux).
+2. Navigate to the folder where the source code is located (where the `build.gradle` file is located).
+3. Run the following command:
+
+    ```shell
+    ./gradlew --console=plain run
+    ```
+
+    If you are on Windows:
+
+    ```bat
+    .\gradlew --console=plain run
+    ``` 
+The application should run, and start asking for an input command. This can be a command defined in the configuration file, under any of the connections for the [ConsoleInput](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#console-input) with name `console_in`.
+
+## Building from source
+
+If you wanna build the application (Create `.jar` file), gradle also provides an easy way to do it: In the last step instead of `run`, type the following:
+
+ ```shell
+  ./gradlew build
+  ```
+
+  If you are on Windows:
+
+  ```bat
+  .\gradlew build
+  ``` 
+
+## Functionalities and Examples
+
+In the following sections step-by-step instructions on running specific use-cases in the platform are presented, including commands, configuration files definition and examples;
 - [ ] Links to separate pages, explain in detail how to run each
-* [[Scenarios|Running-Scenarios]]
-* [[Match-making|Running-Match-making]]
-* [[Node resource control|Running-Node-Resource-Limit]]
-* [[AdvantEDGE Integration|Running-with-AdvantEDGE]]
+- [[Scenarios|Running-Scenarios]]
+- [[Match-making|Running-Match-making]]
+- [[Node resource control|Running-Node-Resource-Limit]]
+- [[AdvantEDGE Integration|Running-with-AdvantEDGE]]
 
 # Exiting
-- [ ] How to finish the execution
+To finish execution, the command defined to go to the master utility in the configuration file is typed into the console. 
+
+For example, if in the configuration file:
+```json
+{
+      "in" : "console_in",
+      "out" : "util",
+      "commands" : {
+        "exit" : "util exit"
+      }
+    }
+```
+Typing `exit`, finished the app's execution:
+![C4vEZYhfEY](https://user-images.githubusercontent.com/64461123/98581134-511fc080-22c1-11eb-9f6a-9bb2cc400add.gif)
