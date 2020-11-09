@@ -19,9 +19,9 @@ To define an input of this type:
 > Like explained before, its recommended to name at least one ConsoleInput instance `console_in`.
 
 # REST Input
-To communicate with both clients (applications) and nodes, the platform provides a RESTful API by having a simple REST server capability built in.
+To communicate with both clients (applications) and nodes, the platform provides a [[RESTful API|REST-API]] by having a simple REST server capability built in.
 
-This input type refers to the incomming REST requests and using it in the configuration, allows the platform to act based on the incoming request and perform different operations. It also defines the port in which the REST server will be deployed. 
+This input type refers to the incoming REST requests and using it in the configuration, allows the platform to act based on the incoming request and perform different operations. It also defines the port in which the REST server will be deployed. 
 
 An input of this type is required for executing:
 - Commands via REST requests
@@ -32,6 +32,17 @@ To define it:
 ```json
 {"type": "RestInput", "name" : $NAME, "port" : $REST_SERVER_PORT}
 ```
+
+## Pre-defined commands
+
+When the REST API of the platform is used for registration of applications and nodes and node assigning (Request are received), the commands this input gives to the system are predefined:
+
+- `register_client $CLIENT_AS_JSON_STRING`
+- `register_node $NODE_AS_JSON_STRING`
+- `assign_client $CLIENT_ID`
+
+These commands are important to have in mind while defining connections with an input of this type.
+
 # Match Making
 One of the main functionalities of the system is to perform match making (assignment of a node to an application by request).
 
@@ -46,6 +57,12 @@ To define it:
 ```json
 {"type": "MatchMaker", "name" : $NAME}
 ```
+## Pre-defined commands
+
+In order to automatically create the REST resource, this input gives a pre-defined command (Intended to be connected to a [RestOutput](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#rest-output)): 
+
+- `give_node $CLIENT_ID $NODE_ID` 
+
 # Scenarios
 
 An input of this type, allows to use a [[Scenario|Scenario-Definition]] as an input for the system. This is useful for declaring the different connections for the different events of the scenario in a clear way. 

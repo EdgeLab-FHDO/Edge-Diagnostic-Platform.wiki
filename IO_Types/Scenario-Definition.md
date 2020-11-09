@@ -95,3 +95,5 @@ In the Configuration.json file:
 After running the scenario (by typing `load_scenario some/folder/scenario.json` followed by `run_scenario` in the terminal), the result would be:
 - After 1 second, the command `deploy_application` is executed, and `helmChartExecution` is printed on the standard output.
 - 2 seconds after that (Total of 3 seconds), the command `update_gui` is executed, and `GUIUpdateExecution` is printed on the standard output.
+
+Scenarios can have all available types of events, that is, they can trigger all available [[Output Types|Output-Types]].
