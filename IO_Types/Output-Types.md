@@ -66,7 +66,7 @@ In order to drive an output of this type, the following commands need to be used
 - `restOut limit $TAG $CPU_LIMIT [$PERIOD_US]`: Limits the CPU usage of a node. To do this, creates a REST resource, that is later consumed by the [[limit BASH script|Limit-Script]] running in the node.
     - `$TAG`: is the ID of the node to limit (ideally any running instance of an application should have the edge node name as part of the command that was used to start it)
 
-    - `$CPU_LIMIT`: Is the percentage of cores or cpus that the node will be limited to. E.g/ 0.5
+    - `$CPU_LIMIT`: Is the percentage of cores or CPUs that the node will be limited to. E.g/ 0.5
 
     - `$PERIOD_US`: Based on how the CPU bandwidth is [limited](https://www.kernel.org/doc/Documentation/scheduler/sched-bwc.txt), this parameter allows to set the period (in microseconds) in which the tasks of the node to be limited will be executed. The quota is then calculated automatically having the period and cpu%. **This is an optional parameter, if not set, it will be set to `100000` by default**
 
@@ -78,7 +78,7 @@ This type of output is used for creating and modifying [[Scenarios|Scenario-Defi
 It provides the following functionalities:
 - Create a Scenario from scratch
 - Add and delete Events from a Scenario
-- Load exisiting Scenarios from a JSON file and editting them
+- Load existing Scenarios from a JSON file and editing them
 - Saving Scenarios to a JSON file
 
 To add it in the configuration file:
@@ -95,7 +95,7 @@ In order to drive an output of this type, the following commands need to be used
     - `$EXECUTION_TIME`: Time point in which the event will be executed.
 - `editor deleteEvent`: Deletes the last event added to an existing Scenario.
 - `editor toFile $PATH`: Saves a scenario to a JSON file in `$PATH`. The file will have the format defined in the [[Scenario Definition|Scenario|Definition]]
-- `editor fromFile $PATH`: Alternative to creating an Scenario from zero to start editing, this command imports a Scenario JSON file from `$PATH` and creates an Scenario based on it. This scenario can then be editted and leter saved again.
+- `editor fromFile $PATH`: Alternative to creating an Scenario from zero to start editing, this command imports a Scenario JSON file from `$PATH` and creates an Scenario based on it. This scenario can then be edited and later saved again.
 
 # Scenario Dispatcher
 
@@ -106,7 +106,7 @@ It provides the following functionalities:
 - Running a loaded Scenario
 - Pausing a running Scenario
 - Resuming a paused Scenario
-- Stopping an Scenario's exection
+- Stopping an Scenario's execution
 
 To add it in the configuration file:
 ```json
@@ -126,13 +126,13 @@ In order to drive an output of this type, the following commands need to be used
 
 - `dispatcher resume`: Resumes a paused Scenario. If called on a non paused Scenario, it will have no effect.
 
-- `dispatcher stop`: Stops a running scenario, in the sense that all events that havent being executed yet, will not be executed ever. Cannot stop paused Scenarios
+- `dispatcher stop`: Stops a running scenario, in the sense that all events that haven't being executed yet, will not be executed ever. Cannot stop paused Scenarios
 
 # AdvantEDGE Client
 
 This type of output is used for interaction with [AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki).
 
-AdvantEDGE is a controller software that emulates an edge intrastructure and network environment and provides a platform to deploy and test Edge applications in the form of *AdvantEDGE Scenarios* while also allowing to simulate many constraints including network characteristics. For more information, refer to [AdvantEDGE Documentation](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts)
+AdvantEDGE is a controller software that emulates an edge infrastructure and network environment and provides a platform to deploy and test Edge applications in the form of *AdvantEDGE Scenarios* while also allowing to simulate many constraints including network characteristics. For more information, refer to [AdvantEDGE Documentation](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts)
 
 It provides the following functionalities:
 - AdvantEDGE Scenario creation

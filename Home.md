@@ -34,7 +34,7 @@ The platform is a work in progress, therefore not all the functionalities shown 
 
 ## Basics
 
-In the [[Basics]] sections, key terms and concepts are explained. These are refered to in the whole documentation of the project and its importart to have a good grasp before using or developing in the system.
+In the [[Basics]] sections, key terms and concepts are explained. These are referred to in the whole documentation of the project and its important to have a good grasp before using or developing in the system.
 
 ## Users
 
@@ -42,5 +42,5 @@ For detailed instructions on how to configure and use the platform, check out th
 
 ## Developers
 
-For contributing to the development of the platform, or to understand the implementation and how the platform works, check out the [[Sofware Design and Development|Sofware-Design-and-Development]] section.
+For contributing to the development of the platform, or to understand the implementation and how the platform works, check out the [[Software Design and Development|Software-Design-and-Development]] section.
 

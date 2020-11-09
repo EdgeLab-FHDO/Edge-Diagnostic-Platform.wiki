@@ -8,7 +8,7 @@
   - [Running Match making](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-Match-making)
   - [Running Node Resource Limit](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-Node-Resource-Limit)
   - [Running with AdvantEDGE](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-with-AdvantEDGE)
-- [Sofware Design and Development](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Sofware-Design-and-Development)
+- [Software Design and Development](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Sofware-Design-and-Development)
   - [[Requirements]]
   - [[AdvantEdge-Network-Characteristics]]
   - [[AdvantEdgeClient]]
