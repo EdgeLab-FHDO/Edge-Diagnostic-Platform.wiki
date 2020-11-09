@@ -1,39 +1,12 @@
-- [Home](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki)
-- [Basics](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics)
-- [Using the platform](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform)
-  - [Input Types](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types)
-  - [Output Types](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types)
-  - [Scenarios](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Scenario-Definition)
-  - [Running Scenarios](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-Scenarios)
-  - [Running Match making](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-Match-making)
-  - [Running Node Resource Limit](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-Node-Resource-Limit)
-  - [Running with AdvantEDGE](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-with-AdvantEDGE)
-- [Software Design and Development](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Sofware-Design-and-Development)
-  - [[Requirements]]
-  - [[AdvantEdge-Network-Characteristics]]
-  - [[AdvantEdgeClient]]
-  - [[CommandSet]]
-  - [[ConsoleInput]]
-  - [[ConsoleOutput]]
-  - [[EdgeClient]]
-  - [[EdgeNode]]
-  - [[Event]]
-  - [[FileParser]]
-  - [[Master]]
-  - [[MasterConfigurator]]
-  - [[MasterInput]]
-  - [[MasterOutput]]
-  - [[MasterUtility]]
-  - [[MatchMaker]]
-  - [[MatchMakingAlgorithm]]
-  - [[RandomMatchMaking]]
-  - [[RawData]]
-  - [[RestInput]]
-  - [[RestOutput]]
-  - [[RestRouter]]
-  - [[RestRunner]]
-  - [[Runner]]
-  - [[Scenario]]
-  - [[ScenarioDispatcher]]
-  - [[ScenarioEditor]]
-  - [[ScenarioRunner]]
+## [Home](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki)
+## [Basics](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics)
+## [Using the platform](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform)
+- [Input Types](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types)
+- [Output Types](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types)
+- [Scenarios](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Scenario-Definition)
+- [REST API](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/REST-API)
+- [Running Scenarios](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-Scenarios)
+- [Running Match making](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-Match-making)
+- [Running Node Resource Limit](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-Node-Resource-Limit)
+- [Running with AdvantEDGE](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-with-AdvantEDGE)
+## [Software Design and Development](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Sofware-Design-and-Development)
