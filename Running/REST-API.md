@@ -11,18 +11,18 @@
 
 ## **Response:**
 
-    - **200**: Success
-        - **Content**:
-            If a limit was defined:
-            ```json
-            {
-                "$NODE_TAG": "$QUOTA_US_$PERIOD_US"
-            }
-            ```
-            Otherwise
-            ```json
-            {}
-            ```
+  - **200**: Success
+      - **Content**:
+          If a limit was defined:
+          ```json
+          {
+              "$NODE_TAG": "$QUOTA_US_$PERIOD_US"
+          }
+          ```
+          Otherwise
+          ```json
+          {}
+          ```
 
 ## **Sample Call:**
 
@@ -54,8 +54,8 @@
 
 ## **Response:**
 
-    - **200**: Success
-    - **500**: Server Error, possible mistake in body
+  - **200**: Success
+  - **500**: Server Error, possible mistake in body
 
 ## **Sample Call:**
 
@@ -90,8 +90,8 @@ Register a client in the platform.
 
 ## **Response:**
 
-    - **200**: Success
-    - **500**: Server Error, possible mistake in body
+  - **200**: Success
+  - **500**: Server Error, possible mistake in body
 
 ## **Sample Call:**
 
