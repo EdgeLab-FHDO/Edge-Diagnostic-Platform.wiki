@@ -210,5 +210,6 @@ For example, if in the configuration file:
       }
     }
 ```
-Typing `exit`, finished the app's execution:
+Typing `exit`, finishes the app's execution:
+
 ![C4vEZYhfEY](https://user-images.githubusercontent.com/64461123/98581134-511fc080-22c1-11eb-9f6a-9bb2cc400add.gif)
