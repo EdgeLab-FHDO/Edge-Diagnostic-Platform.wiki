@@ -176,8 +176,11 @@ It provides the following functionalities:
 
 To add it in the configuration file:
 ```json
-{"type": "MatchMaker","name": $NAME}
+{"type": "MatchMaker-$TYPE","name": $NAME}
 ```
+Where the `$TYPE` parameter determines the algorithm to be used for the match-making.See the [[Running Match Making|Running-Match-making]] section for a list of all supported types.
+
+If no `$TYPE` is specified, the algorithm will random assigning by default (`MatchMaker-Random`)
 ## Commands
 
 In a normal use case, these commands will be triggered by an input of type [REST input](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#rest-input), although they can also be triggered by any other input.
@@ -188,8 +191,7 @@ In order to drive an output of this type, the following commands are used:
 
 - `matchMaker register_node $NODE_AS_JSON_STRING`: Creates a node based on its [JSON representation](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#edge-node) and registers it as available for match making. Normally comes straight from a RestInput, where the JSON was sent by the node as body of the request. 
 
-- `matchMaker assign_client $CLIENT_ID`: Perform match-making on the client given by `$CLIENT_ID`, selecting a node from the available registered node list. The match-making process is done according to a previously defined algorithm. Supported algorithms are:
-    - Random
+- `matchMaker assign_client $CLIENT_ID`: Perform match-making on the client given by `$CLIENT_ID`, selecting a node from the available registered node list. The match-making process is done according to a previously defined algorithm. 
 
 
 

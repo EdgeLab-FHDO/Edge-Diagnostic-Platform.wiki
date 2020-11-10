@@ -54,8 +54,12 @@ An input of this type is required for executing:
 
 To define it:
 ```json
-{"type": "MatchMaker", "name" : $NAME}
+{"type": "MatchMaker-$TYPE", "name" : $NAME}
 ```
+
+Where the `$TYPE` parameter determines the algorithm to be used for the match-making. See the [[Running Match Making|Running-Match-making]] section for a list of all supported types.
+
+If no `$TYPE` is specified, the algorithm will random assigning by default (`MatchMaker-Random`)
 ## Pre-defined commands
 
 In order to automatically create the REST resource, this input gives a pre-defined command (Intended to be connected to a [RestOutput](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#rest-output)): 
