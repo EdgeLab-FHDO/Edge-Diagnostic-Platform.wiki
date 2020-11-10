@@ -42,15 +42,14 @@
   
 ## **Data**
 
-    - `Content-Type`: `application/json`
-    - Body: JSON object with the following fields:
+  - `Content-Type`: `application/json`
+  - Body: JSON object with the following fields:
 
-        Field | Type | Description | Example
-        ---|---|---|---
-        id | String | Unique identifier of the node | `"node_1"`
-        ipAddress | String | IP address of the node | `"172.10.0.111"`
-        port | int | Port on which the server is located | `10800`
-        connected | boolean | Whether the node is still online or not | `true`
+      Field | Type | Description | Example
+      ---|---|---|---
+      id | String | Unique identifier of the node | `"node_1"`
+      ipAddress | String | IP address of the node | `"172.10.0.111"`
+      connected | boolean | Whether the node is still online or not | `true`
 
 ## **Response:**
 
@@ -63,7 +62,6 @@
  curl -X POST http://localhost:4567/node/register -H 'content-type: application/json' -d '{
     "id": "node1",
     "ipAddress": 172.10.0.111,
-    "port" : 10800
     "connected": true
 }'
  ```
@@ -80,12 +78,12 @@ Register a client in the platform.
   
 ## **Data**
 
-    - `Content-Type`: `application/json`
-    - Body: JSON object with the following fields:
+  - `Content-Type`: `application/json`
+  - Body: JSON object with the following fields:
 
-        Field | Type | Description | Example
-        ---|---|---|---
-        id | String | Unique identifier of the client | `"client_1"`
+      Field | Type | Description | Example
+      ---|---|---|---
+      id | String | Unique identifier of the client | `"client_1"`
         
 
 ## **Response:**
