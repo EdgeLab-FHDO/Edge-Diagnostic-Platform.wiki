@@ -140,11 +140,11 @@ It provides the following functionalities:
 - AdvantEDGE Scenario termination
 - AdvantEDGE Scenario network characteristics definition (latency, jitter, throughput and packet loss)
 
-AdvantEDGE is a REST-ful service and thus, when deployed, exposes [REST APIs](https://github.com/InterDigitalInc/AdvantEDGE/wiki/API-Documentation) to allow external connection. The platform uses this API, which although by default  is exposed on port 80 & 443 of the node where AdvantEDGE is deployed, can be exposed in any port, therefore requiring a port definition in the configuration.
+AdvantEDGE is a REST-ful service and thus, when deployed, exposes [REST APIs](https://github.com/InterDigitalInc/AdvantEDGE/wiki/API-Documentation) to allow external connection. The platform uses this API, which although by default  is exposed on port 80 & 443 of the node where AdvantEDGE is deployed, can be exposed in any port, therefore requiring a port definition in the configuration as well as the nodes address.
 
 To add it in the configuration file:
 ```json
-{"type": "AdvantEdgeClient","name": $NAME,"port" : $ADVANT_EDGE_API_PORT}
+{"type": "AdvantEdgeClient","name": $NAME, "address" : $ADVANT_EDGE_IP_ADDRESS,"port" : $ADVANT_EDGE_API_PORT}
 ```
 ## Commands
 
