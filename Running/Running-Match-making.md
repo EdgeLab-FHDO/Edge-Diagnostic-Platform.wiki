@@ -6,7 +6,7 @@ The different types of Match-making algorithms as well as instructions on how to
 
 # Match-Making algorithms
 
-The platform supports the following Match-making algorithms:
+The platform currently supports the following Match-making algorithms:
 - Random: Select a random node from the available ones. To define it in the configuration file:
 
     ```json
@@ -36,4 +36,86 @@ The platform supports the following Match-making algorithms:
 8. Fetch the connection information from the client with a GET request (Check the REST API [[specification|REST-API]])
 
 # Example
+
+Like mentioned above, the first step is to configure the platform before running . After following the steps, the configuration file would look like:
+
+```json
+{
+  "ioData": {
+      "inputs": [
+        {"type": "ConsoleInput","name": "console_in"},
+        {"type": "RestInput","name": "rest_in", "port": 4567},
+        {"type": "MatchMaker-Random","name": "match_m"}
+      ],
+      "outputs": [
+        {"type": "RestOutput","name": "rest_out"},
+        {"type": "MasterUtility","name": "util"},
+        {"type": "MatchMaker-Random","name": "match_m"}
+      ]
+    },
+  "connections" : [
+    {
+      "in" : "console_in",
+      "out" : "util",
+      "commands" : {
+        "exit" : "util exit",
+        "start_rest_server" : "util runRunner RestServer",
+        "start_runner $runner_name" : "util runRunner $runner_name"
+      }
+    },
+    {
+      "in" : "rest_in",
+      "out" : "match_m",
+      "commands" : {
+        "register_client $client_as_json_string" : "matchMaker register_client $client_as_json_string",
+        "register_node $node_as_json_string" : "matchMaker register_node $node_as_json_string",
+        "assign_client $client_id" : "matchMaker assign_client $client_id"
+      }
+    },
+    {
+      "in" : "match_m",
+      "out" : "rest_out",
+      "commands" : {
+        "give_node $client_id $node_id": "restOut sendNode $client_id $node_id"
+      }
+    }
+  ]
+}
+```
+Note that :
+- A `MatchMaker` of type `Random` is selected
+- The rest server is opened on the local port `4567` 
+- In here both the predefined commands in the [[inputs|Input-Types]] and the control commands in the [[outputs|Output-Types]] are taken into account
+
+
+For this example let's assume we have an edge infrastructure consisting of three processing nodes:
+Node Name | Located in | In port
+---|---|---
+node1 | 68.131.232.215 | 30968
+node2 | 92.183.84.109 | 42589
+node3 | 138.134.15.25 | 25545
+
+We are also going to assume a client application with the id `client1`.
+
+To simulate all the requests and to be able to take a look at the responses, like the client would do, we will be using [Postman API Client](https://www.postman.com/product/api-client/). Following the [[API Specification|REST-API]] the request that will be send are:
+
+URI | Request Type | Purpose
+--- | --- |---
+`localhost:4567/node/register` | POST | Node Registration (3X)
+`localhost:4567/client/register` | POST | Client Registration
+`localhost:4567/client/assign/client1` | POST | Assign Request
+`localhost:4567/client/get_node/client1` | GET | Get assigned node information
+
+To see the body definitions for the request, again, check the [[API Specification|REST-API]].
+
+Once all of that is defined, the next steps can be followed by running the platform, starting the server and the threads and simulating the requests:
+
+![match_m](https://user-images.githubusercontent.com/64461123/98796045-3bb6ad80-240b-11eb-99e9-8a814f4db6a4.gif)
+
+As we can see above:
+- The rest server is started with the command `start_rest_server` that was defined in the configuration file.
+
+- The input threads are started with `startRunner Runner_rest_in` and `startRunner Runner_match_m`, this is also defined in the configuration file and the runner names, follow the specification explained [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#master-utility)
+
+- The match making process was a success, with the client getting assigned the `node3` and getting the needed information to connect to it.
 

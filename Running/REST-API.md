@@ -48,7 +48,7 @@
       Field | Type | Description | Example
       ---|---|---|---
       id | String | Unique identifier of the node | `"node_1"`
-      ipAddress | String | IP address of the node | `"172.10.0.111"`
+      ipAddress | String | IP address (and port) of the node | `"172.10.0.111:10800"`
       connected | boolean | Whether the node is still online or not | `true`
 
 ## **Response:**
