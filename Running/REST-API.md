@@ -3,7 +3,7 @@
 
 ## **URL**
 
-  `/limit`
+  `/node/limit`
 
 ## **Method:**
   
