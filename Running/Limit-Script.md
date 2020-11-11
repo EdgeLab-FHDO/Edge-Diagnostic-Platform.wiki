@@ -8,7 +8,7 @@ It works by consuming a REST resource produced by the edge diagnostics platform.
 
 The REST resource contains information about three things:
 - Node Tags: is the ID of the processes to limit in the machine (ideally any running instance of an application should have the edge node name as part of the command that was used to start it).
-- Period and Quota:Within each given "period" (microseconds), a process is allowed to consume only up to
+- Period and Quota: Within each given "period" (microseconds), a process is allowed to consume only up to
 "quota" microseconds of CPU time. This is a way of effectively assigning a CPU percentage to a process or process group. 
 
 # Cgroups
