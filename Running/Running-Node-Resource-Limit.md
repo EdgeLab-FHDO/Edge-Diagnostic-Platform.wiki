@@ -27,7 +27,7 @@ Check the [[Limit Script|Limit-Script]] section to see how the limits are read a
         - Between the `ConsoleInput` and `MasterUtility` to start the rest server and exit.
         - Between the `ConsoleInput` and `RestOutput` to control which processes get limited.
 
-2. Follow the [steps](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Limit-Script#Running-the-script) for running the `limit.sh` script in each of the nodes
+2. Follow the [steps](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Limit-Script#Running-the-script) for running the `limit.sh` script in each of the nodes. Have in mind that the address where the limit resource will be made available is defined in the [[REST API|REST-API]]
 
 3. Run the platform
 4. Start the REST server
@@ -72,4 +72,74 @@ Like explained above, the first step is to define the configuration file. Having
 Note that:
 - The REST server is defined on the port `4567`
 - The simple version of the `restOut limit $TAG $CPU_LIMIT [$PERIOD_US]` command is used where the period is left by default in `100000`. Check [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#rest-output) for more information.
+
+### **Virtual Machine**
+
+We will use a linux virtual machine to simulate the nodes and the processes. In our case, we mounted an Ubuntu 19.10 image using [Virtual Box](https://www.virtualbox.org/).
+
+> Make sure to copy the `src/main/bash/NodeLimit/limit.sh` file into the VM. Also, find the IP address of the machine you are running the platform in.
+
+For simulating processes in this example, we will use a very simple bash script called `dummy.sh`:
+
+```bash
+#!/usr/bin/env/ bash
+while :
+do
+    echo "Executing something in node with tag: $1"
+    sleep 5
+done
+```
+This script receives the node tag as a parameter and prints a message in screen in an infinite loop (to stop type `ctrl + c`).
+
+So, to simulate different nodes, we will deploy `dummy.sh` multiple times with different node tags in the virtual machine:
+Node Tag | `dummy.sh` instances
+---|---
+node1 | 3
+node2 | 2
+node3 | 1
+
+To do this, open different terminals and in each one type
+```bash
+bash dummy.sh node1
+```
+The terminal should start filling with the following message:
+```shell
+Executing something in node with tag: node1
+```
+Repeat this process for the other two terminals (for `node1`) and for the ones that have `node2` and `node3` as parameters (Total of 6 times)
+
+Then open a new terminal and run the `limit.sh`
+```bash
+sudo bash limit.sh -v -a 69.250.229.220:4567/node/limit
+```
+> In here `69.250.229.220` is just an example IP, you should replace it with the IP address of the machine you are going to run the platform in.The port on the other hand, is the one defined in the configuration file above
+
+Once everything is up and running in the virtual machine, go back and run the platform using:
+
+```bat
+.\gradlew --console=plain run
+```
+
+Then, start the REST server by typing:
+```
+start_rest_server
+```
+
+Finally, send a limit command for processes under `node1` to half of the CPU using:
+```
+limit_node node1 0.5
+```
+
+Go back to the virtual machine, and the terminal where `limit.sh` was run, now should display the following:
+
+```shell
+Processing new data available
+Read tag: node1
+Read Quota: 50000
+Read Period: 100000
+sudo cgclassify -g cpu:/node1 5970 5973 5977
+```
+
+Meaning that all three processes (their process ID shown) which were "deployed" to `node1` are put into a CPU Bandwidth limited group with the parameters read (Period and Quota) which means only 50% of the CPU is made available to them.
+
 
