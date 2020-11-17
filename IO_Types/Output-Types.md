@@ -152,7 +152,7 @@ In order to drive an output of this type, the following commands need to be used
 
 - `advantEdge create $SCENARIO_NAME $SCENARIO_PATH`: Reads an AdvantEDGE Scenario from a JSON or YAML file located in `$PATH`. It then assigns it a `$SCENARIO_NAME` and sends it as a POST request to AdvantEDGE's API where the scenario is added to the platform scenario store.
 
-- `advantEdge deploy $SCENARIO_NAME`: Deploys an Scenario (that should be in the scenario store first). It does so by creating a sandbox in the AdvantEDGE environment and deploying the scenario inside. The sandbox's name is given by `sandbox_$SCENARIO_NAME`, so for a scenario called `dummy`, the sandbox name will be `sandbox_dummy`
+- `advantEdge deploy $SCENARIO_NAME`: Deploys an Scenario (that should be in the scenario store first). It does so by creating a sandbox in the AdvantEDGE environment and deploying the scenario inside. The sandbox's name is given by `sandbox-$SCENARIO_NAME`, so for a scenario called `dummy`, the sandbox name will be `sandbox-dummy`
 
 - `advantEdge terminate $SANDBOX_NAME` Terminates the scenario currently deployed on the sandbox with name `$SANDBOX_NAME` in AdvantEDGE.
 

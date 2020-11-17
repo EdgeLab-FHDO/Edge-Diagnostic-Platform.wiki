@@ -34,6 +34,26 @@ How to run the different functionalities as well as examples are shown below
 
 # Example
 
+First, make sure to have a working deployment of advantEDGE. All steps to deploy it, are specified [here](https://github.com/InterDigitalInc/AdvantEDGE/wiki/deploy-advantedge).
+
+Once that is ready, make note of the IP address and port in which advantEDGE is exposed. For this example, lets assume you have the following:
+
+IP | Port
+---|---
+192.168.0.203 | 80
+
+Use a browser (AdvantEDGE recommends Google Chrome) to access the IP and see the AdvantEDGE GUI
+
+For this example we are using the "My first scenario" example provided in [AdvantEDGE documentation](https://github.com/InterDigitalInc/AdvantEDGE/wiki/first-scenario). After following the instructions there (only creating the scenario not deploying), export the scenario, by clicking on the "Export" button in the top part. This creates a YAML file describing the scenario, and is all that is needed for the ED Platform to run. For this example, we will work with the following information:
+
+Scenario Name | File Name | File Path
+---|---|---
+my-first-scenario | `my-first-scenario.yaml` | `src/main/resources/AdvantEdge/my-first-scenario.yaml`
+
+After having the file, delete the scenario from AdvantEDGE in order to be able to create it again using the platform.
+
+Next, and following the steps above, the configuration of the platform (Edge Diagnostics Platform) should be modified. Following all instructions, the configuration file could look like this:
+
 ```json
 {
   "ioData": {
@@ -42,7 +62,7 @@ How to run the different functionalities as well as examples are shown below
       ],
       "outputs": [
         {"type": "MasterUtility","name": "util"},
-        {"type": "AdvantEdgeClient","name": "advant_e","address" : "http://localhost", "port" : 10500}
+        {"type": "AdvantEdgeClient","name": "advant_e","address" : "http://192.168.0.203", "port" : 80}
       ]
     },
   "connections" : [
@@ -60,9 +80,54 @@ How to run the different functionalities as well as examples are shown below
         "ae_create_scenario $scenario_name $scenario_path" : "advantEdge create $scenario_name $scenario_path",
         "ae_deploy_scenario $scenario_name" : "advantEdge deploy $scenario_name",
         "ae_terminate_active $sandbox_name" : "advantEdge terminate $sandbox_name",
-        "ae_update_nw_char $SANDBOX_NAME, $ELEMENT_NAME $ELEMENT_TYPE $THROUGHPUT_DL $THROUGHPUT_UL $LATENCY $LATENCY_VARIATION $PACKET_LOSS" : "advantEdge networkUpdate $SANDBOX_NAME, $ELEMENT_NAME $ELEMENT_TYPE $THROUGHPUT_DL $THROUGHPUT_UL $LATENCY $LATENCY_VARIATION $PACKET_LOSS"
+        "ae_update_nw_char $SANDBOX_NAME $ELEMENT_NAME $ELEMENT_TYPE $THROUGHPUT_DL $THROUGHPUT_UL $LATENCY $LATENCY_VARIATION $PACKET_LOSS" : "advantEdge networkUpdate $SANDBOX_NAME $ELEMENT_NAME $ELEMENT_TYPE $THROUGHPUT_DL $THROUGHPUT_UL $LATENCY $LATENCY_VARIATION $PACKET_LOSS"
       }
     }
   ]
 }
+```
+Note that:
+- The IP and port are defined in the output definition
+- Commands to control the [AdvantEdgeClient](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#advantedge-client) output, will be send from the terminal.
+
+Once that is finished, the platform can be run by using:
+```bat
+.\gradlew --console=plain run
+```
+To create the scenario, based on the YAML file, type:
+```
+ae_create_scenario my-first-scenario src/main/resources/AdvantEdge/my-first-scenario.yaml
+```
+
+If you go back to the AdvantEDGE GUI, you can see that if you click on "Open", the scenario is now available
+
+Before running the command:
+![before](https://user-images.githubusercontent.com/64461123/99388376-cb5dcf80-28d5-11eb-873c-3221aee1de3f.png)
+
+After:
+![after](https://user-images.githubusercontent.com/64461123/99388548-0f50d480-28d6-11eb-98c6-661865582c98.png)
+
+Once created in AdvantEDGE you can deploy the scenario by typing:
+```
+ae_deploy_scenario my-first-scenario
+```
+This command will create a sandbox with the name `sandbox-my-first-scenario` and deploy the scenario.
+
+Once deployed, and in order to showcase all platform functionalities, we can send a Network Characteristics Update to any of the components. Lets assume, we want to change the NW characteristics of the `FOG` element called "fog1":
+NW Characteristic | Actual Value | Desired Value
+---|---|---
+THROUGHPUT_DL | 1000 Mbps | 900 Mbps
+THROUGHPUT_UL | 1000 Mbps | 700 Mbps
+LATENCY | 0 ms | 10 ms
+JITTER | 0 ms | 2 ms
+PACKET_LOSS | 0% | 5%
+
+In order to do that, type the following in the ED Platform command input:
+```
+ae_update_nw_char sandbox-my-first-scenario fog1 FOG 900 700 10 2 5
+```
+
+Finally, in order to terminate the scenario type:
+```
+ae_terminate_active sandbox-my-first-scenario
 ```
