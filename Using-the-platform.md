@@ -190,8 +190,8 @@ If you wanna build the application (Create `.jar` file), gradle also provides an
 
 ## Functionalities and Examples
 
-In the following sections step-by-step instructions on running specific use-cases in the platform are presented, including commands, configuration files definition and examples;
-- [ ] Links to separate pages, explain in detail how to run each
+In the following sections step-by-step instructions on running specific use-cases in the platform are presented, including commands, configuration files definition and examples:
+
 - [[Scenarios|Running-Scenarios]]
 - [[Match-making|Running-Match-making]]
 - [[Node resource control|Running-Node-Resource-Limit]]
