@@ -17,7 +17,7 @@ In order to define it, the format is the following:
 In order to drive an output of this type, the following commands need to be used:
 
 - `util exit`: Stops all running threads and exits the platform safely
-- `util runRunner $RUNNER_NAME`: Starts a thread related to one of the inputs allowing the platform to read from that input (different for the main thread that is started automatically for `console_in`). To know the `$RUNNER_NAME`, just add "Runner_" to the name of the input. 
+- `util runRunner $RUNNER_NAME`: Starts a [runner](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#runner) related to one of the inputs (different for the main thread that is started automatically for `console_in`). To know the `$RUNNER_NAME`, just add "Runner_" to the name of the input. 
     - For example, the runner equivalent to an input 
         ```json
         {"type": "RestInput", "name" : "rest_in", "port" : 4567}

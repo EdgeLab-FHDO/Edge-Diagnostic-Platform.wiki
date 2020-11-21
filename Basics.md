@@ -51,11 +51,46 @@ These can be of different types:
 ### Packet loss
 
 # Platform Terms and definitions
+
+The following definitions show the way certain concepts are understood by the platform and how they should be used when using it.
+
 ## Edge Node
+
 ## Edge Client
+
 ## Inputs and Outputs
+
+The inputs and outputs are the building blocks of the edge diagnostics platform.
+
+**Inputs** are command sources for the platform. Based on what is read on an input, the platform will perform a specific action or activate a specific output. 
+
+**Outputs** are the platform's command targets. Based on readings from the inputs, or specific actions inside the program, the platform triggers the outputs to perform certain functionality or produce some resource.
+
+There is different types of [Inputs](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types) and [Outputs](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types) supported by the platform, according to the different functionalities.
+
 ## Connections
-## Event
-## Scenario
+
+Connections, allow for configuration of the platform. It creates routes between input and output instances allowing them to work together
+
+In other words, is an interaction between one of the inputs and one of the outputs, defined by which commands in the input trigger which commands in the output.
+
+
+## Events and Scenarios
+
+An Event, is understood as a command sent to the platform in order to perform a specific operation in a given time. This means, an event is described by the command it sends and the time instant in which this command should be executed.
+
+Events can contain anything from triggering platform's functionalities, to loading files, sending REST resources or printing to console. 
+
+A Scenario, on the other hand, is defined as a series of events that happen with a defined and guaranteed total timing. 
+
+To understand events and scenarios in more detail, as well as how to define and use them, check the [Scenario Definition](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Scenario-Definition) page.
+
 ## Runner
 
+In the platform, for each declared input instance, a thread will be created. This allows the platform to read from each input, process the command and trigger the appropriate (connected) outputs. This thread related to an input is called a Runner.
+
+A runner may have multiple outputs but only one input defined in the configuration.
+
+> Note that a runner is generated for each instance, not input type, so if N instances of the same input type are declared, N runners will be created.
+
+By default, the main thread, or main runner runs with console input as defined input.

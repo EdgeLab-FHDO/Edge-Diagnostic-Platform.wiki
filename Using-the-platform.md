@@ -12,15 +12,13 @@ Before running, the platform needs to be configured, specifically two things nee
 1.	Inputs and Outputs of the Infrastructure Manager
 2.	Connections between them and the commands which each input sends to its connected outputs.
 
-The platform works by having inputs and outputs of different defined types, that perform certain functionality (RestInput for example, allows the platform to receive REST requests) and connecting them together via commands. These commands are read like a "dictionary" in the sense that a defined command in the input, maps to another command being sent to the output.
+The platform works by having [inputs and outputs](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#inputs-and-outputs) of different defined types, that perform certain functionality (RestInput for example, allows the platform to receive REST requests) and connecting them together via commands. These commands are read like a "dictionary" in the sense that a defined command in the input, maps to another command being sent to the output.
 
 Its also important to understand that the platform runs a different thread for each of the defined inputs and their connections.
 
 In order to specify all of this, the `/src/main/resources/Configuration.json` file is used in the following way:
 
 ## Inputs
-
-Inputs are command sources for the platform. Based on what is read on an input, the platform perform a specific action or activates a specific output. 
 
 In the `ioData` section, under `inputs`, the different inputs are defined. The basic definition of an input looks like:
 ```json
@@ -42,8 +40,6 @@ In the `ioData` section, under `inputs`, the different inputs are defined. The b
 
 ## Outputs
 
-Outputs are the platform's command targets. Based on readings from the inputs, or specific actions inside the program, the platform triggers the outputs to perform certain functionality or produce some resource.
-
 Also in the `ioData` section of the configuration file, under `outputs`, the output instances are defined. The format is the same as with the inputs:
 
 ```json
@@ -59,8 +55,6 @@ Also in the `ioData` section of the configuration file, under `outputs`, the out
 ## Connections
 
 Once the I/O definition is done, the other necessary configuration is the connection definition.
-
-A connection, in this context, is an interaction between one of the inputs and one of the outputs, defined by which commands in the input trigger which commands in the output.
 
 The model for defining a connection in the configuration file is: 
 
