@@ -30,7 +30,7 @@
  curl http://localhost:4567/limit 
  ```
 # Node Registration
-  Register a node in the platform.
+  Register a node in the platform, based on the platforms [definition](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#edge-node-1).
 
 ## **URL**
 
@@ -45,11 +45,11 @@
   - `Content-Type`: `application/json`
   - Body: JSON object with the following fields:
 
-      Field | Type | Description | Example
-      ---|---|---|---
-      id | String | Unique identifier of the node | `"node_1"`
-      ipAddress | String | IP address (and port) of the node | `"172.10.0.111:10800"`
-      connected | boolean | Whether the node is still online or not | `true`
+      Field | Type | Example
+      ---|---|---
+      id | String |  `"node_1"`
+      ipAddress | String  | `"172.10.0.111:10800"`
+      connected | boolean  | `true`
 
 ## **Response:**
 
@@ -66,7 +66,7 @@
 }'
  ```
 # Client Registration
-Register a client in the platform.
+Register a client in the platform , based on the platforms [definition](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#edge-client-1).
 
 ## **URL**
 
@@ -81,9 +81,9 @@ Register a client in the platform.
   - `Content-Type`: `application/json`
   - Body: JSON object with the following fields:
 
-      Field | Type | Description | Example
-      ---|---|---|---
-      id | String | Unique identifier of the client | `"client_1"`
+      Field | Type  | Example
+      ---|---|---
+      id | String |  `"client_1"`
         
 
 ## **Response:**

@@ -42,21 +42,90 @@ These can be of different types:
 
 ### Match Making
 
+# TODO
+
 ### Infrastructure Analysis
 
+# TODO
+
 ## Performance Measurement
+
+The quality of service (QoS) of a given service (network, cloud computing service, etc.) is defined as the measurement of performance which relates with the satisfaction of the user.
+
+To be able to measure this performance, metrics are used according to the service in question.
+
+For evaluating cloud and edge infrastructure performance, different measurements can be used categorized for example in communication, computing, memory, storage, scalability and variability evaluation measurements . 
+
+This metrics, provide an insight into the infrastructure’s performance, allowing to compare it with similar deployments and diagnose possible errors and optimizations.
+
+Below, are some of the most important metrics explained
+
 ### E2E Latency
+
+End-to-end (E2E) latency is defined as the total time it takes for an application to produce a result for a given input. 
+
+Being E2E means accounting for not only computing times but also communication or virtualization delays and in general any delay that appears on the path of the data. 
+
+An example, showing an edge video processing scenario is shown to illustrate the concept of E2E Latency.
+
+![image](https://user-images.githubusercontent.com/64461123/99960681-70bceb80-2d8d-11eb-80f6-5d9d700d1961.png)
+
 ### Jitter
+
+Jitter is the variance in network latency, in other words how stable is the value measured for the latency. 
+
+Jitter is a random phenomenon, nevertheless, is mostly undesired specially for applications that not only require low latency, but also a stable value. 
+This is measured, by looking at the distribution of the latency in the packets sent in a given moment or scenario.
+
+![image](https://user-images.githubusercontent.com/64461123/99975408-7a9d1980-2da2-11eb-98a3-0a44137b6cfe.png)
+
+
 ### Throughput
+
+A system’s throughput can be defined as the successful number of messages received in a timeframe.
+
+In practice, and when evaluating performance of real infrastructure, this concept is no different from a bandwidth measurement (the actual throughput is equal to the effective bandwidth)
+
+This means, that the throughput of a system effectively shows the maximum amount of data the system can handle (measured in bits per second) and is influenced by the system’s theoretical bandwidth and latency constraints, as well as other factors like signal-to-noise ratio and hardware limitations (thus in both directions might be different).
+
+For more information and examples check:
+- [This article in DNSStuff](https://www.dnsstuff.com/network-throughput-bandwidth)
+- [This article and example](https://www.sas.co.uk/blog/what-is-network-latency-how-do-you-use-a-latency-calculator-to-calculate-throughput)
+
 ### Packet loss
+
+This metric relates to the amount of loss packages (in relation with the number of sent ones) in a given communication scenario.
+
+Specifically, packet loss occurs when one or more packets of data across a network fail to reach their destination. This can be caused mainly by network congestion or random bit errors due to different external conditions (like weather or electromagnetic field, etc.) in the case of wireless communication.
+
+### CPU Usage
+
+This metric shows how much computational work a given processing system performs. Is normally measured in percentage of CPU Load.
+
+Is important to measure it (along with other resource utilization metrics) in order to identify bottlenecks in the network, and even more to check an even distribution of load in a distributed heterogenous environment like an edge infrastructure. 
+
 
 # Platform Terms and definitions
 
 The following definitions show the way certain concepts are understood by the platform and how they should be used when using it.
 
 ## Edge Node
+The platform works with an abstraction of an Edge node.
+This abstraction, or model, defines the edge node as an object with the following characteristics:
+
+Characteristic  | Description | Example
+---|---|---
+ID  | Unique identifier of the node, it will be used to reference this node | `"node_1"`
+Access address  | IP address (and port) of the node, where clients can access their services | `"172.10.0.111:10800"`
+Status  | Whether the node is still connected to a certain client  or not | `true`
 
 ## Edge Client
+
+Same as with edge nodes, the platform also works with an abstraction of the edge clients. Its is defined by the following characteristics:
+
+Characteristic | Description | Example
+---|---|---
+ID  | Unique identifier of the client | `"client_1"`
 
 ## Inputs and Outputs
 
