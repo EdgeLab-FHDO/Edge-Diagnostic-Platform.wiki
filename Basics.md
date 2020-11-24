@@ -28,6 +28,10 @@ Normally, the nodes are aware of their location (both geographical and in the ne
 
 It possible for nodes to be virtual, in the sense that there is no physical edge nodes but they are virtualizations in real hardware (In the form of virtual machines or containers for example). This piece of HW can also be used for many other things unrelated to the edge infrastructure. This concept can be taken to the next level by platforms like [AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki) which simulate an entire infrastructure (node interconnection) based on docker containers. 
 
+#### **Infrastructure Analysis**
+
+
+
 ### **Edge Client**
 
 An edge client can be defined as any application, running in a data source (mobile phones, IoT devices, automobiles, VR headsets, web applications, etc.) which will connect to an edge deployed infrastructure to take advantage of one or many of the benefits it brings (Computational offloading, bandwidth, privacy, etc.).
@@ -42,11 +46,12 @@ These can be of different types:
 
 ### Match Making
 
-# TODO
+When dealing with clients and node so different between each of them and having in mind that the different clients or applications don't consume the same amount of resources (CPU, Memory, etc.) and maybe do not need the same performance, match making is the action of selecting one (or many) appropriate nodes for an application.
 
-### Infrastructure Analysis
+In other words, match-making is quite literally matching a requesting client with the best (theoretically) node(s) to run it.
 
-# TODO
+According to the [ETSI Mobile Edge Computing Standard](https://www.etsi.org/deliver/etsi_gs/MEC/001_099/003/02.01.01_60/gs_MEC003v020101p.pdf) this selection is to be made by an orchestrator which has an overview of the clients and nodes available and uses constraints like latency, available resources, available services, among others, to make its decision. 
+
 
 ## Performance Measurement
 
