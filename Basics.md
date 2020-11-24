@@ -28,10 +28,6 @@ Normally, the nodes are aware of their location (both geographical and in the ne
 
 It possible for nodes to be virtual, in the sense that there is no physical edge nodes but they are virtualizations in real hardware (In the form of virtual machines or containers for example). This piece of HW can also be used for many other things unrelated to the edge infrastructure. This concept can be taken to the next level by platforms like [AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki) which simulate an entire infrastructure (node interconnection) based on docker containers. 
 
-#### **Infrastructure Analysis**
-
-
-
 ### **Edge Client**
 
 An edge client can be defined as any application, running in a data source (mobile phones, IoT devices, automobiles, VR headsets, web applications, etc.) which will connect to an edge deployed infrastructure to take advantage of one or many of the benefits it brings (Computational offloading, bandwidth, privacy, etc.).
