@@ -48,7 +48,7 @@ Get Server Command | -s  | REST End Point for getting the Server from Master | /
 
     - Running the sample Server application
       the run script for Server is `server_exe.sh`and it has the following parameters:
--i 13 -a edge-app -m https://localhost -b /node -p 10300
+
 Parameter | Argument | Description | Example
 ---|---|---|---
 Server ID | -i | The identification name that would be registered to the Master | server13 
