@@ -193,5 +193,32 @@ In order to drive an output of this type, the following commands are used:
 
 - `matchMaker assign_client $CLIENT_ID`: Perform match-making on the client given by `$CLIENT_ID`, selecting a node from the available registered node list. The match-making process is done according to a previously defined algorithm. 
 
+# SSH Client
+This type of output is used for interacting with remote UNIX terminals (BASH) via SSH.
+
+It provides the following functionalities:
+- Execute commands in a remote machine
+- Send files to a remote machine via [SCP](https://en.wikipedia.org/wiki/Secure_copy_protocol)
+
+To add it in the configuration file:
+```json
+{"type": "SSHClient","name": $NAME}
+```
+## Commands
+
+In order to drive an output of this type, the following commands need to be used:
+
+- `ssh setup $HOST $PORT $USERNAME $PASSWORD`: When receiving this command, an SSH client will be set up with the information where:
+    - `$HOST`: Is the remote machine's IP address
+    - `$PORT`: Is the portn enabled for SSH in the target machine (Normally 22)
+    - `USERNAME`: Is the username under which to access the remote machine
+    - `$PASSWORD`: Is the password related to the username above (For access and sudo operations)
+- `ssh execute (-b|-f) $COMMAND`: Executes the command in the remote machine. The client has to be setup first (with the `setup` command) otherwise an exception will occur.
+    - After execute the display parameter flag should be used. Using the `-b` flag makes the command run in the background in the target machine and produces no output or waiting in the platform. `-f` flag does the opposite, exeucting the command, waiting for it to be finished and printing the output from the remote terminal into the console where the platform is executing.
+    - `$COMMAND`: Is the command to be executed. It can include spaces, be a `sudo` command and should always go in the last position.
+- `ssh sendFile $FROM $TO`: Sends a file to the remote machine. he client has to be setup first (with the `setup` command) otherwise an exception will occur.
+    - `$FROM`: Indicates the path in the local machine where the file is located
+    - `$TO`: Indicates the path in the remote machine where the file will be copied
+
 
 
