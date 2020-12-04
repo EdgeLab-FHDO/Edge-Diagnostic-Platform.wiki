@@ -213,12 +213,37 @@ In order to drive an output of this type, the following commands need to be used
     - `$PORT`: Is the portn enabled for SSH in the target machine (Normally 22)
     - `USERNAME`: Is the username under which to access the remote machine
     - `$PASSWORD`: Is the password related to the username above (For access and sudo operations)
+
 - `ssh execute (-b|-f) $COMMAND`: Executes the command in the remote machine. The client has to be setup first (with the `setup` command) otherwise an exception will occur.
+
     - After execute the display parameter flag should be used. Using the `-b` flag makes the command run in the background in the target machine and produces no output or waiting in the platform. `-f` flag does the opposite, exeucting the command, waiting for it to be finished and printing the output from the remote terminal into the console where the platform is executing.
     - `$COMMAND`: Is the command to be executed. It can include spaces, be a `sudo` command and should always go in the last position.
+
 - `ssh sendFile $FROM $TO`: Sends a file to the remote machine. he client has to be setup first (with the `setup` command) otherwise an exception will occur.
     - `$FROM`: Indicates the path in the local machine where the file is located
     - `$TO`: Indicates the path in the remote machine where the file will be copied
 
+# File Output
+This type of output is used for creating a file.
+
+It provides the following functionalities:
+- Creating a file with a desired encoding and content.
+- Appending content to an existing file
+
+To add it in the configuration file:
+```json
+{"type": "FileOutput","name": $NAME}
+```
+## Commands
+
+In order to drive an output of this type, the following commands need to be used:
+
+- `file_out encoding $ENCODING_NAME`: Sets the encoding of the file creator to an specific one given by `$ENCODING`. This parameter should be the canonical name (as defined for java.nio API) or an alias of one of the [supported encodings](https://docs.oracle.com/en/java/javase/12/intl/supported-encodings.html#GUID-187BA718-195F-4C39-B0D5-F3FDF02C7205). If this command is not used, the `FileOutput` will have UTF-8 encoding by default.
+
+- `file_out create $PATH $CONTENT`: Creates (or overwrites if existing) a file.
+    - `$PATH`: Is the path where the file will be created (including filename and extension)
+    - `$CONTENT`: Is the content to put on the file. It can include spaces and special characters and should always be last in the command
+
+- `file_out append $PATH $CONTENT`: Similar to the `create` command but appends to a file instead of overwriting. (If no file exists, still will create one)
 
 
