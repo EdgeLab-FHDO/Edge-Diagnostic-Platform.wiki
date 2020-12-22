@@ -31,7 +31,7 @@ For this experiment we will use the sample `runOpenCVDemo.json` scenario that yo
 5. Check in the attached terminal if everything is working properly
 
 ## Resource Limitation
-In the real world, applications in `Client` and `Node` might not be able to use all resources available to its respective machines, nor would the network condition 
+In the real world, applications in `Client` and `Node` might not be able to use all resources available to its respective machines, nor would the network condition be stable, to simulate such conditions in this demo, we would be using AdvantEdge and CGroup
 
 #### Limiting bandwith with AdvantEdge
 You can use AdvantEdge to simulate real world bandwith limitations, to do so you can:
@@ -62,7 +62,7 @@ When deploying your own application, make sure to pay attention to these:
 
 When deploying multiple instances of the Client and Servers, there are some changes that must be done to the deployed application in AdvantEDGE. The following changes can be made from AdvantEDGE's Configure page or by modifying the `marker-detection-test.yaml`
 
- - Setup in AdvantEDGE:
+#### Setup in AdvantEDGE:
 
 Value | Description | Example
 ---|---|---
@@ -76,8 +76,8 @@ Value | Description | Example
 port | The port exposed by the Edge Application node | 10300
 protocol | The protocol allowed on the exposed port | TCP
 
- - Running the sample Client application
-      the run script for Client is `client_exe.sh`and it has the following parameters:
+#### Running the sample Client application
+The run script for Client is `client_exe.sh`and it has the following parameters:
 
 Parameter | Argument | Description | Example
 ---|---|--- |--
@@ -86,8 +86,8 @@ MasterURL | -m | URL of the Master | https://localhost:4567
 Beat Command | -b  | REST End Point for the Client registry in the Master | /client/register
 Get Server Command | -s  | REST End Point for getting the Server from Master | /client/get_node
 
- - Running the sample Server application
-      the run script for Server is `server_exe.sh`and it has the following parameters:
+#### Running the sample Server application
+The run script for Server is `server_exe.sh`and it has the following parameters:
 
 Parameter | Argument | Description | Example
 ---|---|---|---
@@ -97,3 +97,17 @@ Port | -p  | Port that would be given to the Client by Master to establish TCP C
 MasterURL | -m | URL of the Master | https://localhost:4567
 Beat Command | -b  | REST End Point for the Server registry in the Master | /node/register
 Connected | -c  | OPTIONAL connected value of the Server | true
+
+### Heartbeat Debugging
+You can check if the `Master` received Heartbeat request from its members by adding the following connection to the `Configurations.json`
+
+`
+{
+    "in" : "rest_in",
+    "out" : "console_out",
+    "commands" : {
+        "register_client $client_as_json_string" : "console registered $client_as_json_string_registered",
+        "register_node $node_as_json_string" : "console registered $node_as_json_string_registered"
+    }
+},
+`
