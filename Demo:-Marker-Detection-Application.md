@@ -29,6 +29,7 @@ For this experiment we will use the sample `runOpenCVDemo.json` scenario that yo
 3. Run `docker attach` to `Client` in another terminal to check if everything's working
 4. Use the command `assign_client <client_id>` in `Master` console or run `curl -X POST <master_ip>/client/assign/<client_id>`
 5. Check in the attached terminal if everything is working properly
+6. Don't forget to terminate and delete Sandbox and scenarios for subsequent experiments
 
 ## Resource Limitation
 In the real world, applications in `Client` and `Node` might not be able to use all resources available to its respective machines, nor would the network condition be stable, to simulate such conditions in this demo, we would be using AdvantEdge and CGroup
@@ -60,7 +61,7 @@ When deploying your own application, make sure to pay attention to these:
 
 ### Modifying The AdvantEdge Deployment
 
-When deploying multiple instances of the Client and Servers, there are some changes that must be done to the deployed application in AdvantEDGE. The following changes can be made from AdvantEDGE's Configure page or by modifying the `marker-detection-test.yaml`
+When deploying multiple instances of the Client and Servers, there are some changes that must be done to the deployed application in AdvantEDGE. The following changes can be made from AdvantEDGE's Configure page or by modifying the `opencv-demo.yaml`
 
 #### Setup in AdvantEDGE:
 
@@ -101,7 +102,7 @@ Connected | -c  | OPTIONAL connected value of the Server | true
 ### Heartbeat Debugging
 You can check if the `Master` received Heartbeat request from its members by adding the following connection to the `Configurations.json`
 
-`
+```
 {
     "in" : "rest_in",
     "out" : "console_out",
@@ -109,5 +110,5 @@ You can check if the `Master` received Heartbeat request from its members by add
         "register_client $client_as_json_string" : "console registered $client_as_json_string_registered",
         "register_node $node_as_json_string" : "console registered $node_as_json_string_registered"
     }
-},
-`
+}
+```
