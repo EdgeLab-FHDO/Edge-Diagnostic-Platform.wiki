@@ -2,6 +2,7 @@
 ## [Basics](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics)
 ## [Using the platform](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform)
 - [Input Types](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types)
+  - [Configuring REST Input](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Configuring-REST-Input)
 - [Output Types](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types)
 - [Scenarios](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Scenario-Definition)
 - [REST API](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/REST-API)

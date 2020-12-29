@@ -15,7 +15,14 @@ As this is a **generic** POST input, the path or URL where this POST request wil
 To configure a URL for a `GenericPOST` input, just pass it in the `address field`. For example, let's say we want to send POST request to the URL `/post_test` :
 
 ```json
-{"type": "GenericPOST","name": "post_test","address": "/post_test","port": 4567, "command" :  $COMMAND,  "information": $INFORMATION, "@IOType" : "CustomCommand"
+{
+    "type": "GenericPOST",
+    "name": "post_test",
+    "address": "/post_test",
+    "port": 4567,
+    "command" :  $COMMAND,
+    "information": $INFORMATION,
+    "@IOType" : "CustomCommand"
 }
 ```
 
@@ -26,7 +33,14 @@ For this, the placeholder `$body` should be used when defining the command. Give
 For example the input :
 
 ```json
-{"type": "GenericPOST","name": "post_test","address": "/post_test","port": 4567, "command" :  "test $body",  "information": [], "@IOType" : "CustomCommand"
+{
+    "type": "GenericPOST",
+    "name": "post_test",
+    "address": "/post_test",
+    "port": 4567,
+    "command" :  "test $body",
+    "information": [],
+    "@IOType" : "CustomCommand"
 }
 ```
 
@@ -59,7 +73,14 @@ Let's take the same example request from the last section
 ```
 But now, configure the `GenericPOST` input to extract both fields `name` and `number`:
 ```json
-{"type": "GenericPOST","name": "post_test2","address": "/post_test","port": 4567, "command" :  "test $name $number",  "information": ["name", "number"], "@IOType" : "CustomCommand"
+{
+    "type": "GenericPOST",
+    "name": "post_test2",
+    "address": "/post_test",
+    "port": 4567,
+    "command" :  "test $name $number",
+    "information": ["name", "number"],
+    "@IOType" : "CustomCommand"
 }
 ```
 > Notice that in both `command` and `information` the names used for the fields are exactly the same as they are in the original request. Otherwise, the parameter extraction will not work!
