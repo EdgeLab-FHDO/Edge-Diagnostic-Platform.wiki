@@ -18,10 +18,12 @@ To define an input of this type:
 ```
 > Like explained before, its recommended to name at least one ConsoleInput instance `console_in`.
 
-# REST Input
+# Generic POST
 To communicate with both clients (applications) and nodes, the platform provides a [[RESTful API|REST-API]] by having a simple REST server capability built in.
 
-This input type refers to the incoming REST requests and using it in the configuration, allows the platform to act based on the incoming request and perform different operations. It also defines the port in which the REST server will be deployed. 
+This input type refers to the incoming POST requests and using it in the configuration, allows the platform to act based on the incoming request and perform different operations. It also defines the port in which the REST server will be deployed. 
+
+It works by processing the request body and has two different configurations depending on what will be sent to the platform when read. It can be configured to pass the entire JSON request body or to extract values of fields inside the body to pass them to the platform
 
 An input of this type is required for executing:
 - Registration of both applications and nodes to the platform
@@ -29,16 +31,26 @@ An input of this type is required for executing:
 
 To define it:
 ```json
-{"type": "RestInput", "name" : $NAME, "port" : $REST_SERVER_PORT}
+{"type": "GenericPOST","name": $NAME,"address": "$ADDRESS","port": $REST_SERVER_PORT,
+          "command" :  $COMMAND,
+          "information": $INFORMATION,
+          "@IOType" : "CustomCommand"
+}
 ```
+The information shown in the definition is:
+- `$NAME`: Name of the input (Used for connections)
+- `$ADDRESS`: URL where the POST Handler will listen for requests
+- `$REST_SERVER_PORT`: Port where the REST Server will be deployed.
+  
+    > In all `GenericPOST` inputs as well as `GenericGET` outputs the port number should be the same
+
+- `$COMMAND` and `$INFORMATION`: `$COMMAND` refers to the command that this input will send to the platform when read. `$INFORMATION` specifies which information (field values) to look for in the body to extract. Depending on the desired behavior, the definitions change. This is clearly explained in [[this page|Configuring-REST-Input]]
+
+> Finally `"@IOType" : "CustomCommand"` should always be present as it allows the platform to distinguish these kinds of configurable input from the "normal" type where the command is fixed
 
 ## Pre-defined commands
 
-When the REST API of the platform is used for registration of applications and nodes and node assigning (Request are received), the commands this input gives to the system are predefined:
-
-- `register_client $CLIENT_AS_JSON_STRING`
-- `register_node $NODE_AS_JSON_STRING`
-- `assign_client $CLIENT_ID`
+As this is a customizable input, the commands are defined together with the input itself, therefore it has no predefined commands
 
 These commands are important to have in mind while defining connections with an input of this type.
 
@@ -62,7 +74,7 @@ Where the `$TYPE` parameter determines the algorithm to be used for the match-ma
 If no `$TYPE` is specified, the algorithm will random assigning by default (`MatchMaker-Random`)
 ## Pre-defined commands
 
-In order to automatically create the REST resource, this input gives a pre-defined command (Intended to be connected to a [RestOutput](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#rest-output)): 
+In order to automatically create the REST resource, this input gives a pre-defined command (Intended to be connected to a [GenericGET](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#GenericGET)): 
 
 - `give_node $CLIENT_ID $NODE_ID` 
 
