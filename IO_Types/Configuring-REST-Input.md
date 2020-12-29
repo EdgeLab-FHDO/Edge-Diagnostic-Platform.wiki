@@ -83,7 +83,7 @@ But now, configure the `GenericPOST` input to extract both fields `name` and `nu
     "@IOType" : "CustomCommand"
 }
 ```
-> Notice that in both `command` and `information` the names used for the fields are exactly the same as they are in the original request. Otherwise, the parameter extraction will not work!
+> Notice that in both `command` and `information` the names used for the fields are exactly the same as they are in the original request. Only parameters which are defined in `command` and `information` and have the same name in the request can be extracted!
 
 So, when being read by the platform, this new input will return
 ```
