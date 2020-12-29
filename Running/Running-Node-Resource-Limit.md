@@ -1,3 +1,4 @@
+# OUTDATED
 Control of node resources is an important feature of the Edge Diagnostics Platform. 
 
 Currently, the platform supports limiting the following resources in a node:

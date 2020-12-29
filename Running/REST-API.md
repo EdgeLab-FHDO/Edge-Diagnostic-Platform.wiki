@@ -1,3 +1,4 @@
+# OUTDATED
 # Node Resource Control
   Fetch the resource used to [[limit|Limit-Script]] a node's CPU usage
 

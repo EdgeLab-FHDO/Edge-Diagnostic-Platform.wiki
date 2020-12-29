@@ -1,3 +1,4 @@
+# OUTDATED
 Match-making and in a more general way (edge) resource allocation is one of the platform's main functionalities. Summarized, its the task of assigning the "best" node to a certain application based on different criteria (can include performance, resources available, latency, etc.)
 
 To understand the theoretical background behind the Match-Making process, refer to the [[Basics]] section. 

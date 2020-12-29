@@ -1,3 +1,4 @@
+# OUTDATED
 In this section the output types that can be defined in the platform's configuration and their functionalities are explained. Also, the commands use to drive them are shown and explained.
 
 # Master Utility
