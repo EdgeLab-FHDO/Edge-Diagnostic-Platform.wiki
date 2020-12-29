@@ -12,11 +12,16 @@ Before running, the platform needs to be configured, specifically two things nee
 1.	Inputs and Outputs of the Infrastructure Manager
 2.	Connections between them and the commands which each input sends to its connected outputs.
 
-The platform works by having [inputs and outputs](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#inputs-and-outputs) of different defined types, that perform certain functionality (RestInput for example, allows the platform to receive REST requests) and connecting them together via commands. These commands are read like a "dictionary" in the sense that a defined command in the input, maps to another command being sent to the output.
+The platform works by having [inputs and outputs](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#inputs-and-outputs) of different defined types, that perform certain functionality (GenericPOST for example, allows the platform to receive POST REST requests) and connecting them together via commands. These commands are read like a "dictionary" in the sense that a defined command in the input, maps to another command being sent to the output.
 
 Its also important to understand that the platform runs a different thread for each of the defined inputs and their connections.
 
-In order to specify all of this, the `/src/main/resources/Configuration.json` file is used in the following way:
+By default the platform reads the `/src/main/resources/Configuration.json` file where all of this is specified. Therefore, to create custom configurations for specific use cases there are two options:
+
+1. Modify the `/src/main/resources/Configuration.json` file
+2. Create a new configuration `.json` file somewhere and pass the path as an argument when running the platform (See [below](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform#running-the-app))
+
+Whatever option you choose, the configuration file has to contain the following information:
 
 ## Inputs
 
@@ -28,9 +33,14 @@ In the `ioData` section, under `inputs`, the different inputs are defined. The b
 
 - The `name` parameter just gives the defined input instance a unique name, which will help in the next configuration steps to be able to refer to a specific instance. 
 
-- For certain input types, the definition of a `port` is also possible. This again can be seen in the [[Input-Types]] section, and is defined like this:
+- For certain input types, the definition of a `port` or an `address` among other parameters is also possible. This again can be seen in the [[Input-Types]] section, and it looks something like this:
   ```json
-  {"type": "RestInput","name": "rest_in", "port":4567}
+  {
+    "type": "GenericPOST","name": "node_in_rest","address": "/node/register","port": 4567,
+    "command" :  "register_node $body",
+    "information": [],
+    "@IOType" : "CustomCommand"
+  }
   ```
 
 > Is important to mention that there always needs to be an input defined with `name : "console_in`. This is required by the platform to create the main thread and start working. Therefore, and to assure that commands can always be send from console, we recommend always having the following input defined:
@@ -46,7 +56,7 @@ Also in the `ioData` section of the configuration file, under `outputs`, the out
 {"type": "ConsoleOutput","name": "console_out"}
 ```
 - For the available output types, and their functionality, refer to the [[Output Types|Output-Types]] page.
-- As well as for the inputs, certain output types can include a port definition, for example:
+- As well as for the inputs, certain output types can include a port definition (among other parameters), for example:
 
     ```json
     {"type": "AdvantEdgeClient","name": "advant_e","port" : 10500}
@@ -166,6 +176,11 @@ Once the configuration file is defined as explained in the last section, to run 
     ```bat
     .\gradlew --console=plain run
     ``` 
+
+    If you want to use a custom configuration file located in `<PATH>`:
+    ```bat
+    .\gradlew --console=plain run --args=<PATH>
+    ```
 The application should run, and start asking for an input command. This can be a command defined in the configuration file, under any of the connections for the [ConsoleInput](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#console-input) with name `console_in`.
 
 ## Building from source
