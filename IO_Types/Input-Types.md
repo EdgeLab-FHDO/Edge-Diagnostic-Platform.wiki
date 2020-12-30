@@ -19,7 +19,7 @@ To define an input of this type:
 > Like explained before, its recommended to name at least one ConsoleInput instance `console_in`.
 
 # Generic POST
-To communicate with both clients (applications) and nodes, the platform provides a [[RESTful API|REST-API]] by having a simple REST server capability built in.
+To communicate with both clients (applications) and nodes, the platform provides a [RESTful API](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/REST-API) by having a simple REST server capability built in. However, this is entirely configurable and custom routes can be specified to tailor the API to the use case of the platform
 
 This input type refers to the incoming POST requests and using it in the configuration, allows the platform to act based on the incoming request and perform different operations. It also defines the port in which the REST server will be deployed. 
 

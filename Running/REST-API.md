@@ -1,10 +1,11 @@
-# OUTDATED
+The REST API of the platform is entirely customizable, therefore, depending on the configuration of [`GenericGET`](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#generic-get) and [`GenericPOST`](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#generic-post) IOs, the paths will be different. However, the required bodies for requests stay the same as specified in this page.
+
 # Node Resource Control
   Fetch the resource used to [[limit|Limit-Script]] a node's CPU usage
 
 ## **URL**
 
-  `/node/limit`
+  *To be configured in a [`GenericGET`](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#generic-get) definition*
 
 ## **Method:**
   
@@ -30,12 +31,22 @@
  ```
  curl http://localhost:4567/limit 
  ```
+
+ For a configuration with an input:
+ ```json
+ {"type":  "NodeResourceLimiter", "name": $NAME}
+ ```
+And outputs:
+ ```json
+ {"type": "GenericGET","name": $NAME, "address": "/limit","port": 4567},
+ {"type":  "NodeResourceLimiter", "name": $NAME}
+ ```
 # Node Registration
   Register a node in the platform, based on the platforms [definition](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#edge-node-1).
 
 ## **URL**
 
-  `/node/register`
+  *To be configured in a [`GenericPOST`](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#generic-post) definition*
 
 ## **Method:**
   
@@ -59,19 +70,33 @@
 
 ## **Sample Call:**
 
- ```bash
- curl -X POST http://localhost:4567/node/register -H 'content-type: application/json' -d '{
-    "id": "node1",
-    "ipAddress": 172.10.0.111,
-    "connected": true
+```bash
+curl -X POST http://localhost:4567/node/register -H 'content-type: application/json' -d '{
+  "id": "node1",
+  "ipAddress": 172.10.0.111,
+  "connected": true
 }'
+```
+For a configuration with inputs:
+ ```json
+{"type": "MatchMaker-Random","name": $NAME},
+{"type": "GenericPOST","name": $NAME,"address": "/node/register","port": 4567,
+        "command" :  "register_node $body",
+        "information": [],
+        "@IOType" : "CustomCommand"
+}
  ```
+And outputs:
+ ```json
+{"type": "MatchMaker-Random","name": $NAME}
+ ```
+
 # Client Registration
 Register a client in the platform , based on the platforms [definition](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#edge-client-1).
 
 ## **URL**
 
-  `/client/register`
+  *To be configured in a [`GenericPOST`](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#generic-post) definition*
 
 ## **Method:**
   
@@ -94,10 +119,23 @@ Register a client in the platform , based on the platforms [definition](https://
 
 ## **Sample Call:**
 
- ```bash
-curl -X POST http://localhost:4567/client/register -H 'content-type: application/json' -d '{
-	"id" : "client1"
-}'
+```bash
+  curl -X POST http://localhost:4567/client/register -H 'content-type: application/json' -d '{
+  "id" : "client1"
+  }'
+```
+For a configuration with inputs:
+ ```json
+{"type": "MatchMaker-Random","name": $NAME},
+{"type": "GenericPOST","name": $NAME,"address": "/client/register","port": 4567,
+        "command" :  "register_client $body",
+        "information": [],
+        "@IOType" : "CustomCommand"
+}
+ ```
+And outputs:
+ ```json
+{"type": "MatchMaker-Random","name": $NAME}
  ```
 # Client Assignment
 
@@ -105,36 +143,53 @@ Perform match-making on a given client (should be registered first)
 
 ## **URL**
 
-    `/client/assign/:client_id`
+  *To be configured in a [`GenericPOST`](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#generic-post) definition*
+
 
 ## **Method:**
   
   `POST`
   
-##  **URL Params**
-
-   **Required:**
- 
-   `client_id=[String]` : ID of the registered client to perform match-making on
-
-
 ## **Data**
 
-  *None*
+  - `Content-Type`: `application/json`
+  - Body: JSON object with the following fields:
+
+      Field | Type  | Example
+      ---|---|---
+      id | String |  `"client_1"`
 
 ## **Response:**
   - **200**: Request send successfully (Not necessarily client assigned)
 
 ## **Sample Call:**
 
-  ```bash
-  curl -X POST http://localhost:4567/client/assign/client1
-  ```
+```bash
+curl -X POST http://localhost:4567/client/assign -H 'content-type: application/json' -d '{
+  "id" : "client1"
+  }'
+```
+
+For a configuration with inputs:
+ ```json
+{"type": "MatchMaker-Random","name": $NAME},
+{"type": "GenericPOST","name": $NAME,"address": "/client/assign","port": 4567,
+        "command" :  "assign_client $id",
+        "information": ["id"],
+        "@IOType" : "CustomCommand"
+      }
+ ```
+And outputs:
+ ```json
+{"type": "MatchMaker-Random","name": $NAME}
+ ```
+
+
 # Node Information Delivery
 Fetch a resource containing connecting information about an assigned node for a given client
 ## **URL**
 
-  `/client/get_node/:client_id`
+  *To be configured in a [`GenericGET`](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#generic-get) definition*
 
 ## **Method:**
 
@@ -157,3 +212,11 @@ Fetch a resource containing connecting information about an assigned node for a 
 ```bash
 curl http://localhost:4567/client/get_node/client1
 ```
+
+For a configuration with inputs:
+ ```json
+{"type": "MatchMaker-Random","name": $NAME},
+And outputs:
+ ```json
+{"type": "GenericGET","name": $NAME, "address": "/client/get_node/:client_id","port": 4567}
+ ```
