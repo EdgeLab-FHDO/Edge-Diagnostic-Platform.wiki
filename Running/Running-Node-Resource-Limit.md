@@ -1,4 +1,3 @@
-# OUTDATED
 Control of node resources is an important feature of the Edge Diagnostics Platform. 
 
 Currently, the platform supports limiting the following resources in a node:
@@ -16,24 +15,29 @@ Check the [[Limit Script|Limit-Script]] section to see how the limits are read a
 
 ## Running Steps
 
-1. Configure the platform to perform Node Resource Control. For this, the configuration file needs to be defined in the following way:
+1. Configure the platform to perform Node Resource Control. For this, the configuration file needs to be defined in the following way (This can be the `src/main/resources/Configuration.json` file or any other):
 
     - The required inputs and outputs are: 
         - Input of type `ConsoleInput` called `console_in` 
-        - `RestInput` input for defining the port for the REST server.
-        - `RestOutput` output for producing the REST resource needed for limiting the CPU.
-        - `MasterUtility` output for being able to exit the execution and starting the REST server.
+        - `NodeResourceLimiter` input for creating the resource to be sent via REST.
+        - `NodeResourceLimiter` output for creating the limit
+        - `GenericGET` output for producing the REST resource needed for limiting the CPU.
+        - `MasterUtility` output for being able to exit the execution.
 
     - The connections required are:
         - Between the `ConsoleInput` and `MasterUtility` to start the rest server and exit.
-        - Between the `ConsoleInput` and `RestOutput` to control which processes get limited.
+        - Between the `ConsoleInput` and `NodeResourceLimiter` to control which processes get limited.
+        - Between the `NodeResourceLimiter` and `GenericGET` to create the REST resource to be consumed
 
-2. Follow the [steps](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Limit-Script#Running-the-script) for running the `limit.sh` script in each of the nodes. Have in mind that the address where the limit resource will be made available is defined in the [[REST API|REST-API]]
+2. Follow the [steps](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Limit-Script#Running-the-script) for running the `limit.sh` script in each of the nodes. Have in mind that the address where the limit resource will be made available is defined in the `GenericGET` output.
 
 3. Run the platform
-4. Start the REST server
-5. Type in the input command defined to map to the `restOut limit $TAG $CPU_LIMIT [$PERIOD_US]` control command in the [RestOutput](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#rest-output)
-6. In all machines where the `limit.sh` script is running, the processes that are related to `$TAG` will be limited.
+4. ~~Start the REST server~~ **See note**
+5. Type in the input command defined to map to the `limit cores $TAG $CPU_LIMIT [$PERIOD_US]` control command in the [NodeResourceLimiter](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#node-limiter)
+6. Connect the `NodeResourceLimiter` to the `GenericGET` output via its [predefined command](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#pre-defined-commands-2) : `set_limits $LIMITS`
+7. In all machines where the `limit.sh` script is running, the processes that are related to `$TAG` will be limited.
+
+>  As of right now, the platform performs an "autostart" for all declared inputs, so step 4. can be safely skipped
 
 ## Example
 
@@ -42,29 +46,38 @@ Like explained above, the first step is to define the configuration file. Having
 ```json
 {
   "ioData": {
-      "inputs": [
-        {"type": "ConsoleInput","name": "console_in"},
-        {"type": "RestInput","name": "rest_in", "port": 4567}
-      ],
-      "outputs": [
-        {"type": "RestOutput","name": "rest_out"},
-        {"type": "MasterUtility","name": "util"}
-      ]
-    },
+    "inputs": [
+      {"type": "ConsoleInput","name": "console_in"},
+      {"type":  "NodeResourceLimiter", "name": "limit"}
+    ],
+    "outputs": [
+      {"type": "MasterUtility","name": "util"},
+      {"type": "GenericGET","name": "rest_limit", "address": "/limit","port": 4567},
+      {"type": "NodeResourceLimiter", "name": "limit"}
+    ]
+  },
   "connections" : [
     {
       "in" : "console_in",
       "out" : "util",
       "commands" : {
         "exit" : "util exit",
-        "start_rest_server" : "util runRunner RestServer"
+        "start_rest_server" : "util runRunner RestServer",
+        "start_runner $runner_name" : "util runRunner $runner_name"
       }
     },
     {
       "in" : "console_in",
-      "out" : "rest_out",
+      "out" : "limit",
       "commands" : {
-        "limit_node $tag $CPU_limit" : "restOut limit $tag $CPU_limit"
+        "limit_node $tag $CPU_limit" : "limit cores $tag $CPU_limit"
+      }
+    },
+    {
+      "in" : "limit",
+      "out" : "rest_limit",
+      "commands" : {
+        "set_limits $limits" : "toGET resource $limits"
       }
     }
   ]
@@ -72,7 +85,7 @@ Like explained above, the first step is to define the configuration file. Having
 ```
 Note that:
 - The REST server is defined on the port `4567`
-- The simple version of the `restOut limit $TAG $CPU_LIMIT [$PERIOD_US]` command is used where the period is left by default in `100000`. Check [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#rest-output) for more information.
+- The simple version of the `limit cpu $TAG $CPU_LIMIT [$PERIOD_US]` command is used where the period is left by default in `100000`. Check [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#rest-output) for more information.
 
 ### **Virtual Machine**
 
@@ -104,7 +117,7 @@ To do this, open different terminals and in each one type
 bash dummy.sh node1
 ```
 The terminal should start filling with the following message:
-```shell
+```
 Executing something in node with tag: node1
 ```
 Repeat this process for the other two terminals (for `node1`) and for the ones that have `node2` and `node3` as parameters (Total of 6 times)
@@ -119,11 +132,6 @@ Once everything is up and running in the virtual machine, go back and run the pl
 
 ```bat
 .\gradlew --console=plain run
-```
-
-Then, start the REST server by typing:
-```
-start_rest_server
 ```
 
 Finally, send a limit command for processes under `node1` to half of the CPU using:
@@ -142,5 +150,7 @@ sudo cgclassify -g cpu:/node1 5970 5973 5977
 ```
 
 Meaning that all three processes (their process ID shown) which were "deployed" to `node1` are put into a CPU Bandwidth limited group with the parameters read (Period and Quota) which means only 50% of the CPU is made available to them.
+
+> The PIDs shown in the result `sudo cgclassify -g cpu:/node1 5970 5973 5977` will be different for each machine
 
 
