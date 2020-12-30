@@ -17,13 +17,15 @@ In order to define it, the format is the following:
 In order to drive an output of this type, the following commands need to be used:
 
 - `util exit`: Stops all running threads and exits the platform safely
-- `util runRunner $RUNNER_NAME`: Starts a [runner](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#runner) related to one of the inputs (different for the main thread that is started automatically for `console_in`). To know the `$RUNNER_NAME`, just add "Runner_" to the name of the input. 
+- `util runRunner $RUNNER_NAME` **See note below**: Starts a [runner](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#runner) related to one of the inputs (~~different for the main thread that is started automatically for `console_in`~~). To know the `$RUNNER_NAME`, just add "Runner_" to the name of the input. 
     - For example, the runner equivalent to an input 
         ```json
         {"type": "MatchMaker-Random","name": "match_m"},
         ```
         would be `Runner_match_m`
     - A special case of this command is `util runRunner RestServer`, which starts the platform's REST server 
+> As of right now, the platform performs an "autostart" for all declared inputs, this means all runners are started automatically so the `runRunner` command, although valid, is not required,
+
 
 # Console Output
 This type of output is used for printing in the machine's standard output (Terminal).

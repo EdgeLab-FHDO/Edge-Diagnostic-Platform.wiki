@@ -77,9 +77,7 @@ Like mentioned above, the first step is to configure the platform before running
       "in" : "console_in",
       "out" : "util",
       "commands" : {
-        "exit" : "util exit",
-        "start_rest_server" : "util runRunner RestServer",
-        "start_runner $runner_name" : "util runRunner $runner_name"
+        "exit" : "util exit"
       }
     },
     {
