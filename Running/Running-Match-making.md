@@ -1,4 +1,3 @@
-# OUTDATED
 Match-making and in a more general way (edge) resource allocation is one of the platform's main functionalities. Summarized, its the task of assigning the "best" node to a certain application based on different criteria (can include performance, resources available, latency, etc.)
 
 To understand the theoretical background behind the Match-Making process, refer to the [[Basics]] section. 
@@ -15,45 +14,64 @@ The platform currently supports the following Match-making algorithms:
     ```
 
 # Running Steps
-1. Define the configuration of the platform in the `/src/main/resources/Configuration.json` file:
+1. Define the configuration of the platform in the `/src/main/resources/Configuration.json` file or create a new file somewhere else:
 
     - For Match-making Its required to have the following I/O definitions:
         - Input of type `ConsoleInput` called `console_in` 
-        - `RestInput` input for handling client and node registrations as well as assignment requests, as well as defining the port for the REST server.
+        - 3 different `GenericPOST` inputs for handling client and node registrations and assignment requests, as well as defining the port for the REST server.
         - `MatchMaker` input and output with the same name (same instance). It can be of any of the supported types (see above).
-        - `RestOutput` output
+        - `GenericGET` output
         - `MasterUtility` output, to be able to exit the app and run the REST server and the input threads.
 
     - The connections needed are:
-        - Between the `ConsoleInput` and the `MasterUtility` to start the different threads needed (REST server, `RestInput` and `MatchMaker`)
-        - Between the `RestInput` and the `MatchMaker` instance to handle all requests
-        - Between the `MatchMaker` and the `RestOutput` to be able to deliver the connection information to the client.
+        - Between the `ConsoleInput` and the `MasterUtility` to start the different threads needed (REST server, `GenericPOST` and `MatchMaker`)
+        - Between the different `GenericPOST` and the `MatchMaker` instance to handle all requests
+        - Between the `MatchMaker` and the `GenericGET` to be able to deliver the connection information to the client.
 2. Run the application
-3. Start the REST server
-4. Start the threads for the `RestInput` and `MatchMaker` inputs
+3. ~~Start the REST server~~ **(See Note)**
+4. ~~Start the threads for the `GenericPOST` and `MatchMaker` inputs~~ **(See Note)**
 5. Register the node via a POST request (Check the REST API [[specification|REST-API]]).
 6. Register the client via a POST request (Check the REST API [[specification|REST-API]])
 7. Send an assignment request from the client (Check the REST API [[specification|REST-API]])
 8. Fetch the connection information from the client with a GET request (Check the REST API [[specification|REST-API]])
 
+> As of right now, the platform performs an "autostart" for all declared inputs, so steps 3. and 4. can be safely skipped
+
+
 # Example
 
-Like mentioned above, the first step is to configure the platform before running . After following the steps, the configuration file would look like:
+Like mentioned above, the first step is to configure the platform before running . Like mentioned [before] , when defining the configuration file, there are two options possible. In this example, we will simply rewrite the `/src/main/resources/Configuration.json` file, so no arguments have to be passed when running. After following the steps, the configuration file would look like:
 
 ```json
 {
   "ioData": {
-      "inputs": [
-        {"type": "ConsoleInput","name": "console_in"},
-        {"type": "RestInput","name": "rest_in", "port": 4567},
-        {"type": "MatchMaker-Random","name": "match_m"}
-      ],
-      "outputs": [
-        {"type": "RestOutput","name": "rest_out"},
-        {"type": "MasterUtility","name": "util"},
-        {"type": "MatchMaker-Random","name": "match_m"}
-      ]
-    },
+    "inputs": [
+      {"type": "ConsoleInput","name": "console_in"},
+      {"type": "MatchMaker-Random","name": "match_m"},
+      {"type": "GenericPOST","name": "client_in_rest","address": "/client/register","port": 4567,
+        "command" :  "register_client $body",
+        "information": [],
+        "@IOType" : "CustomCommand"
+      },
+      {"type": "GenericPOST","name": "node_in_rest","address": "/node/register","port": 4567,
+        "command" :  "register_node $body",
+        "information": [],
+        "@IOType" : "CustomCommand"
+      },
+      {"type": "GenericPOST","name": "assignment_rest","address": "/client/assign","port": 4567,
+        "command" :  "assign_client $id",
+        "information": ["id"],
+        "@IOType" : "CustomCommand"
+      }
+
+    ],
+    "outputs": [
+      {"type": "ConsoleOutput","name": "console_out"},
+      {"type": "GenericGET","name": "get_output", "address": "/client/get_node/:client_id","port": 4567},
+      {"type": "MasterUtility","name": "util"},
+      {"type": "MatchMaker-Random","name": "match_m"}
+    ]
+  },
   "connections" : [
     {
       "in" : "console_in",
@@ -65,19 +83,31 @@ Like mentioned above, the first step is to configure the platform before running
       }
     },
     {
-      "in" : "rest_in",
+      "in" : "client_in_rest",
       "out" : "match_m",
       "commands" : {
-        "register_client $client_as_json_string" : "matchMaker register_client $client_as_json_string",
-        "register_node $node_as_json_string" : "matchMaker register_node $node_as_json_string",
+        "register_client $client_as_json_string" : "matchMaker register_client $client_as_json_string"
+      }
+    },
+    {
+      "in" : "node_in_rest",
+      "out" : "match_m",
+      "commands" : {
+        "register_node $node_as_json_string" : "matchMaker register_node $node_as_json_string"
+      }
+    },
+    {
+      "in" : "assignment_rest",
+      "out" : "match_m",
+      "commands" : {
         "assign_client $client_id" : "matchMaker assign_client $client_id"
       }
     },
     {
       "in" : "match_m",
-      "out" : "rest_out",
+      "out" : "get_output",
       "commands" : {
-        "give_node $client_id $node_id": "restOut sendNode $client_id $node_id"
+        "give_node $client_id $node_json_body": "toGET resource $client_id $node_json_body"
       }
     }
   ]
@@ -111,12 +141,13 @@ To see the body definitions for the request, again, check the [[API Specificatio
 
 Once all of that is defined, the next steps can be followed by running the platform, starting the server and the threads and simulating the requests:
 
-![match_m](https://user-images.githubusercontent.com/64461123/98796045-3bb6ad80-240b-11eb-99e9-8a814f4db6a4.gif)
+![match_m](https://user-images.githubusercontent.com/64461123/103353345-e3b23400-4aa8-11eb-929c-0463108c784e.gif)
+
 
 As we can see above:
-- The rest server is started with the command `start_rest_server` that was defined in the configuration file.
+<!-- - The rest server is started with the command `start_rest_server` that was defined in the configuration file.
 
-- The input threads are started with `startRunner Runner_rest_in` and `startRunner Runner_match_m`, this is also defined in the configuration file and the runner names, follow the specification explained [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#master-utility)
+- The input threads are started with `startRunner Runner_rest_in` and `startRunner Runner_match_m`, this is also defined in the configuration file and the runner names, follow the specification explained [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#master-utility) -->
 
-- The match making process was a success, with the client getting assigned the `node3` and getting the needed information to connect to it.
+- The match making process was a success, with the client getting assigned the `node2` and getting the needed information to connect to it.
 
