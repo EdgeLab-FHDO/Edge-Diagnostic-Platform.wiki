@@ -1,4 +1,3 @@
-# OUTDATED
 In this section the output types that can be defined in the platform's configuration and their functionalities are explained. Also, the commands use to drive them are shown and explained.
 
 # Master Utility
@@ -21,10 +20,10 @@ In order to drive an output of this type, the following commands need to be used
 - `util runRunner $RUNNER_NAME`: Starts a [runner](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#runner) related to one of the inputs (different for the main thread that is started automatically for `console_in`). To know the `$RUNNER_NAME`, just add "Runner_" to the name of the input. 
     - For example, the runner equivalent to an input 
         ```json
-        {"type": "RestInput", "name" : "rest_in", "port" : 4567}
+        {"type": "MatchMaker-Random","name": "match_m"},
         ```
-        would be `Runner_rest_in`
-    - A special case of this command is `util runRunner RestServer`, which starts the platform's REST server (Independently from `RestInput` declared inputs)
+        would be `Runner_match_m`
+    - A special case of this command is `util runRunner RestServer`, which starts the platform's REST server 
 
 # Console Output
 This type of output is used for printing in the machine's standard output (Terminal).
@@ -42,34 +41,35 @@ In order to drive an output of this type, the following commands need to be used
 
 - `console $PARAMETER`: When receiving this command, the output will print whatever is in `$PARAMETER` to the standard output
 
-# REST Output
+# Generic GET
 
-This type of output is used for creating REST resources as response to certain actions or requests. The resources are then consumed by the application or node via a GET request.
+This type of output is used for creating REST resources as response to certain actions or requests. The resources are then to be consumed by an application or node via a GET request. 
+
+As it name indicates, it represent generic GET routes that can me customized regarding URL. This customization includes the creation of routes that handle named parameters in the path (for example parameter `name` in `/hello/:name`).
 
 It provides the following functionalities:
-- Node Resource Control
-- Match-making Node Assignment
+- Creation of REST Resources to be consumed by GET requests (Both normal request and with path parameters)
 
 To add it in the configuration file:
 ```json
-{"type": "RestOutput","name": $NAME}
+{"type": "GenericGET","name": $NAME, "address": $ADDRESS ,"port": $REST_SERVER_PORT},
 ```
+
+Here:
+
+- `$NAME` is the name of the output (Used for connections)
+- `$ADDRESS` is the URL where the GET request can consume the resource generated
+- `$REST_SERVER_PORT` is the port where the REST Server will be deployed.
+  
+    > In all `GenericPOST` inputs as well as `GenericGET` outputs the port number should be the same
+
 ## Commands
 
 In order to drive an output of this type, the following commands need to be used:
 
-- `restOut sendNode $CLIENT_ID $NODE_ID`: Creates a REST resource with the connection information about a selected node, that is later consumed by the application that requested a node. Is normally triggered by an input of type `MatchMaker`.
-    - `$CLIENT_ID`: ID of the client, sent when the client registered.
-
-    - `$NODE_ID`: ID of the node assigned to the client.
-
-
-- `restOut limit $TAG $CPU_LIMIT [$PERIOD_US]`: Limits the CPU usage of a node. To do this, creates a REST resource, that is later consumed by the [[limit BASH script|Limit-Script]] running in the node.
-    - `$TAG`: is the ID of the node to limit (ideally any running instance of an application should have the edge node name as part of the command that was used to start it)
-
-    - `$CPU_LIMIT`: Is the percentage of cores or CPUs that the node will be limited to. E.g/ 0.5
-
-    - `$PERIOD_US`: Based on how the CPU bandwidth is [limited](https://www.kernel.org/doc/Documentation/scheduler/sched-bwc.txt), this parameter allows to set the period (in microseconds) in which the tasks of the node to be limited will be executed. The quota is then calculated automatically having the period and cpu%. **This is an optional parameter, if not set, it will be set to `100000` by default**
+- `toGET resource [$PARAMETER] $BODY`: Creates a REST resource that can be consumed in the defined path
+  - `$BODY` is what the resource contains (Body of the get request). Is normally a JSON body
+  - `$PARAMETER` this is only to be used, if the `GenericGET` output is defined with a parameterized path (e.g. `/hello/:name`). If that is the case, a value for the defined parameter should be passed together with the body. This is for example the case, when executing MatchMaking. For more information see [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-Match-making)
 
 
 
@@ -172,7 +172,7 @@ This is done with a `MatchMaker` which is both an [input](https://github.com/Edg
 In this case, using the output role of the MatchMaker allows to handle client (applications) and node registrations as well as performing the Matchmaking operation based on a defined algorithm
 
 It provides the following functionalities:
-- Client and Node registration for match making (Separate for the one in the [REST input](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#rest-input) to allow multiple match makers to work)
+- Client and Node registration for match making
 - Match-making
 
 To add it in the configuration file:
@@ -184,15 +184,39 @@ Where the `$TYPE` parameter determines the algorithm to be used for the match-ma
 If no `$TYPE` is specified, the algorithm will random assigning by default (`MatchMaker-Random`)
 ## Commands
 
-In a normal use case, these commands will be triggered by an input of type [REST input](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#rest-input), although they can also be triggered by any other input.
+In a normal use case, these commands will be triggered by an input of type [GenericPOST](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#generic-post), although they can also be triggered by any other input.
 
 In order to drive an output of this type, the following commands are used:
 
-- `matchMaker register_client $CLIENT_AS_JSON_STRING`: Creates a client based on its [JSON representation](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/REST-API#client-registration) and registers it for match making. Normally comes straight from a RestInput, where the JSON was sent by the client as body of the request.
+- `matchMaker register_client $CLIENT_AS_JSON_STRING`: Creates a client based on its [JSON representation](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/REST-API#client-registration) and registers it for match making. Normally comes straight from a GenericPOST, where the JSON was sent by the client as body of the request.
 
-- `matchMaker register_node $NODE_AS_JSON_STRING`: Creates a node based on its [JSON representation](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/REST-API#node-registration) and registers it as available for match making. Normally comes straight from a RestInput, where the JSON was sent by the node as body of the request. 
+- `matchMaker register_node $NODE_AS_JSON_STRING`: Creates a node based on its [JSON representation](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/REST-API#node-registration) and registers it as available for match making. Normally comes straight from a GenericPOST, where the JSON was sent by the node as body of the request. 
 
 - `matchMaker assign_client $CLIENT_ID`: Perform match-making on the client given by `$CLIENT_ID`, selecting a node from the available registered node list. The match-making process is done according to a previously defined algorithm. 
+
+# Node Limiter
+
+A node limiter provides the platform with the functionality of limiting a node's CPU. It is also both an [input](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#node-limiter) and an output for the platform, and needs to be the same instance (same name).
+
+In its role of output is used for creating the limits that are eventually send to the machine(s). To see in detail how to use it see this [tutorial](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-Node-Resource-Limit)
+
+It provides the following functionalities:
+- Limiting node's CPU resources
+
+To add it in the configuration file:
+```json
+{"type":  "NodeResourceLimiter", "name": $NAME}
+```
+## Commands
+
+In order to drive an output of this type, the following commands need to be used:
+
+- `limit cores $TAG $CPU_LIMIT [$PERIOD_US]`: Creates the limits of CPU usage of a node.
+    - `$TAG`: is the ID of the node to limit (ideally any running instance of an application should have the edge node name as part of the command that was used to start it)
+
+    - `$CPU_LIMIT`: Is the percentage of cores or CPUs that the node will be limited to. E.g/ 0.5
+
+    - `$PERIOD_US`: Based on how the CPU bandwidth is [limited](https://www.kernel.org/doc/Documentation/scheduler/sched-bwc.txt), this parameter allows to set the period (in microseconds) in which the tasks of the node to be limited will be executed. The quota is then calculated automatically having the period and cpu%. **This is an optional parameter, if not set, it will be set to `100000` by default**
 
 # SSH Client
 This type of output is used for interacting with remote UNIX terminals (BASH) via SSH.
