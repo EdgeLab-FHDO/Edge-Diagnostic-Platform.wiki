@@ -9,12 +9,12 @@ The only thing needed to be able to run is to clone the complete repo in any fol
 # Configuration
 
 Before running, the platform needs to be configured, specifically two things need to be defined:
-1.	Inputs and Outputs of the Infrastructure Manager
+1.	Modules of the infrastructure manager to be used.
 2.	Connections between them and the commands which each input sends to its connected outputs.
 
-The platform works by having [inputs and outputs](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#inputs-and-outputs) of different defined types, that perform certain functionality (GenericPOST for example, allows the platform to receive POST REST requests) and connecting them together via commands. These commands are read like a "dictionary" in the sense that a defined command in the input, maps to another command being sent to the output.
+The platform works by having [modules](Modules/Modules.md) of different defined types, that encapsulate certain functionality (a RESTModule for example, has the necessary inputs and outputs to deal with incoming and outgoing HTTP requests) and connecting them together via commands. These commands are read like a "dictionary" in the sense that a defined command in the input, maps to another command being sent to the output.
 
-Its also important to understand that the platform runs a different thread for each of the defined inputs and their connections.
+Its also important to understand that the platform runs a different thread for each of the defined module inputs and their connections.
 
 By default the platform reads the `/src/main/resources/Configuration.json` file where all of this is specified. Therefore, to create custom configurations for specific use cases there are two options:
 
@@ -23,48 +23,27 @@ By default the platform reads the `/src/main/resources/Configuration.json` file 
 
 Whatever option you choose, the configuration file has to contain the following information:
 
-## Inputs
+## Modules
 
-In the `ioData` section, under `inputs`, the different inputs are defined. The basic definition of an input looks like:
-```json
-{"type": "ConsoleInput","name": "console_in"}
-```
-- The `type` parameter is to be filled with one the [[available input types|Input-Types]].
-
-- The `name` parameter just gives the defined input instance a unique name, which will help in the next configuration steps to be able to refer to a specific instance. 
-
-- For certain input types, the definition of a `port` or an `address` among other parameters is also possible. This again can be seen in the [[Input-Types]] section, and it looks something like this:
-  ```json
-  {
-    "type": "GenericPOST","name": "node_in_rest","address": "/node/register","port": 4567,
-    "command" :  "register_node $body",
-    "information": [],
-    "@IOType" : "CustomCommand"
-  }
-  ```
-
-> Is important to mention that there always needs to be an input defined with `name : "console_in`. This is required by the platform to create the main thread and start working. Therefore, and to assure that commands can always be send from console, we recommend always having the following input defined:
-  ```json
-  {"type": "ConsoleInput","name": "console_in"}
-  ```
-
-## Outputs
-
-Also in the `ioData` section of the configuration file, under `outputs`, the output instances are defined. The format is the same as with the inputs:
+In the `modules` section, the different [modules](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#modules) of the platform are defined. The basic definition of a module looks like this:
 
 ```json
-{"type": "ConsoleOutput","name": "console_out"}
+{"type": "ConsoleModule","name": "console"}
 ```
-- For the available output types, and their functionality, refer to the [[Output Types|Output-Types]] page.
-- As well as for the inputs, certain output types can include a port definition (among other parameters), for example:
+- The `type` parameter is to be filled with one the defined [module types](Modules/Modules.md).
 
-    ```json
-    {"type": "AdvantEdgeClient","name": "advant_e","port" : 10500}
-    ```
-    
+- The `name` parameter just gives the defined module a unique name, which will help in the next configuration steps to be able to refer to a specific module.
+
+- Most modules, have more configurable parameters like `port` or `address` among others. The specific way to define each module can be seen in the [Modules](Modules/Modules.md) section. Just to see an example, a [Match Making Module](Modules/Match-Making-Module.md) would be defined like:
+
+```json
+ {"type" :  "MatchMakingModule", "name":  "mm", "matchMakerType":  "RANDOM"}
+```
+> Is important to mention that is highly recommended that there always is at least a `ConsoleModule` called `console` and a [`UtilityModule`](Modules/Utility-Module.md) defined. This helps to have at least a way to interact with the platform (via console) and to be able to start more modules and exit the platform (specially if *autostart* feature is [turned off](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform#running-the-app)).
+
 ## Connections
 
-Once the I/O definition is done, the other necessary configuration is the connection definition.
+Once the module definition is done, the other necessary configuration is the connection definition.
 
 The model for defining a connection in the configuration file is: 
 
@@ -79,11 +58,13 @@ The model for defining a connection in the configuration file is:
       }
     }
 ```
-- The `"in"` field contains the name of the input (defined in the input definition)
-- The `"out"` field contains the name of the output (defined in the output definition)
+- The `"in"` field contains the name of the input. See note below
+- The `"out"` field contains the name of the output. See note below
 - The `commands` field contains the commands that will be exchanged between input and output.
 
 This way of defining connections allow for modularity and independence, allowing for example to have multiple outputs of the same type for a given input, or two inputs that send the same command to different outputs.
+
+> Inputs and outputs are integrated into the modules. Therefore, their names are hardcoded inside the modules. This means, the name always follows the following pattern : `$MODULE_NAME.$HARDCODED_NAME`. To see how to refer to each input or output, refer to the wiki page specific to each module.
 
 ### Commands
 
@@ -93,61 +74,67 @@ For example, a command definition like the following:
 ```json
 "exit" : "util exit"
 ```
-means that whenever the defined input produces a reading equal to "`exit`", the command "`util exit`" will be sent to the defined output (In this particular case, it will be used to drive an output of the [MasterUtility type](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#master-utility)).
+means that whenever the defined input produces a reading equal to "`exit`", the command "`util exit`" will be sent to the defined output (In this particular case, it will be used to drive an output of the [ModuleController type]() inside a [`Utility Module`](Modules/Utility-Module.md)).
 
-In order to know which commands to map, for which outputs, refer to the *Commands* section under each of the [output types](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types). Also, have in mind that some [input types](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types) have pre-defined commands that they produce automatically and also would need to be mapped when using them.
+In order to know which commands to map, for which outputs, refer to the *Commands* section under each of the Outputs in the specific module wiki page. Also, have in mind that some input types have pre-defined commands that they produce automatically and also would need to be mapped when using them.
 
 #### **Parameter mapping**
 
 For output commands requiring parameters, these can also be defined in the command definition. 
 
-For example, a [MasterUtility](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#commands) output, requires the parameter `$RUNNER_NAME` for its `runRunner` command. In the command definition, parameters can be set to be copied from the input command, by using the "$" symbol : 
+For example, when using a [Utility Module](Modules/Utility-Module.md), its `.control` output, requires the parameter `$MODULE_NAME` for its `pauseModule` command. In the command definition, parameters can be set to be copied from the input command, by using the "$" symbol : 
 
 ```json
-"start_runner $runner_name" : "util runRunner $runner_name"
+"pause $MODULE_NAME" : "util pauseModule $MODULE_NAME"
 ```
-In this case, whatever comes after "start_runner" (and the next whitespace) will be copied as the `$runner_name`.
+In this case, whatever comes after "pause" (and the next whitespace) will be copied as the `$MODULE_NAME`.
 
 Its also possible to pass "hard-coded" parameters to the outputs in the command definition:
 
 ```json
-"start_rest_server" : "util runRunner RestServer"
+"pause rest" : "util pauseModule rest"
 ```
-In this case, no parameter is expected in the input because the parameter `RestServer` is already hardcoded.
+In this case, no parameter is expected in the input because the parameter `rest` is already hardcoded.
 
-Finally, is important to know that a separation by a space is enforced while reading the command. This is important to know how to define parameters that should be copied and also for the name of the input commands.S Based on this, the following examples will not be valid commands:
-- `start runner $runner_name`
-- `start_runner($runner_name)`
-- `start_runner $runner name`
+Finally, is important to know that a separation by a space is enforced while reading the command. This is important to know how to define parameters that should be copied and also for the name of the input commands.S Based on this, the following examples will **not** be valid commands:
+- `pause module $module_name`
+- `pause_module($module_name)`
+- `pause_module $module name`
 - Among others
 
+> There are exceptions to the enforced separation by space. When connecting a [Debug Input](Modules/Debug-Input.md) from any module to any output for example, the message is passed with spaces, but the mapping is done assuming everything is part of the message. In other words, this:
+> ```json
+>  {
+>        "in" : "console.debug",
+>        "out" : "console.out",
+>        "commands" : {
+>          "fromDebug $message" : "console $message"
+>        }
+>  }
+>  ```
+> Will work correctly event if `$message` contains spaces.
+
 ## Example Configuration
+
 It should be clear that the configuration file varies depending on the use case of the platform. However, in order to provide a clear view of all previously explained concepts and constraints, here is an example of a very basic configuration file:
  ```json
- {
-  "ioData": {
-      "inputs": [
-        {"type": "ConsoleInput","name": "console_in"}
-      ],
-      "outputs": [
-        {"type": "ConsoleOutput","name": "console_out"},
-        {"type": "MasterUtility","name": "util"}
-      ]
-    },
+{
+  "modules": [
+    {"type": "ConsoleModule", "name": "console"},
+    {"type": "UtilityModule", "name": "util"}
+  ],
+
   "connections" : [
     {
-      "in" : "console_in",
-      "out" : "console_out",
+      "in" : "console.in",
+      "out" : "console.out",
       "commands" : {
-        "command1" : "console response1" ,
-        "command2" : "console response2",
-        "command3" : "console response3" ,
-        "command4" : "console response4"
+        "print $param" : "console $param"
       }
     },
     {
-      "in" : "console_in",
-      "out" : "util",
+      "in" : "console.in",
+      "out" : "util.control",
       "commands" : {
         "exitPlatform" : "util exit"
       }
@@ -155,7 +142,7 @@ It should be clear that the configuration file varies depending on the use case 
   ]
 }
  ```
-With these example configuration, the platform will accept the defined commands in the console input and print the defined response in the standard output. When the command `exitPlatform` is typed in, the application would end.
+With this example configuration, the platform will accept the defined commands in the console input and print the defined response in the standard output. So, when `print someString` is typed into the console, `someString` is printed out. Finally, when the command `exitPlatform` is typed in, the application would end.
 
 # Running the app
 
@@ -165,23 +152,32 @@ Once the configuration file is defined as explained in the last section, to run 
 
 1. Open a Terminal (For example CMD or Powershell in Windows or Terminal in Linux).
 2. Navigate to the folder where the source code is located (where the `build.gradle` file is located).
-3. Run the following command:
+3. Depending on the way you want to run the platform, the "run" command can be defined differently:
+   1. **Running with no arguments**: By doing this, the platform is configured from the default configuration file (located in `/src/main/resources/Configuration.json`) and *autostart* is enabled. This means, all modules defined in the configuration file, will be started automatically and be ready to use immediately. In this case, to run the platform:
+   
+      ```shell
+      ./gradlew --console=plain run
+      ```
 
-    ```shell
-    ./gradlew --console=plain run
-    ```
+      If you are on Windows:
 
-    If you are on Windows:
+      ```bat
+      .\gradlew --console=plain run
+      ``` 
+   2. **Running with custom configuration file** : Having a custom configuration file located in `<PATH>`. The run command now has to include the `-c` flag (short for custom) and the custom path should follow it:
+      ```bat
+      .\gradlew --console=plain run --args="-c <PATH>"
+      ```
+   3. **Running without autostart**: In order to turn off the *autostart* function, the argument `--autostart=false` needs to be passed to the platform. **Important:** When this is done, the platform will initialize just a ConsoleModule called "console", a module instance of this type and name **should** be in the configuration file.
+      ```bat
+      .\gradlew --console=plain run --args="--autostart=false"
+      ```
+   4. **Running without autostart and a custom config file**: In this case, the arguments shown above in 2 and 3 are combined in any way (separated by a space). The only thing important is that the custom `<PATH>` should always follow the `-c` flag
+      ```bat
+      .\gradlew --console=plain run --args="--autostart=false -c <PATH>"
+      ```
 
-    ```bat
-    .\gradlew --console=plain run
-    ``` 
-
-    If you want to use a custom configuration file located in `<PATH>`:
-    ```bat
-    .\gradlew --console=plain run --args=<PATH>
-    ```
-The application should run, and start asking for an input command. This can be a command defined in the configuration file, under any of the connections for the [ConsoleInput](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#console-input) with name `console_in`.
+The application should run, and start asking for an input command. This can be a command defined in the configuration file, under any of the connections for the `.input` of a [ConsoleModule](Modules/Console-Module.md) with name.
 
 ## Building from source
 
@@ -207,18 +203,18 @@ In the following sections step-by-step instructions on running specific use-case
 - [[AdvantEDGE Integration|Running-with-AdvantEDGE]]
 
 # Exiting
-To finish execution, the command defined to go to the master utility in the configuration file is typed into the console. 
+To finish execution, the command defined to go to the `.control` output in a [`UtilityModule`](Modules/Utility-Module.md) in the configuration file is typed into the console. 
 
 For example, if in the configuration file:
 ```json
 {
-      "in" : "console_in",
-      "out" : "util",
-      "commands" : {
-        "exit" : "util exit"
-      }
-    }
+  "in" : "console.in",
+  "out" : "util.control",
+  "commands" : {
+    "exit" : "util exit"
+  }
+}
 ```
 Typing `exit`, finishes the app's execution:
 
-![C4vEZYhfEY](https://user-images.githubusercontent.com/64461123/98581134-511fc080-22c1-11eb-9f6a-9bb2cc400add.gif)
+![EjNcWHVTN3](https://user-images.githubusercontent.com/64461123/105989484-7d1d3780-60a1-11eb-9008-02228d847315.gif)

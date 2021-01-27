@@ -128,21 +128,29 @@ Characteristic | Description | Example
 ---|---|---
 ID  | Unique identifier of the client | `"client_1"`
 
+## Modules
+
+Modules are the building blocks of the edge diagnostics platform. A module is defined as a collection of predefined inputs and outputs which also has data about their connection either between each other or with other modules.
+
+As the system aims to be highly configurable, modules can be added before deploying by the user in the configuration file and the connections between inputs and outputs of the different defined modules can be created there as well.
+
+There is different defined types of [Modules](Modules/Modules.md) supported by the platform, according to the different functionalities.
+
 ## Inputs and Outputs
 
-The inputs and outputs are the building blocks of the edge diagnostics platform.
+The inputs and outputs are the building blocks of modules.
 
 **Inputs** are command sources for the platform. Based on what is read on an input, the platform will perform a specific action or activate a specific output. 
 
 **Outputs** are the platform's command targets. Based on readings from the inputs, or specific actions inside the program, the platform triggers the outputs to perform certain functionality or produce some resource.
 
-There is different types of [Inputs](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types) and [Outputs](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types) supported by the platform, according to the different functionalities.
+There is different types of inputs and outputs supported by the platform, according to the different functionalities. They can be seen in the corresponding wiki page for each module. However, using them is done by using [modules](Modules/Modules.md) which encapsulate the necessary inputs and outputs for certain functionality
 
 ## Connections
 
-Connections, allow for configuration of the platform. It creates routes between input and output instances allowing them to work together
+Connections, allow for configuration of the platform. It creates routes between modules (input and output instances) allowing them to work together
 
-In other words, is an interaction between one of the inputs and one of the outputs, defined by which commands in the input trigger which commands in the output.
+In other words, is an interaction between one of the inputs of a module and one of the outputs of another (or even the same) module, defined by which commands in the input trigger which commands in the output.
 
 
 ## Events and Scenarios
@@ -159,8 +167,4 @@ To understand events and scenarios in more detail, as well as how to define and 
 
 In the platform, for each declared input instance, a thread will be created. This allows the platform to read from each input, process the command and trigger the appropriate (connected) outputs. This thread related to an input is called a Runner.
 
-A runner may have multiple outputs but only one input defined in the configuration.
-
 > Note that a runner is generated for each instance, not input type, so if N instances of the same input type are declared, N runners will be created.
-
-By default, the main thread, or main runner runs with console input as defined input.
