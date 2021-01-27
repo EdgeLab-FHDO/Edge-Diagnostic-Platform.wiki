@@ -134,7 +134,7 @@ Modules are the building blocks of the edge diagnostics platform. A module is de
 
 As the system aims to be highly configurable, modules can be added before deploying by the user in the configuration file and the connections between inputs and outputs of the different defined modules can be created there as well.
 
-There is different defined types of [Modules](Modules/Modules.md) supported by the platform, according to the different functionalities.
+There is different defined types of [Modules](Modules/Modules) supported by the platform, according to the different functionalities.
 
 ## Inputs and Outputs
 
@@ -144,7 +144,7 @@ The inputs and outputs are the building blocks of modules.
 
 **Outputs** are the platform's command targets. Based on readings from the inputs, or specific actions inside the program, the platform triggers the outputs to perform certain functionality or produce some resource.
 
-There is different types of inputs and outputs supported by the platform, according to the different functionalities. They can be seen in the corresponding wiki page for each module. However, using them is done by using [modules](Modules/Modules.md) which encapsulate the necessary inputs and outputs for certain functionality
+There is different types of inputs and outputs supported by the platform, according to the different functionalities. They can be seen in the corresponding wiki page for each module. However, using them is done by using [modules](Modules/Modules) which encapsulate the necessary inputs and outputs for certain functionality
 
 ## Connections
 

@@ -8,10 +8,10 @@ The definition of different modules in the platforms configurator allows the sys
 
 The different modules that can be configured in the system are
 
-- [Console Module](Console-Module.md)
-- [Utility Module](Utility-Module.md)
-- [REST Module](REST-Module.md)
-- [Match Making Module](Match-Making-Module.md)
-- [Remote Execution Module](Remote-Execution-Module.md)
-- [Scenario Module](Scenario-Module.md)
-- [AdvantEDGE Module](AdvantEDGE-Module.md)
+- [Console Module](Console-Module)
+- [Utility Module](Utility-Module)
+- [REST Module](REST-Module)
+- [Match Making Module](Match-Making-Module)
+- [Remote Execution Module](Remote-Execution-Module)
+- [Scenario Module](Scenario-Module)
+- [AdvantEDGE Module](AdvantEDGE-Module)
