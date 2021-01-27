@@ -74,7 +74,7 @@ For example, a command definition like the following:
 ```json
 "exit" : "util exit"
 ```
-means that whenever the defined input produces a reading equal to "`exit`", the command "`util exit`" will be sent to the defined output (In this particular case, it will be used to drive an output of the [ModuleController type]() inside a [`Utility Module`](Modules/Utility-Module.md)).
+means that whenever the defined input produces a reading equal to "`exit`", the command "`util exit`" will be sent to the defined output (In this particular case, it will be used to drive an `.control` output type inside a [`Utility Module`](Modules/Utility-Module.md)).
 
 In order to know which commands to map, for which outputs, refer to the *Commands* section under each of the Outputs in the specific module wiki page. Also, have in mind that some input types have pre-defined commands that they produce automatically and also would need to be mapped when using them.
 
