@@ -1,7 +1,7 @@
 ## [Home](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki)
 ## [Basics](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics)
 ## [Using the platform](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform)
-- [Modules](Modules/Modules.md)
+- [Modules](Modules/Modules)
 - [Scenarios](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Scenario-Definition)
 - [REST API](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/REST-API)
 - [Running Scenarios](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-Scenarios)
