@@ -130,10 +130,10 @@ To simulate all the requests and to be able to take a look at the responses, lik
 
 URI | Request Type | Purpose
 --- | --- |---
-`localhost:4567/node/register` | POST | Node Registration (3X)
-`localhost:4567/client/register` | POST | Client Registration
-`localhost:4567/client/assign/client1` | POST | Assign Request
-`localhost:4567/client/get_node/client1` | GET | Get assigned node information
+`localhost:4567/rest/node/register` | POST | Node Registration (3X)
+`localhost:4567/rest/client/register` | POST | Client Registration
+`localhost:4567/rest/client/assign/client1` | POST | Assign Request
+`localhost:4567/rest/client/get_node/client1` | GET | Get assigned node information
 
 To see the body definitions for the request, again, check the [[API Specification|REST-API]].
 
