@@ -1,6 +1,6 @@
 # Platform Modules
 
-Although the master is seen as the main component of the system, the whole functionality is designed to be put into modules. 
+The whole functionality is designed to be put into modules. 
 
 As explained [before](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#modules), modules are a collection of predefined inputs and outputs who also have data about their connection either between each other or with other modules.
 

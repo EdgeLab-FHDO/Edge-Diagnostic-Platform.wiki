@@ -130,15 +130,15 @@ To simulate all the requests and to be able to take a look at the responses, lik
 
 URI | Request Type | Purpose
 --- | --- |---
-`localhost:4567/node/register` | POST | Node Registration (3X)
-`localhost:4567/client/register` | POST | Client Registration
-`localhost:4567/client/assign/client1` | POST | Assign Request
-`localhost:4567/client/get_node/client1` | GET | Get assigned node information
+`localhost:4567/rest/node/register` | POST | Node Registration (3X)
+`localhost:4567/rest/client/register` | POST | Client Registration
+`localhost:4567/rest/client/assign/client1` | POST | Assign Request
+`localhost:4567/rest/client/get_node/client1` | GET | Get assigned node information
 
 To see the body definitions for the request, again, check the [[API Specification|REST-API]].
 
 Once all of that is defined, the next steps can be followed by running the platform, starting the server and the threads and simulating the requests:
-
+##The gif here is not correct anymore, need to put `/rest/node/register`, not `/node/register`
 ![match_m](https://user-images.githubusercontent.com/64461123/103353345-e3b23400-4aa8-11eb-929c-0463108c784e.gif)
 
 
