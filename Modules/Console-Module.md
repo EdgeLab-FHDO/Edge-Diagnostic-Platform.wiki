@@ -1,6 +1,6 @@
 # <MODULE NAME>
 
-<!-- SHORT DESCRIPTION OF FUNCTIONALITY -->
+The console module, provides the necessary inputs and outputs to interact with the console (terminal), which means read from standard input and print to the standard output.
 
 To [configure](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform#modules) a module of this type in the configuration file:
 
