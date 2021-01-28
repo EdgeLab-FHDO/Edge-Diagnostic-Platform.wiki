@@ -138,7 +138,7 @@ URI | Request Type | Purpose
 To see the body definitions for the request, again, check the [[API Specification|REST-API]].
 
 Once all of that is defined, the next steps can be followed by running the platform, starting the server and the threads and simulating the requests:
-
+##The gif here is not correct anymore, need to put `/rest/node/register`, not `/node/register`
 ![match_m](https://user-images.githubusercontent.com/64461123/103353345-e3b23400-4aa8-11eb-929c-0463108c784e.gif)
 
 
