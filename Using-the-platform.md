@@ -34,12 +34,12 @@ In the `modules` section, the different [modules](https://github.com/EdgeLab-FHD
 
 - The `name` parameter just gives the defined module a unique name, which will help in the next configuration steps to be able to refer to a specific module.
 
-- Most modules, have more configurable parameters like `port` or `address` among others. The specific way to define each module can be seen in the [Modules](Modules/Modules) section. Just to see an example, a [Match Making Module](Modules/Match-Making-Module) would be defined like:
+- Most modules, have more configurable parameters like `port` or `address` among others. The specific way to define each module can be seen in the [Modules](Modules/Modules) section. Just to see an example, a [Match Making Module](Match-Making-Module) would be defined like:
 
 ```json
  {"type" :  "MatchMakingModule", "name":  "mm", "matchMakerType":  "RANDOM"}
 ```
-> Is important to mention that is highly recommended that there always is at least a `ConsoleModule` called `console` and a [`UtilityModule`](Modules/Utility-Module) defined. This helps to have at least a way to interact with the platform (via console) and to be able to start more modules and exit the platform (specially if *autostart* feature is [turned off](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform#running-the-app)).
+> Is important to mention that is highly recommended that there always is at least a `ConsoleModule` called `console` and a [`UtilityModule`](Utility-Module) defined. This helps to have at least a way to interact with the platform (via console) and to be able to start more modules and exit the platform (specially if *autostart* feature is [turned off](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform#running-the-app)).
 
 ## Connections
 
@@ -74,7 +74,7 @@ For example, a command definition like the following:
 ```json
 "exit" : "util exit"
 ```
-means that whenever the defined input produces a reading equal to "`exit`", the command "`util exit`" will be sent to the defined output (In this particular case, it will be used to drive an `.control` output type inside a [`Utility Module`](Modules/Utility-Module)).
+means that whenever the defined input produces a reading equal to "`exit`", the command "`util exit`" will be sent to the defined output (In this particular case, it will be used to drive an `.control` output type inside a [`Utility Module`](Utility-Module)).
 
 In order to know which commands to map, for which outputs, refer to the *Commands* section under each of the Outputs in the specific module wiki page. Also, have in mind that some input types have pre-defined commands that they produce automatically and also would need to be mapped when using them.
 
@@ -82,7 +82,7 @@ In order to know which commands to map, for which outputs, refer to the *Command
 
 For output commands requiring parameters, these can also be defined in the command definition. 
 
-For example, when using a [Utility Module](Modules/Utility-Module), its `.control` output, requires the parameter `$MODULE_NAME` for its `pauseModule` command. In the command definition, parameters can be set to be copied from the input command, by using the "$" symbol : 
+For example, when using a [Utility Module](Utility-Module), its `.control` output, requires the parameter `$MODULE_NAME` for its `pauseModule` command. In the command definition, parameters can be set to be copied from the input command, by using the "$" symbol : 
 
 ```json
 "pause $MODULE_NAME" : "util pauseModule $MODULE_NAME"
@@ -102,7 +102,7 @@ Finally, is important to know that a separation by a space is enforced while rea
 - `pause_module $module name`
 - Among others
 
-> There are exceptions to the enforced separation by space. When connecting a [Debug Input](Modules/Debug-Input) from any module to any output for example, the message is passed with spaces, but the mapping is done assuming everything is part of the message. In other words, this:
+> There are exceptions to the enforced separation by space. When connecting a [Debug Input](Debug-Input) from any module to any output for example, the message is passed with spaces, but the mapping is done assuming everything is part of the message. In other words, this:
 > ```json
 >  {
 >        "in" : "console.debug",
@@ -177,7 +177,7 @@ Once the configuration file is defined as explained in the last section, to run 
       .\gradlew --console=plain run --args="--autostart=false -c <PATH>"
       ```
 
-The application should run, and start asking for an input command. This can be a command defined in the configuration file, under any of the connections for the `.input` of a [ConsoleModule](Modules/Console-Module) with name.
+The application should run, and start asking for an input command. This can be a command defined in the configuration file, under any of the connections for the `.input` of a [ConsoleModule](Console-Module) with name.
 
 ## Building from source
 
@@ -203,7 +203,7 @@ In the following sections step-by-step instructions on running specific use-case
 - [[AdvantEDGE Integration|Running-with-AdvantEDGE]]
 
 # Exiting
-To finish execution, the command defined to go to the `.control` output in a [`UtilityModule`](Modules/Utility-Module) in the configuration file is typed into the console. 
+To finish execution, the command defined to go to the `.control` output in a [`UtilityModule`](Utility-Module) in the configuration file is typed into the console. 
 
 For example, if in the configuration file:
 ```json
