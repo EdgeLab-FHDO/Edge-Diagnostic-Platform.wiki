@@ -1,48 +1,3 @@
-In this section the output types that can be defined in the platform's configuration and their functionalities are explained. Also, the commands use to drive them are shown and explained.
-
-# Master Utility
-This type of output is used for triggering internal actions within the platform.
-
-It provides the following functionalities:
-- Exit the platform
-- Start the REST server
-- Start an input thread
-
-In order to define it, the format is the following:
-```json
-{"type": "MasterUtility","name": $NAME}
-```
-## Commands
-
-In order to drive an output of this type, the following commands need to be used:
-
-- `util exit`: Stops all running threads and exits the platform safely
-- `util runRunner $RUNNER_NAME` **See note below**: Starts a [runner](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics#runner) related to one of the inputs (~~different for the main thread that is started automatically for `console_in`~~). To know the `$RUNNER_NAME`, just add "Runner_" to the name of the input. 
-    - For example, the runner equivalent to an input 
-        ```json
-        {"type": "MatchMaker-Random","name": "match_m"},
-        ```
-        would be `Runner_match_m`
-    - A special case of this command is `util runRunner RestServer`, which starts the platform's REST server 
-> As of right now, the platform performs an "autostart" for all declared inputs, this means all runners are started automatically so the `runRunner` command, although valid, is not required,
-
-
-# Console Output
-This type of output is used for printing in the machine's standard output (Terminal).
-
-It provides the following functionalities:
-- Printing to console
-
-To add it in the configuration file:
-```json
-{"type": "ConsoleOutput","name": $NAME}
-```
-## Commands
-
-In order to drive an output of this type, the following commands need to be used:
-
-- `console $PARAMETER`: When receiving this command, the output will print whatever is in `$PARAMETER` to the standard output
-
 # Generic GET
 
 This type of output is used for creating REST resources as response to certain actions or requests. The resources are then to be consumed by an application or node via a GET request. 
@@ -250,27 +205,5 @@ In order to drive an output of this type, the following commands need to be used
     - `$FROM`: Indicates the path in the local machine where the file is located
     - `$TO`: Indicates the path in the remote machine where the file will be copied
 
-# File Output
-This type of output is used for creating a file.
-
-It provides the following functionalities:
-- Creating a file with a desired encoding and content.
-- Appending content to an existing file
-
-To add it in the configuration file:
-```json
-{"type": "FileOutput","name": $NAME}
-```
-## Commands
-
-In order to drive an output of this type, the following commands need to be used:
-
-- `file_out encoding $ENCODING_NAME`: Sets the encoding of the file creator to an specific one given by `$ENCODING`. This parameter should be the canonical name (as defined for java.nio API) or an alias of one of the [supported encodings](https://docs.oracle.com/en/java/javase/12/intl/supported-encodings.html#GUID-187BA718-195F-4C39-B0D5-F3FDF02C7205). If this command is not used, the `FileOutput` will have UTF-8 encoding by default.
-
-- `file_out create $PATH $CONTENT`: Creates (or overwrites if existing) a file.
-    - `$PATH`: Is the path where the file will be created (including filename and extension)
-    - `$CONTENT`: Is the content to put on the file. It can include spaces and special characters and should always be last in the command
-
-- `file_out append $PATH $CONTENT`: Similar to the `create` command but appends to a file instead of overwriting. (If no file exists, still will create one)
 
 

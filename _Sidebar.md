@@ -3,6 +3,7 @@
 ## [Using the platform](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform)
 - ### [Modules](Modules/Modules)
   - [Console Module](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Console-Module)
+  - [Utility Module](Utility-Module)
 - [Scenarios](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Scenario-Definition)
 - [REST API](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/REST-API)
 - [Running Scenarios](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-Scenarios)

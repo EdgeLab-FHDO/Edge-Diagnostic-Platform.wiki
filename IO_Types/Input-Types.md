@@ -1,23 +1,3 @@
-In this section the input types that can be defined in the platform's configuration and their functionalities are explained.
-
-# Console Input
-
-Using an input of this type, allows the platform to read commands from the standard input in the machine (terminal).
-
-An input of this type is required for:
-- Starting other input's threads
-- Starting the REST server
-- Exiting the platform
-- Interaction with AdvantEDGE
-- Node Resource Control
-- Scenario Creation, Editing and Execution
-
-To define an input of this type:
-```json
-{"type": "ConsoleInput", "name" : $NAME}
-```
-> Like explained before, its recommended to name at least one ConsoleInput instance `console_in`.
-
 # Generic POST
 To communicate with both clients (applications) and nodes, the platform provides a [RESTful API](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/REST-API) by having a simple REST server capability built in. However, this is entirely configurable and custom routes can be specified to tailor the API to the use case of the platform
 
