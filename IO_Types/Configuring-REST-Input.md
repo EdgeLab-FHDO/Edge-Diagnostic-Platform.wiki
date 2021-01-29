@@ -1,4 +1,4 @@
-# Configuring `GenericPOST` inputs
+# Configuring `POSTInput` instances
 
 This type of inputs allow to create custom REST routes to handle POST requests and also allow to modify the command they send to the platform when read.
 
@@ -8,21 +8,19 @@ There are two possible configurations according to the desired behavior, which a
 
 2. Extract information (field values) from the body and pass it
 
+> The configuration of these type of inputs also depend on the [REST module](REST-Module) to which they belong. For the sake of the following examples, we will assume that the owner modules is configured with the following data:
+>- `baseURL: "/rest"`
+>- `port: 4567`
+
 ## Configuring the URL
 
 As this is a **generic** POST input, the path or URL where this POST request will come from needs to be specified. This gives the user the option to tailor the REST API to their own use cases.
 
-To configure a URL for a `GenericPOST` input, just pass it in the `address field`. For example, let's say we want to send POST request to the URL `/post_test` :
+To configure a URL for a `POSTInput`, just pass it in the `URL` field. The complete URL, will be defined by the baseURL parameter of the [REST Module](REST-Module) definition. So if the modules is configured with a `baseURL` of `"/rest"` and we want to send POST request to the URL `/rest/post_test` :
 
 ```json
 {
-    "type": "GenericPOST",
-    "name": "post_test",
-    "address": "/post_test",
-    "port": 4567,
-    "command" :  $COMMAND,
-    "information": $INFORMATION,
-    "@IOType" : "CustomCommand"
+    "name" : $NAME,"URL": "/post_test","command": $COMMAND,"information":  $DATA_TO_EXTRACT
 }
 ```
 
@@ -33,18 +31,10 @@ For this, the placeholder `$body` should be used when defining the command. Give
 For example the input :
 
 ```json
-{
-    "type": "GenericPOST",
-    "name": "post_test",
-    "address": "/post_test",
-    "port": 4567,
-    "command" :  "test $body",
-    "information": [],
-    "@IOType" : "CustomCommand"
-}
+{"name" : "post1","URL": "/post_test","command": "test $body","information":  []}
 ```
 
-After a request is made to `localhost:4567/post_test` with the following body:
+After a request is made to `<IP_ADDRESS>:4567/rest/post_test` with the following body:
 ```json
 {
     "name" : "test",
@@ -71,16 +61,10 @@ Let's take the same example request from the last section
     "number" : 1
 }
 ```
-But now, configure the `GenericPOST` input to extract both fields `name` and `number`:
+But now, configure the `POSTInput` to extract both fields `name` and `number`:
 ```json
 {
-    "type": "GenericPOST",
-    "name": "post_test2",
-    "address": "/post_test",
-    "port": 4567,
-    "command" :  "test $name $number",
-    "information": ["name", "number"],
-    "@IOType" : "CustomCommand"
+    "name" : "post1","URL": "/post_test","command": "test $name $number","information": ["name", "number"]
 }
 ```
 > Notice that in both `command` and `information` the names used for the fields are exactly the same as they are in the original request. Only parameters which are defined in `command` and `information` and have the same name in the request can be extracted!

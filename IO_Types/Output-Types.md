@@ -1,35 +1,3 @@
-# Generic GET
-
-This type of output is used for creating REST resources as response to certain actions or requests. The resources are then to be consumed by an application or node via a GET request. 
-
-As it name indicates, it represent generic GET routes that can me customized regarding URL. This customization includes the creation of routes that handle named parameters in the path (for example parameter `name` in `/hello/:name`).
-
-It provides the following functionalities:
-- Creation of REST Resources to be consumed by GET requests (Both normal request and with path parameters)
-
-To add it in the configuration file:
-```json
-{"type": "GenericGET","name": $NAME, "address": $ADDRESS ,"port": $REST_SERVER_PORT},
-```
-
-Here:
-
-- `$NAME` is the name of the output (Used for connections)
-- `$ADDRESS` is the URL where the GET request can consume the resource generated
-- `$REST_SERVER_PORT` is the port where the REST Server will be deployed.
-  
-    > In all `GenericPOST` inputs as well as `GenericGET` outputs the port number should be the same
-
-## Commands
-
-In order to drive an output of this type, the following commands need to be used:
-
-- `toGET resource [$PARAMETER] $BODY`: Creates a REST resource that can be consumed in the defined path
-  - `$BODY` is what the resource contains (Body of the get request). Is normally a JSON body
-  - `$PARAMETER` this is only to be used, if the `GenericGET` output is defined with a parameterized path (e.g. `/hello/:name`). If that is the case, a value for the defined parameter should be passed together with the body. This is for example the case, when executing MatchMaking. For more information see [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Running-Match-making)
-
-
-
 # Scenario Editor
 This type of output is used for creating and modifying [[Scenarios|Scenario-Definition]].
 

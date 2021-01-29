@@ -1,39 +1,3 @@
-# Generic POST
-To communicate with both clients (applications) and nodes, the platform provides a [RESTful API](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/REST-API) by having a simple REST server capability built in. However, this is entirely configurable and custom routes can be specified to tailor the API to the use case of the platform
-
-This input type refers to the incoming POST requests and using it in the configuration, allows the platform to act based on the incoming request and perform different operations. It also defines the port in which the REST server will be deployed. 
-
-It works by processing the request body and has two different configurations depending on what will be sent to the platform when read. It can be configured to pass the entire JSON request body or to extract values of fields inside the body to pass them to the platform
-
-An input of this type is required for executing:
-- Registration of both applications and nodes to the platform
-- Match-making
-
-To define it:
-```json
-{"type": "GenericPOST","name": $NAME,"address": "$ADDRESS","port": $REST_SERVER_PORT,
-          "command" :  $COMMAND,
-          "information": $INFORMATION,
-          "@IOType" : "CustomCommand"
-}
-```
-The information shown in the definition is:
-- `$NAME`: Name of the input (Used for connections)
-- `$ADDRESS`: URL where the POST Handler will listen for requests
-- `$REST_SERVER_PORT`: Port where the REST Server will be deployed.
-  
-    > In all `GenericPOST` inputs as well as `GenericGET` outputs the port number should be the same
-
-- `$COMMAND` and `$INFORMATION`: `$COMMAND` refers to the command that this input will send to the platform when read. `$INFORMATION` specifies which information (field values) to look for in the body to extract. Depending on the desired behavior, the definitions change. This is clearly explained in [[this page|Configuring-REST-Input]]
-
-> Finally `"@IOType" : "CustomCommand"` should always be present as it allows the platform to distinguish these kinds of configurable input from the "normal" type where the command is fixed
-
-## Pre-defined commands
-
-As this is a customizable input, the commands are defined together with the input itself, therefore it has no predefined commands
-
-These commands are important to have in mind while defining connections with an input of this type.
-
 # Match Making
 One of the main functionalities of the system is to perform match making (assignment of a node to an application by request).
 
