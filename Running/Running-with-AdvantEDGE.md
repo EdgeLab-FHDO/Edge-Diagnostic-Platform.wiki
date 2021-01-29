@@ -1,4 +1,4 @@
-[AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki) is a controller software that emulates an edge infrastructure and network environment and provides a platform to deploy and test Edge applications in the form of *AdvantEDGE Scenarios*. These are really `.yaml` fileS that describe components of a macro-network with edge infrastructure and applications, while also allowing to simulate many constraints including network characteristics. For more information, refer to [AdvantEDGE Documentation](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts)
+[AdvantEDGE](https://github.com/InterDigitalInc/AdvantEDGE/wiki) is a controller software that emulates an edge infrastructure and network environment and provides a platform to deploy and test Edge applications in the form of *AdvantEDGE Scenarios*. These are really `.yaml` files that describe components of a macro-network with edge infrastructure and applications, while also allowing to simulate many constraints including network characteristics. For more information, refer to [AdvantEDGE Documentation](https://github.com/InterDigitalInc/AdvantEDGE/wiki/platform-concepts)
 
 The edge diagnostics platform has the functionality to interface with an AdvantEDGE deployment (via its [REST API](https://github.com/InterDigitalInc/AdvantEDGE/wiki/API-Documentation)) , and in this way, interact with a simulated edge infrastructure. It does so by having the following features:
 
@@ -17,13 +17,13 @@ How to run the different functionalities as well as examples are shown below
     > By default the controller API is exposed on port 80 & 443 of the node where AdvantEDGE is deployed.
 
 3. Modify the configuration file (`/src/main/resources/Configuration.json`) of the platform to allow for an AdvantEDGE interaction. This means:
-    - The required inputs and outputs are:
-        - Input of type `ConsoleInput` called `console_in`
-        - `MasterUtility` output for being able to exit the execution.
-        - `AdvantEdgeClient` output defined with the address and port in which the controller API is exposed.
+    - The required modules are:
+        - `ConsoleModule` to interact with the platform
+        - `UtilityModule` for being able to exit the execution.
+        - `AdvantEdgeModule` defined with the address and port in which the controller API is exposed.
     - The required connections are:
-        - Between the `ConsoleInput` and `MasterUtility` to exit.
-        - Between the `ConsoleInput` and `AdvantEdgeClient`to trigger all the control events
+        - Between the `ConsoleModule` input and the `.control` output in the `UtilityModule` to exit.
+        - Between the `ConsoleModule` input and the `.out` output in the `AdvantEdgeModule`to trigger all the control events
 
 4. Create an AdvantEDGE scenario file
 5. Run the platform
@@ -56,26 +56,23 @@ Next, and following the steps above, the configuration of the platform (Edge Dia
 
 ```json
 {
-  "ioData": {
-      "inputs": [
-        {"type": "ConsoleInput","name": "console_in"}
-      ],
-      "outputs": [
-        {"type": "MasterUtility","name": "util"},
-        {"type": "AdvantEdgeClient","name": "advant_e","address" : "http://192.168.0.203", "port" : 80}
-      ]
-    },
+  "modules": [
+    {"type": "ConsoleModule", "name": "console"},
+    {"type": "UtilityModule", "name": "util"},
+    {"type": "AdvantEdgeModule", "name": "ae", "port": 80, "address": "http://192.168.0.203"}
+  ],
+
   "connections" : [
     {
-      "in" : "console_in",
-      "out" : "util",
+      "in" : "console.in",
+      "out" : "util.control",
       "commands" : {
         "exit" : "util exit"
       }
     },
     {
-      "in" : "console_in",
-      "out" : "advant_e",
+      "in" : "console.in",
+      "out" : "ae.out",
       "commands" : {
         "ae_create_scenario $scenario_name $scenario_path" : "advantEdge create $scenario_name $scenario_path",
         "ae_deploy_scenario $scenario_name" : "advantEdge deploy $scenario_name",
@@ -87,8 +84,8 @@ Next, and following the steps above, the configuration of the platform (Edge Dia
 }
 ```
 Note that:
-- The IP and port are defined in the output definition
-- Commands to control the [AdvantEdgeClient](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#advantedge-client) output, will be send from the terminal.
+- The IP and port are defined in the module definition
+- Commands to control the [`.out`](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/AdvantEDGE-Module#--advantedgeclient-hardcoded-name-out) output in the AdvantEDGE Module, will be send from the terminal.
 
 Once that is finished, the platform can be run by using:
 ```bat
@@ -102,9 +99,11 @@ ae_create_scenario my-first-scenario src/main/resources/AdvantEdge/my-first-scen
 If you go back to the AdvantEDGE GUI, you can see that if you click on "Open", the scenario is now available
 
 Before running the command:
+
 ![before](https://user-images.githubusercontent.com/64461123/99388376-cb5dcf80-28d5-11eb-873c-3221aee1de3f.png)
 
 After:
+
 ![after](https://user-images.githubusercontent.com/64461123/99388548-0f50d480-28d6-11eb-98c6-661865582c98.png)
 
 Once created in AdvantEDGE you can deploy the scenario by typing:
@@ -127,7 +126,12 @@ In order to do that, type the following in the ED Platform command input:
 ae_update_nw_char sandbox-my-first-scenario fog1 FOG 900 700 10 2 5
 ```
 
-Finally, in order to terminate the scenario type:
+Finally, in order to terminate the scenario, type:
 ```
 ae_terminate_active sandbox-my-first-scenario
+```
+
+And to exit the platform:
+```
+exit
 ```
