@@ -1,7 +1,7 @@
 ## [Home](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki)
 ## [Basics](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics)
 ## [Using the platform](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform)
-## [Modules](Modules/Modules)
+## [Modules](Modules)
 - ### [Console Module](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Console-Module)
 - ### [Utility Module](Utility-Module)
 - ### [AdvantEDGE Module](AdvantEDGE-Module)
