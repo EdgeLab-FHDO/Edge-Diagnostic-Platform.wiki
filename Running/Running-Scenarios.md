@@ -10,23 +10,20 @@ As it can be seen in the [example](https://github.com/EdgeLab-FHDO/Edge-Diagnost
 
  1. Create the scenario JSON file, detailing input commands and timing for each one of them. See the [model](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Scenario-Definition#platform-specific-definition)
 
- 2. Define the configuration of the platform in the `/src/main/resources/Configuration.json` file. Its required to define:
-    - Input of type `ConsoleInput` called `console_in` 
-    - `Scenario` input with the scenario name equal to the name defined in step #1
-    - `MasterUtility` output, to be able to exit the app
-    - `ScenarioDispatcher` output to control the scenario execution
-    - Connections between `console_in` and the outputs
-    - Depending on the scenario, specific outputs may be added as well as connection between the `Scenario` input and these outputs.
+ 2. Define the configuration of the platform in the `/src/main/resources/Configuration.json` file (or in a custom file, while using the appropriate [command](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform#running-the-app)). Its required to define:
+    - A `Console Module` to interact with the platform, and print the scenario commands
+    - A `Scenario Module` created with a custom name and the path for the scenario JSON file
+    - A `Utility Module` to be able to exit the app.
+    - Connections between `console.in` and the `.dispatcher` output (to run the scenario) and the `.control` output (to exit the platform)
+    - Depending on the scenario, specific connections between the `.scenario` input and the needed outputs.
 3. Run the application
-4. Type the input command that was defined to map to the `dispatcher fromFile $PATH` control command in the `ScenarioDispatcher`. Replace `$PATH` with the path to the file created in step #1
-5. Type the input command that was defined to map to the `dispatcher dispatcher run [-d (-r|-a) $START_TIME]` control command in the `ScenarioDispatcher`.
+4. Type the input command that was defined to map to the `dispatcher dispatcher run [-d (-r|-a) $START_TIME]` control command in the `.dispatcher` output of the Scenario Module.
 
 ## Example
 
-Assume we have created the file `src/main/resources/scenarios/dummyScenario.json` in the source code folder which contains the following:
+Assume we have created the file `src/test/resources/Modules/Scenario/exampleScenario.json` in the source code folder which contains the following:
 ```json
 {
-  "name" : "dummyScenario" ,
   "eventList" : [
     {
       "command" : "send1",
@@ -56,58 +53,59 @@ Command | Print in STDOUT
 `send2` | "Second_Event_Happened"
 `send3` | "Third_Event_Happened"
 
-So the configuration file, would look like this:
+
+
+So in `src/test/resources/Modules/Scenario/ScenarioConfiguration.json` we will create a configuration file, which would look like this:
 
 ```json
 {
-  "ioData": {
-      "inputs": [
-        {"type": "ConsoleInput","name": "console_in"},
-        {"type": "Scenario", "name": "dummyScenario"}
-      ],
-      "outputs": [
-        {"type": "ConsoleOutput","name": "console_out"},
-        {"type": "MasterUtility","name": "util"},
-        {"type": "ScenarioDispatcher","name": "scenario_dispatcher"}
-      ]
-    },
+  "modules": [
+    {"type": "ConsoleModule", "name": "console"},
+    {"type": "UtilityModule", "name": "util"},
+    {"type": "ScenarioModule", "name": "example", "path": "src/test/resources/Modules/Scenario/exampleScenario.json"}
+  ],
+
   "connections" : [
     {
-      "in" : "console_in",
-      "out" : "util",
+      "in" : "example.scenario",
+      "out" : "console.out",
       "commands" : {
-        "exit" : "util exit"
+        "send1" : "console First_Event_Happened" ,
+        "send2" : "console Second_Event_Happened" ,
+        "send3" : "console Third_Event_Happened"
       }
     },
     {
-      "in" : "console_in",
-      "out" : "scenario_dispatcher",
-      "commands" : {
-        "load_scenario $path" : "dispatcher fromFile $path",
+      "in" : "console.in",
+      "out": "example.dispatcher",
+      "commands": {
         "run_scenario" : "dispatcher run",
         "pause_scenario" : "dispatcher pause",
         "resume_scenario" : "dispatcher resume"
       }
     },
     {
-      "in" : "dummyScenario",
-      "out" : "console_out",
+      "in" : "console.in",
+      "out" : "util.control",
       "commands" : {
-        "send1" : "console First_Event_Happened" ,
-        "send2" : "console Second_Event_Happened" ,
-        "send3" : "console Third_Event_Happened"
+        "exit" : "util exit"
       }
     }
   ]
 }
 ```
-Note that we are using the simple version of the dispatcher's `run` command. For different behavior check [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#commands-4). Also we are using a [ConsoleOutput](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#console-output) to print to the terminal
+> Note that we are using the simple version of the dispatcher's `run` command. For different behavior check [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Scenario-Module#--scenariodispatcher-hardcoded-name-dispatcher). Also we are using the `.out` output of the `Console Module` to print to the terminal.
 
-Once both files are ready, we proceed to run the platform and type in the commands we defined in the configuration file:
+Once both files are ready, we proceed to run the platform, using the custom path configuration, for our defined configuration file:
+```
+.\gradlew --console=plain run --args="-c src/test/resources/Modules/Scenario/ScenarioConfiguration.json"
+```
+Then, we type in the commands we defined:
 
-![scenario1](https://user-images.githubusercontent.com/64461123/98669136-3dbc3600-2351-11eb-937a-6fbf0a35037b.gif)
+![HgP8iJLtaK](https://user-images.githubusercontent.com/64461123/106446365-749d7600-6480-11eb-9f80-917e9175dc26.gif)
 
-# 2. Manual Definition and Runtime Editing
+
+<!-- # 2. Manual Definition and Runtime Editing
 
 Another option to define a scenario, is to start from a existing file and edit it in run-time using a [ScenarioEditor](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#scenario-editor) output. 
 
@@ -285,4 +283,4 @@ The automatically generated scenario JSON file `src/main/resources/scenarios/exa
 
 The file can be used as starting point for running or editing afterwards.
 
-> Note: Its also possible to just have a `ScenarioEditor` output without a `ScenarioDispatcher`. In this case, the platform can be used for just creating scenario JSON files which can then (in another run) be loaded by a dispatcher.
+> Note: Its also possible to just have a `ScenarioEditor` output without a `ScenarioDispatcher`. In this case, the platform can be used for just creating scenario JSON files which can then (in another run) be loaded by a dispatcher. -->

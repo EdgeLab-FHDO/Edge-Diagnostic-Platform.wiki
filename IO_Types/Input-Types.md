@@ -41,16 +41,3 @@ To add it in the configuration file:
 In order to automatically create the REST resource, this input gives a pre-defined command (Intended to be connected to a [GenericGET](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#generic-get)): 
 
 - `set_limits $LIMITS` where `$LIMITS` is a json body containing the information required by the limit script
-
-# Scenarios
-
-An input of this type, allows to use a [[Scenario|Scenario-Definition]] as an input for the system. This is useful for declaring the different connections for the different events of the scenario in a clear way. 
-
-An input of this type is required for executing:
-- Scenario Execution
-
-To define an input of this type:
-```json
-{"type": "Scenario", "name" : $SCENARIO_NAME}
-```
-In this case, the `name` field is filled with the scenario name declared in the scenario json file.
