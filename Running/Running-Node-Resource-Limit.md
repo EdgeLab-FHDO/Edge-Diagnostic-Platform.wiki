@@ -17,75 +17,74 @@ Check the [[Limit Script|Limit-Script]] section to see how the limits are read a
 
 1. Configure the platform to perform Node Resource Control. For this, the configuration file needs to be defined in the following way (This can be the `src/main/resources/Configuration.json` file or any other):
 
-    - The required inputs and outputs are: 
-        - Input of type `ConsoleInput` called `console_in` 
-        - `NodeResourceLimiter` input for creating the resource to be sent via REST.
-        - `NodeResourceLimiter` output for creating the limit
-        - `GenericGET` output for producing the REST resource needed for limiting the CPU.
-        - `MasterUtility` output for being able to exit the execution.
+    - The required modules are: 
+        - A `ConsoleModule` for interacting with the platform
+        - A `RemoteExecutionModule` for creating the limit and the REST resource to be sent.
+        - A `RESTModule`  for producing the REST resource needed for limiting the CPU (setting the GET request path).
+        - A `UtilityModule` for being able to exit the execution.
 
     - The connections required are:
-        - Between the `ConsoleInput` and `MasterUtility` to start the rest server and exit.
-        - Between the `ConsoleInput` and `NodeResourceLimiter` to control which processes get limited.
-        - Between the `NodeResourceLimiter` and `GenericGET` to create the REST resource to be consumed
+        - Between the `.in` of the Console Module and `.control` of the Utility Module to exit.
+        - Between the `.in` of the Console Module and `.limit.out` of the Remote Execution Module to determine which processes get limited.
+        - Between the `.limit.in` of the Remote Execution Module and a `GETOutput` in the REST Module to create the REST resource to be consumed. The connection is made via its predefined command: `set_limits $LIMITS`.
 
-2. Follow the [steps](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Limit-Script#Running-the-script) for running the `limit.sh` script in each of the nodes. Have in mind that the address where the limit resource will be made available is defined in the `GenericGET` output.
+2. Follow the [steps](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Limit-Script#Running-the-script) for running the `limit.sh` script in each of the nodes. Have in mind that the address where the limit resource will be made available is defined in the REST Module.
 
 3. Run the platform
-4. ~~Start the REST server~~ **See note**
-5. Type in the input command defined to map to the `limit cores $TAG $CPU_LIMIT [$PERIOD_US]` control command in the [NodeResourceLimiter](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#node-limiter)
-6. Connect the `NodeResourceLimiter` to the `GenericGET` output via its [predefined command](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Input-Types#pre-defined-commands-2) : `set_limits $LIMITS`
-7. In all machines where the `limit.sh` script is running, the processes that are related to `$TAG` will be limited.
+4. Type in the input command defined to map to the `limit cores $TAG $CPU_LIMIT [$PERIOD_US]` control command in the `.limit.out` output.
+5. In all machines where the `limit.sh` script is running, the processes that are related to `$TAG` will be limited.
 
->  As of right now, the platform performs an "autostart" for all declared inputs, so step 4. can be safely skipped
 
 ## Example
 
-Like explained above, the first step is to define the configuration file. Having in mind all necessary definition, a correctly defined file would look like:
+Like explained above, the first step is to define the configuration file. For this, in this case, we will create a new file in `src/test/resources/Modules/RemoteExecution/NodeLimit/NodeLimitConfiguration.json`. Having in mind all necessary definition, a correctly defined file would look like:
 
 ```json
 {
-  "ioData": {
-    "inputs": [
-      {"type": "ConsoleInput","name": "console_in"},
-      {"type":  "NodeResourceLimiter", "name": "limit"}
-    ],
-    "outputs": [
-      {"type": "MasterUtility","name": "util"},
-      {"type": "GenericGET","name": "rest_limit", "address": "/limit","port": 4567},
-      {"type": "NodeResourceLimiter", "name": "limit"}
-    ]
-  },
+  "modules": [
+    {"type": "ConsoleModule", "name": "console"},
+    {"type": "UtilityModule", "name": "util"},
+    {
+      "type" : "RESTModule",
+      "name":  "rest",
+      "port": 4567,
+      "baseURL": "/rest",
+      "POST" : [],
+      "GET" : [
+        {"name" : "limit", "URL":  "/limit_test"}
+      ]
+    },
+    {"type" : "RemoteExecutionModule", "name": "remote"}
+  ],
+
   "connections" : [
     {
-      "in" : "console_in",
-      "out" : "util",
+      "in" : "console.in",
+      "out" : "util.control",
       "commands" : {
-        "exit" : "util exit",
-        "start_rest_server" : "util runRunner RestServer",
-        "start_runner $runner_name" : "util runRunner $runner_name"
+        "exit" : "util exit"
       }
     },
     {
-      "in" : "console_in",
-      "out" : "limit",
+      "in" : "console.in",
+      "out": "remote.limit.out",
       "commands" : {
-        "limit_node $tag $CPU_limit" : "limit cores $tag $CPU_limit"
+        "limit_node $tag $limit" : "limit cores $tag $limit"
       }
     },
     {
-      "in" : "limit",
-      "out" : "rest_limit",
+      "in" : "remote.limit.in",
+      "out" : "rest.limit",
       "commands" : {
-        "set_limits $limits" : "toGET resource $limits"
+        "set_limits $limits": "toGET resource $limits"
       }
     }
   ]
 }
 ```
 Note that:
-- The REST server is defined on the port `4567`
-- The simple version of the `limit cpu $TAG $CPU_LIMIT [$PERIOD_US]` command is used where the period is left by default in `100000`. Check [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#rest-output) for more information.
+- The REST server is defined on the port `4567`. Also, the path to which the `GET` requests should be made is given by: `<IP_ADDRESS:4567/rest/limit_test`
+- The simple version of the `limit cpu $TAG $CPU_LIMIT [$PERIOD_US]` command is used where the period is left by default in `100000`.
 
 ### **Virtual Machine**
 
@@ -124,14 +123,14 @@ Repeat this process for the other two terminals (for `node1`) and for the ones t
 
 Then open a new terminal and run the `limit.sh`
 ```bash
-sudo bash limit.sh -v -a 69.250.229.220:4567/node/limit
+sudo bash limit.sh -v -a 69.250.229.220:4567/rest/limit_test
 ```
 > In here `69.250.229.220` is just an example IP, you should replace it with the IP address of the machine you are going to run the platform in.The port on the other hand, is the one defined in the configuration file above
 
-Once everything is up and running in the virtual machine, go back and run the platform using:
+Once everything is up and running in the virtual machine, go back and run the platform with the custom configuration file using:
 
 ```bat
-.\gradlew --console=plain run
+.\gradlew --console=plain run --args="-c src/test/resources/Modules/RemoteExecution/NodeLimit/NodeLimitConfiguration.json"
 ```
 
 Finally, send a limit command for processes under `node1` to half of the CPU using:
