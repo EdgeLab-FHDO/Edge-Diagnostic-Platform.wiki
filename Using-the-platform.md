@@ -102,7 +102,7 @@ Finally, is important to know that a separation by a space is enforced while rea
 - `pause_module $module name`
 - Among others
 
-> There are exceptions to the enforced separation by space. When connecting a [Debug Input](Debug-Input) from any module to any output for example, the message is passed with spaces, but the mapping is done assuming everything is part of the message. In other words, this:
+<!-- > There are exceptions to the enforced separation by space. When connecting a [Debug Input](Debug-Input) from any module to any output for example, the message is passed with spaces, but the mapping is done assuming everything is part of the message. In other words, this:
 > ```json
 >  {
 >        "in" : "console.debug",
@@ -112,7 +112,7 @@ Finally, is important to know that a separation by a space is enforced while rea
 >        }
 >  }
 >  ```
-> Will work correctly event if `$message` contains spaces.
+> Will work correctly event if `$message` contains spaces. -->
 
 ## Example Configuration
 

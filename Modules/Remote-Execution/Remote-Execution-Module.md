@@ -16,7 +16,7 @@ where
 
 It provides the following inputs :
 
-- A `DebugInput`: This type of input is present in all modules, and serves for delivering debug messages from the internal functionalities of the platform. For more information see the [wiki page](Debug-Input).
+<!-- - A `DebugInput`: This type of input is present in all modules, and serves for delivering debug messages from the internal functionalities of the platform. For more information see the [wiki page](Debug-Input). -->
 - `NodeLimitInput`: In charge of giving information about set limits in node's resources (normally to be sent to the nodes via REST)
 
 and the following outputs:
@@ -27,10 +27,11 @@ Inputs and outputs modules are named in a hardcoded way. This is important to re
 
 Type | Role | Hardcoded Name
 ---|---|---
-`DebugInput`| Input | `.debug`
 `NodeLimitInput`| Input | `.limit.in`
 `NodeLimitOutput`| Output | `.limit.out`
 `SSHOutput`| Output | `.ssh.out`
+
+<!-- `DebugInput`| Input | `.debug` -->
 
 
 
@@ -38,12 +39,7 @@ Type | Role | Hardcoded Name
 
 In this section the input types that are included within this module and their functionalities are explained.
 
-### - `DebugInput` (hardcoded name: `.debug`)
-
-As mentioned before, this type of input is common to all modules.
-For information regarding the functionalities it provides and its predefined commands, see the [DebugInput](Debug-Input) page.
-
-<!-- FOR EACH MODULE WILL READ DIFFERENT THINGS, STILL NOT DONE IN PLATFORM CODE -->
+<!-- ### - `DebugInput` (hardcoded name: `.debug`) -->
 
 ### - `NodeLimitInput` (hardcoded name: `.limit.in`)
 

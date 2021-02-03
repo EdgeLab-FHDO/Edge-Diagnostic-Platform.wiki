@@ -20,31 +20,29 @@ where
 
 # Inputs and Outputs
 
-It provides the following inputs :
+<!-- It provides the following inputs :
 
-- A `DebugInput`: This type of input is present in all modules, and serves for delivering debug messages from the internal functionalities of the platform. For more information see the [wiki page](Debug-Input).
+- A `DebugInput`: This type of input is present in all modules, and serves for delivering debug messages from the internal functionalities of the platform. For more information see the [wiki page](Debug-Input). -->
 
-and the following outputs:
+Provides the following outputs:
 - `AdvantEdgeClient`: Allows interaction with the emulation platform AdvantEDGE via its REST API
 
 Inputs and outputs modules are named in a hardcoded way. This is important to remember while configuring the platform to create the [connections](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform#connections). In the case of this particular module, the IOs are named in the following way:
 
 Type | Role | Hardcoded Name
----|---|---
-`DebugInput`| Input | `.debug`
+---|---|--- 
 `AdvantEdgeClient`| Output | `.out`
 
+
+<!-- `DebugInput`| Input | `.debug` -->
 
 ## **Inputs**
 
 In this section the input types that are included within this module and their functionalities are explained.
 
-### - `DebugInput` (hardcoded name: `.debug`)
+<!-- ### - `DebugInput` (hardcoded name: `.debug`)
 
-As mentioned before, this type of input is common to all modules.
-For information regarding the functionalities it provides and its predefined commands, see the [DebugInput](Debug-Input) page.
-
-<!-- FOR EACH MODULE WILL READ DIFFERENT THINGS, STILL NOT DONE IN PLATFORM CODE -->
+FOR EACH MODULE WILL READ DIFFERENT THINGS, STILL NOT DONE IN PLATFORM CODE -->
 
 ## **Outputs**
 

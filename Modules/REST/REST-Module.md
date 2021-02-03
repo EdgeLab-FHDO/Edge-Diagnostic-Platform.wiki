@@ -34,19 +34,19 @@ Once configured, when starting the module (either automatically with [`autostart
 
 It provides the following inputs :
 
-- A `DebugInput`: This type of input is present in all modules, and serves for delivering debug messages from the internal functionalities of the platform. For more information see the [wiki page](Debug-Input).
+<!-- - A `DebugInput`: This type of input is present in all modules, and serves for delivering debug messages from the internal functionalities of the platform. For more information see the [wiki page](Debug-Input). -->
 - `POSTInput`: Inputs of this type, which deal with information in incoming POST requests, can be added to the module without limitation of number.
 
 and the following outputs:
 - `GETOutput`: Outputs of this type, which deal with responding incoming GET requests, can also be added to the module without worrying about quantity.
 
-In this module, contrary to others, Inputs and outputs modules are **not** named in a hardcoded way, except for the `.debug` input present in all modules. This is important to remember while configuring the platform to create the [connections](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform#connections). 
+In this module, contrary to others, Inputs and outputs modules are **not** named in a hardcoded way. This is important to remember while configuring the platform to create the [connections](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform#connections). 
 
-The only hardcoded name is as mentioned the one of the `DebugInput`:
+<!-- The only hardcoded name is as mentioned the one of the `DebugInput`:
 
 Type | Role | Hardcoded Name
 ---|---|---
-`DebugInput`| Input | `.debug`
+`DebugInput`| Input | `.debug` -->
 
 POST and GET IOs are named according to their own defined name, prefixed by the module name
 
@@ -55,12 +55,12 @@ POST and GET IOs are named according to their own defined name, prefixed by the 
 
 In this section the input types that are included within this module and their functionalities are explained.
 
-### - `DebugInput` (hardcoded name: `.debug`)
+<!-- ### - `DebugInput` (hardcoded name: `.debug`)
 
 As mentioned before, this type of input is common to all modules.
 For information regarding the functionalities it provides and its predefined commands, see the [DebugInput](Debug-Input) page.
 
-<!-- FOR EACH MODULE WILL READ DIFFERENT THINGS, STILL NOT DONE IN PLATFORM CODE -->
+FOR EACH MODULE WILL READ DIFFERENT THINGS, STILL NOT DONE IN PLATFORM CODE -->
 
 ### - `POSTInput`
 

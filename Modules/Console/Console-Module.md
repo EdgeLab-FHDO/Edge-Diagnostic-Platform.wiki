@@ -16,7 +16,7 @@ where
 
 It provides the following inputs :
 
-- A `DebugInput`: This type of input is present in all modules, and serves for delivering debug messages from the internal functionalities of the platform. For more information see the [wiki page](Debug-Input).
+<!-- - A `DebugInput`: This type of input is present in all modules, and serves for delivering debug messages from the internal functionalities of the platform. For more information see the [wiki page](Debug-Input). -->
 - `ConsoleInput`: Reads from the system’s standard input.
 
 and the following outputs:
@@ -26,21 +26,19 @@ Inputs and outputs modules are named in a hardcoded way. This is important to re
 
 Type | Role | Hardcoded Name
 ---|---|---
-`DebugInput`| Input | `.debug`
 `ConsoleInput`| Input | `.in`
 `ConsoleOutput`| Output | `.out`
+
+<!-- `DebugInput`| Input | `.debug` -->
 
 
 ## **Inputs**
 
 In this section the input types that are included within this module and their functionalities are explained.
 
-### - `DebugInput` (hardcoded name: `.debug`)
+<!-- ### - `DebugInput` (hardcoded name: `.debug`)
 
-As mentioned before, this type of input is common to all modules.
-For information regarding the functionalities it provides and its predefined commands, see the [DebugInput](Debug-Input) page.
-
-<!-- FOR EACH MODULE WILL READ DIFFERENT THINGS, STILL NOT DONE IN PLATFORM CODE -->
+FOR EACH MODULE WILL READ DIFFERENT THINGS, STILL NOT DONE IN PLATFORM CODE -->
 
 ### - `ConsoleInput` (hardcoded name: `.in`)
 
