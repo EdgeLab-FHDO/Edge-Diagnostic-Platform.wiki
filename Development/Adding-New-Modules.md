@@ -4,7 +4,7 @@ The core of the platform are its [Modules](Modules). These give the program all 
 
 # Before
 
-Before creating a new module, is good to understand [how the platform reads them](Creating-Modules.md) from the configuration file. This will make creation process more intuitive.
+Before creating a new module, is good to understand [how the platform reads them](Creating-Modules) from the configuration file. This will make creation process more intuitive.
 
 # How to create a new module
 
@@ -14,7 +14,9 @@ Before creating a new module, is good to understand [how the platform reads them
 4. Also inside `configure`, use the `setInputs` and `setOutputs` methods to create the inputs and outputs of the module with the data and passing the defined hardcoded name as well as the module as owner module.  
 5. In `src/main/java/InfrastructureManager/ModuleManagement/RawData/ModuleConfigData.java` add the new raw data class as a json subtype
 6. In `src/main/java/InfrastructureManager/ModuleManagement/ModuleFactory.java` add a new type to the `ModuleType` enum and handle the new case in the switch expression to return a module of the new type
-7. In the raw representation add the new type as value for the `type` parameter
+7. In the raw representation add the new type as value for the `type` parameter.
+
+> Note that in step #4, only the required inputs and outputs should be set. The [`DebugInput`](Using-debug-input) that comes with every module is added automatically in the background.
 
 # Example
 
