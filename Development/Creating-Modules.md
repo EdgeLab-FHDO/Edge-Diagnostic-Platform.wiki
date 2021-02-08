@@ -1,4 +1,4 @@
-# Creating Modules
+# How does the platform read and create Modules?
 
 The platform is configured using a JSON configuration file as can be seen in [this page](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform#configuration).
 

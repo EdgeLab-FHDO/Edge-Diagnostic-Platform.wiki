@@ -18,3 +18,5 @@
   - [SSH Example](SSH-Example)
 ## [Demo: Marker Detection Application](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Demo--Marker-Detection-Application)
 ## [Software Design and Development](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Sofware-Design-and-Development)
+- ### [Platform's Configuration Process](Creating-Modules)
+- ### [Adding new Modules](Adding-New-Modules)
