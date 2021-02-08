@@ -16,7 +16,7 @@ Below, the process that the platform uses to create Modules and connect them fro
 
 4. The `ModulesConfigurationFileData` object, as seen below, has a list of `ModuleConfigData` objects. These are the raw data representation of each module. (Raw data in the sense, that the classes represent what is seen in the config file)
 
-    ![img1](../img/modules_configuration_file_data.png)
+    [[../img/modules_configuration_file_data.png]]
 
 5. Each module has a raw data class that `extends` `ModuleConfigData`. This determines the fields in the JSON file. If working correctly, each "module" object in the JSON is mapped into a real java object of the appropriate raw class based on the fields it has. As an example, some of the classes are shown below:
 
