@@ -37,5 +37,103 @@ Once that is assured, in any class, the `getLogger()` method can be called to ha
 
 # Example
 
+In this example, we will make the scenario module provide detailed information about its running process (start and stop) and output the debug to console.
+
+1. In the `ScenarioDispatcher` (and because it already extends `PlatformObject`) we can get access to the logger in the `runScenario` method:
+
+```java
+private void runScenario(long startTime) throws InvalidTimeException, OwnerModuleNotSetUpException {
+    this.getLogger().debug("STARTED SCENARIO: " + this.scenario.getName());
+    this.ownerScenarioModule.startScenario(startTime);
+}
+```
+
+2. `Scenario` also extends `PlatformObject`, so the logger is accessible in this class as well:
+
+```java
+public void stop() {
+    this.pausedTime = 0L;
+    this.resumedTime = 0L;
+    currentIndex = 0;
+    this.started = false;
+    this.getRunner().exit();
+    this.getLogger().debug("FINISHED SCENARIO: " + this.getName());
+}
+```
+
+3. Once the changes are done, lets define a dummy scenario under `src/test/resources/Modules/Scenario/DebugExampleScenario.json` :
+
+```json
+{
+  "eventList" : [
+    {
+      "command" : "command_1",
+      "executionTime" : 1000
+    },
+    {
+      "command" : "command_2",
+      "executionTime" : 3000
+    },
+    {
+      "command" : "command_3",
+      "executionTime" : 10000
+    }
+  ]
+}
+```
+
+4. Finally, lets create a configuration file:
+
+```json
+{
+  "modules": [
+    {"type": "ConsoleModule", "name": "console"},
+    {"type": "ScenarioModule", 
+      "name": "example", 
+      "path": "src/test/resources/Modules/Scenario/DebugExampleScenario.json"},
+    {"type": "UtilityModule", "name": "util"}
+  ],
+
+  "connections" : [
+    {
+      "in" : "example.scenario",
+      "out" : "console.out",
+      "commands" : {
+        "command_1" : "console command_1_action" ,
+        "command_2" : "console command_2_action" ,
+        "command_3" : "console command_3_action"
+      }
+    },
+    {
+      "in" : "console.in",
+      "out" : "util.control",
+      "commands" : {
+        "exit" : "util exit"
+      }
+    },
+    {
+      "in" : "console.in",
+      "out": "example.dispatcher",
+      "commands": {
+        "run_scenario" : "dispatcher run",
+        "pause_scenario" : "dispatcher pause",
+        "resume_scenario" : "dispatcher resume"
+      }
+    },
+    {
+      "in" : "example.debug",
+      "out" : "console.out",
+      "commands" : {
+        "fromDebug $message": "console $message"
+      }
+    }
+  ]
+}
+```
+
+5. The debug input prints the information to console, when running the platform and the scenario:
+
+![fYJVg6go5c](https://user-images.githubusercontent.com/64461123/107215689-f0149f80-6a0b-11eb-8520-fe50fcc33c7c.gif)
+
 
 
