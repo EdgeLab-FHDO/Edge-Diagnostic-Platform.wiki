@@ -16,11 +16,12 @@ Below, the process that the platform uses to create Modules and connect them fro
 
 4. The `ModulesConfigurationFileData` object, as seen below, has a list of `ModuleConfigData` objects. These are the raw data representation of each module. (Raw data in the sense, that the classes represent what is seen in the config file)
 
-    [[../img/modules_configuration_file_data.png]]
+    ![modules_configuration_file_data](https://user-images.githubusercontent.com/64461123/107196544-0bbf7c00-69f3-11eb-8a5c-9dcfadcce0d0.png)
+
 
 5. Each module has a raw data class that `extends` `ModuleConfigData`. This determines the fields in the JSON file. If working correctly, each "module" object in the JSON is mapped into a real java object of the appropriate raw class based on the fields it has. As an example, some of the classes are shown below:
 
-    ![img](../img/example_module_config_data_inheritance.png)
+    ![example_module_config_data_inheritance](https://user-images.githubusercontent.com/64461123/107196551-0eba6c80-69f3-11eb-8e64-ea9f8e687416.png)
 
 6. The `ModuleFactory` reads the raw data and, based on its `type` field, creates the appropriate module, as well as calls its `configure` method with the required information to configure each module.
 
