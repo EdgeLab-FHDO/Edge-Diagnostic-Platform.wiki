@@ -20,3 +20,4 @@
 ## [Software Design and Development](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Sofware-Design-and-Development)
 - ### [Platform's Configuration Process](Creating-Modules)
 - ### [Adding new Modules](Adding-New-Modules)
+- ### [Using Built-in debug](Using-debug-input)
