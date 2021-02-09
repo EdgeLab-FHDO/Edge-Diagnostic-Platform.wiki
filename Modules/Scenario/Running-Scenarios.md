@@ -104,170 +104,95 @@ Then, we type in the commands we defined:
 
 ![HgP8iJLtaK](https://user-images.githubusercontent.com/64461123/106446365-749d7600-6480-11eb-9f80-917e9175dc26.gif)
 
+# 2. Manual Definition and Runtime Editing
 
-<!-- # 2. Manual Definition and Runtime Editing
+Other way to define an scenario, is to start from an existing scenario file and editing it in run-time (adding or removing events). This is possible when using the [`.editor`]() output of the `ScenarioModule`.
 
-Another option to define a scenario, is to start from a existing file and edit it in run-time using a [ScenarioEditor](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#scenario-editor) output. 
+Therefore, different to #1, the configuration file for this use case will need to define connections to the `.editor` output.
 
-The differences to way #1 are:
-- A `ScenarioEditor` output (and a connection with `console_in`) are now required in the configuration
-- Before loading and running the scenario in the dispatcher, it can now be modified (events added or removed) and must then be saved to a file (created automatically with the same name as the scenario). This "modified" file would be the one to be loaded to the `dispatcher fromFile $PATH` control command in the `ScenarioDispatcher`.
+## Running Steps
+
+The running steps are similar to use case #1, with the main difference being that when defining the configuration of the platform in the `/src/main/resources/Configuration.json` file (or in a custom file, while using the appropriate [command](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform#running-the-app)). Its now required to define:
+    - A `Console Module` to interact with the platform, and print the scenario commands
+    - A `Scenario Module` created with a custom name and the path for the scenario JSON file
+    - A `Utility Module` to be able to exit the app.
+    - Connections between `console.in` and the `.dispatcher` output (to run the scenario) and the `.control` output (to exit the platform)
+    - Connections between `console.in` and the `.editor` output to be able to add and delete events, as well as saving the changes made.
+    - Depending on the scenario, specific connections between the `.scenario` input and the needed outputs.
+
 
 ## Example 
 
-Assume our `src/main/resources/scenarios/dummyScenario.json` is the same as the last example but now we want to repeat two events (added while running), so our timeline will be:
+Assume we start with the same file defined in use case #1 : `src/test/resources/Modules/Scenario/exampleScenario.json`. As you recall, this Scenario defines three events:
+- Event 1: Sends the command `send1` after 1 second
+- Event 2: Sends the command `send2` two seconds after (3 seconds in absolute time)
+- Event 3: Sends the command `send3` 7 seconds after (10 seconds in absolute time).
 
-Event | Time of execution (s)
----|---
-Event 1 | 1
-Event 2 | 3
-Event 3 | 10
-Event 2 | 15
-Event 1 | 17
+They all print defined messages to the console.
 
-Adding the necessary output and its connection, our configuration file would now look like this:
-
+Our configuration file in `src/test/resources/Modules/Scenario/ScenarioConfiguration.json` will now look like this (after adding the new connection):
 ```json
 {
-  "ioData": {
-    "inputs": [
-      {"type": "ConsoleInput","name": "console_in"},
-      {"type": "Scenario", "name": "dummyScenario"}
-    ],
-    "outputs": [
-      {"type": "ConsoleOutput","name": "console_out"},
-      {"type": "MasterUtility","name": "util"},
-      {"type": "ScenarioDispatcher","name": "scenario_dispatcher"},
-      {"type": "ScenarioEditor","name": "scenario_editor"}
-    ]
-  },
+  "modules": [
+    {"type": "ConsoleModule", "name": "console"},
+    {"type": "UtilityModule", "name": "util"},
+    {"type": "ScenarioModule", "name": "example", "path": "src/test/resources/Modules/Scenario/exampleScenario.json"}
+  ],
+
   "connections" : [
     {
-      "in" : "console_in",
-      "out" : "util",
+      "in" : "example.scenario",
+      "out" : "console.out",
       "commands" : {
-        "exit" : "util exit"
+        "send1" : "console First_Event_Happened" ,
+        "send2" : "console Second_Event_Happened" ,
+        "send3" : "console Third_Event_Happened"
       }
     },
     {
-      "in" : "console_in",
-      "out" : "scenario_dispatcher",
-      "commands" : {
-        "load_scenario $path" : "dispatcher fromFile $path",
+      "in" : "console.in",
+      "out": "example.dispatcher",
+      "commands": {
         "run_scenario" : "dispatcher run",
         "pause_scenario" : "dispatcher pause",
         "resume_scenario" : "dispatcher resume"
       }
     },
     {
-      "in" : "console_in",
-      "out" : "scenario_editor",
-      "commands" : {
-        "add_event $command $execution_time" : "editor addEvent $command $execution_time",
-        "delete_event" : "editor deleteEvent",
-        "save_scenario $path" : "editor toFile $path",
-        "read_scenario $path" : "editor fromFile $path"
+      "in" : "console.in",
+      "out": "example.editor",
+      "commands": {
+        "add_event $EVENT $TIME" : "editor addEvent $EVENT $TIME",
+        "save_same_path" : "editor toFile src/test/resources/Modules/Scenario/"
       }
     },
     {
-      "in" : "dummyScenario",
-      "out" : "console_out",
-      "commands" : {
-        "send1" : "console First_Event_Happened" ,
-        "send2" : "console Second_Event_Happened" ,
-        "send3" : "console Third_Event_Happened"
-      }
-    }
-  ]
-}
-```
-Now after running the application, editing and then running the scenario would look like this:
-
-![scenario2](https://user-images.githubusercontent.com/64461123/98673667-f8e7cd80-2357-11eb-928c-ed1c9f473a19.gif)
-
-# 3. Run Time Scenario Definition
-The last option is to do everything in run-time (including the scenario creation) using an output of the [ScenarioEditor](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#scenario-editor) type.
-
-The only difference to the option #2 is that now, the command `create` in the `ScenarioEditor` is also mapped in the configuration.
-
-## Example
-
-Assume we have no scenario JSON file but want to create a Scenario with the same events as the first example, this means:
-
-Event | Time of execution (s) | Command | Print 
----|--- | --- | ---
-Event 1 | 1 | send1 | "First_Event_Happened"
-Event 2 | 3 | send2 | "Second_Event_Happened"
-Event 3 | 10 | send3 | "Third_Event_Happened"
-
-We will call this scenario: "example". The automatically generated JSON file will have this same name.
-
-So before running, the configuration file needs to be modified (adding the extra command and accounting for the new name of the scenario):
-
-```json
-{
-  "ioData": {
-    "inputs": [
-      {"type": "ConsoleInput","name": "console_in"},
-      {"type": "Scenario", "name": "example"}
-    ],
-    "outputs": [
-      {"type": "ConsoleOutput","name": "console_out"},
-      {"type": "MasterUtility","name": "util"},
-      {"type": "ScenarioDispatcher","name": "scenario_dispatcher"},
-      {"type": "ScenarioEditor","name": "scenario_editor"}
-    ]
-  },
-  "connections" : [
-    {
-      "in" : "console_in",
-      "out" : "util",
+      "in" : "console.in",
+      "out" : "util.control",
       "commands" : {
         "exit" : "util exit"
       }
-    },
-    {
-      "in" : "console_in",
-      "out" : "scenario_dispatcher",
-      "commands" : {
-        "load_scenario $path" : "dispatcher fromFile $path",
-        "run_scenario" : "dispatcher run",
-        "pause_scenario" : "dispatcher pause",
-        "resume_scenario" : "dispatcher resume"
-      }
-    },
-    {
-      "in" : "console_in",
-      "out" : "scenario_editor",
-      "commands" : {
-        "create_scenario $scenario_name" : "editor create $scenario_name",
-        "add_event $command $execution_time" : "editor addEvent $command $execution_time",
-        "delete_event" : "editor deleteEvent",
-        "save_scenario $path" : "editor toFile $path",
-        "read_scenario $path" : "editor fromFile $path"
-      }
-    },
-    {
-      "in" : "example",
-      "out" : "console_out",
-      "commands" : {
-        "send1" : "console First_Event_Happened" ,
-        "send2" : "console Second_Event_Happened" ,
-        "send3" : "console Third_Event_Happened"
-      }
     }
   ]
 }
 ```
-Then everything can be done in runtime:
+Note that:
+- Typing `addEvent` allows us to add an event to the scenario by defining its command and the time it should run
+- Typing `save_same_path` will save the modified scenario to a file called `example.json` in the same folder. To understand why this is the name of the generated file see [here](). If this command is not called, the changes to the scenario will be lost when the platform stops running
 
-![scenario3](https://user-images.githubusercontent.com/64461123/98675020-f9816380-2359-11eb-844e-628a24dd9a2b.gif)
+To showcase this new functionality, lets run the scenario, then add the following events, and run it again to verify they were added. Finally, we can save our new modified scenario to a JSON file.
 
-The automatically generated scenario JSON file `src/main/resources/scenarios/example.json` can now be seen:
+**Events to add**:
+- Event 4: Sends the command `send1` again, two seconds after the last event (12 in absolute time).
+- Event 5: Sends the command `send2` again, three seconds later (15 in absolute time).
 
+Now, running the platform with our custom configuration file:
+
+![kC2u6KnN8M](https://user-images.githubusercontent.com/64461123/107356368-033d7300-6ad1-11eb-81a8-a55a96f35e51.gif)
+
+We can see the new events are correctly executed. Finally, when going to the `src/test/resources/Modules/Scenario/`, we can now see a newly created file `example.json`, which contains:
 ```json
 {
-  "name" : "example",
   "eventList" : [ {
     "command" : "send1",
     "executionTime" : 1000
@@ -277,10 +202,12 @@ The automatically generated scenario JSON file `src/main/resources/scenarios/exa
   }, {
     "command" : "send3",
     "executionTime" : 10000
+  }, {
+    "command" : "send1",
+    "executionTime" : 12000
+  }, {
+    "command" : "send2",
+    "executionTime" : 15000
   } ]
 }
 ```
-
-The file can be used as starting point for running or editing afterwards.
-
-> Note: Its also possible to just have a `ScenarioEditor` output without a `ScenarioDispatcher`. In this case, the platform can be used for just creating scenario JSON files which can then (in another run) be loaded by a dispatcher. -->

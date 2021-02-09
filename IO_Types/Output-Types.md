@@ -1,28 +1,3 @@
-# Scenario Editor
-This type of output is used for creating and modifying [[Scenarios|Scenario-Definition]].
-
-It provides the following functionalities:
-- Create a Scenario from scratch
-- Add and delete Events from a Scenario
-- Load existing Scenarios from a JSON file and editing them
-- Saving Scenarios to a JSON file
-
-To add it in the configuration file:
-```json
-{"type": "ScenarioEditor","name": $NAME}
-```
-## Commands
-
-In order to drive an output of this type, the following commands need to be used:
-
-- `editor create $SCENARIO_NAME`: Creates an empty scenario with `$SCENARIO_NAME` as name.
-- `editor addEvent $EVENT_NAME $EXECUTION_TIME`: Adds an event to an already created scenario. The event description (See [[here|Scenario-Definition]]) requires: 
-    - `$EVENT_NAME`: Command that the event will execute
-    - `$EXECUTION_TIME`: Time point in which the event will be executed.
-- `editor deleteEvent`: Deletes the last event added to an existing Scenario.
-- `editor toFile $PATH`: Saves a scenario to a JSON file in `$PATH`. The name of the file will be the scenario name, so the `$PATH` should be to a folder. The file will have the format defined in the [[Scenario Definition|Scenario|Definition]]
-- `editor fromFile $PATH`: Alternative to creating an Scenario from zero to start editing, this command imports a Scenario JSON file from `$PATH` and creates an Scenario based on it. This scenario can then be edited and later saved again.
-
 # Match Making
 
 One of the main functionalities of the system is to perform match making (assignment of a node to an application by request).

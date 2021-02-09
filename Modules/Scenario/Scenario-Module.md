@@ -85,16 +85,21 @@ In order to drive an output of this type, the following commands need to be used
 
 ### - `ScenarioEditor` (hardcoded name: `.editor`)
 
-This type of output is used for <!-- FUNCTIONALITY DESCRIPTION-->.
+This type of output is used for modifying the [Scenario](Scenario-Definition) inside its `ScenarioModule`.
 
 It provides the following functionalities:
-<!-- FUNCTIONALITY LIST -->
+- Add and delete Events from a Scenario
+- Saving a Scenario to a JSON file
 
 #### **Driving Commands**
 
 In order to drive an output of this type, the following commands need to be used:
 
-<!-- COMMANDS LIST -->
+- `editor addEvent $EVENT_NAME $EXECUTION_TIME`: Adds an event to the scenario of the module. The event description (See [here](Scenario-Definition)) requires: 
+    - `$EVENT_NAME`: Command that the event will execute
+    - `$EXECUTION_TIME`: Time point in which the event will be executed.
+- `editor deleteEvent`: Deletes the last event added to an existing Scenario.
+- `editor toFile $PATH`: Saves the scenario to a JSON file in `$PATH`. The name of the file will be the `ScenarioModule` name, so the `$PATH` should be to a folder. The file will have the format defined in the [Scenario Definition](Scenario-Definition). If this is not called after editing a Scenario, the changes will be lost when the platform stops running
 
 
 # Example of usage
