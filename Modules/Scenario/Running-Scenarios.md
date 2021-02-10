@@ -106,7 +106,7 @@ Then, we type in the commands we defined:
 
 # 2. Manual Definition and Runtime Editing
 
-Other way to define an scenario, is to start from an existing scenario file and editing it in run-time (adding or removing events). This is possible when using the [`.editor`]() output of the `ScenarioModule`.
+Other way to define an scenario, is to start from an existing scenario file and editing it in run-time (adding or removing events). This is possible when using the [`.editor`](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Scenario-Module#--scenarioeditor-hardcoded-name-editor) output of the `ScenarioModule`.
 
 Therefore, different to #1, the configuration file for this use case will need to define connections to the `.editor` output.
 
@@ -178,7 +178,7 @@ Our configuration file in `src/test/resources/Modules/Scenario/ScenarioConfigura
 ```
 Note that:
 - Typing `addEvent` allows us to add an event to the scenario by defining its command and the time it should run
-- Typing `save_same_path` will save the modified scenario to a file called `example.json` in the same folder. To understand why this is the name of the generated file see [here](). If this command is not called, the changes to the scenario will be lost when the platform stops running
+- Typing `save_same_path` will save the modified scenario to a file called `example.json` in the same folder. To understand why this is the name of the generated file see [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Scenario-Module#--scenarioeditor-hardcoded-name-editor). If this command is not called, the changes to the scenario will be lost when the platform stops running
 
 To showcase this new functionality, lets run the scenario, then add the following events, and run it again to verify they were added. Finally, we can save our new modified scenario to a JSON file.
 

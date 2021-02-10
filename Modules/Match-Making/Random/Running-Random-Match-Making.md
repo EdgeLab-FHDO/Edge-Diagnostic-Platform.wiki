@@ -1,0 +1,123 @@
+# Running Steps
+1. Modify the configuration file (`/src/main/resources/Configuration.json`) of the platform to allow for running random Match-making. This means:
+    - The required modules are:
+        - `ConsoleModule` to interact with the platform
+        - `UtilityModule` for being able to exit the execution.
+        - `RESTModule` to receive and send information to clients and nodes.
+        - `MatchMakingModule-Random` to perform the match-making
+    - The required connections are:
+        - Between the `ConsoleModule` input and the `.control` output in the `UtilityModule` to exit.
+        - Between a `RESTModule` POST input and the `.out` output in the Match-making module to register clients.
+        - Between another `RESTModule` POST input and the `.out` output in the Match-making module to register nodes.
+        - Between another `RESTModule` POST input (parameterized to extract ID) and the `.out` output in the Match-making module to trigger the assignment process.
+        - Between the `.in` input of the match-making module and a `RESTModule` GET output to provide the requesting client with the assigned node information.
+2. Run the application
+3. Register the node via a POST request.
+4. Register the client via a POST request.
+5. Send an assignment request from the client.
+6. Fetch the connection information from the client with a GET request.
+
+
+# Example
+
+Like mentioned above, the first step is to configure the platform before running . Like mentioned [before] , when defining the configuration file, there are two options possible. In this example, we will simply rewrite the `/src/main/resources/Configuration.json` file, so no arguments have to be passed when running. After following the steps, the configuration file would look like:
+
+```json
+{
+  "modules": [
+    {"type": "ConsoleModule", "name": "console"},
+    {"type": "UtilityModule", "name": "util"},
+    {
+      "type" : "RESTModule",
+      "name":  "rest",
+      "port": 4567,
+      "baseURL": "/rest",
+      "POST" : [
+        {"name" : "client","URL": "/client/register","command": "register_client $body","information":  []},
+        {"name" : "node","URL": "/node/register","command": "register_node $body","information":  []},
+        {"name" : "assign","URL": "/client/assign","command": "assign_client $id","information":  ["id"]}
+      ],
+      "GET" : [
+        {"name": "clientGET", "URL": "/client/get_node/:client_id"}
+      ]
+    },
+    {"type" :  "MatchMakingModule-Random", "name":  "mm"}
+  ],
+
+  "connections" : [
+    {
+      "in" : "console.in",
+      "out" : "util.control",
+      "commands" : {
+        "exit" : "util exit"
+      }
+    },
+    {
+      "in" : "rest.client",
+      "out" : "mm.out",
+      "commands" : {
+        "register_client $client_as_json_string" : "matchMaker register_client $client_as_json_string"
+      }
+    },
+    {
+      "in" : "rest.node",
+      "out" : "mm.out",
+      "commands" : {
+        "register_node $node_as_json_string" : "matchMaker register_node $node_as_json_string"
+      }
+    },
+    {
+      "in" : "rest.assign",
+      "out" : "mm.out",
+      "commands" : {
+        "assign_client $client_id" : "matchMaker assign_client $client_id"
+      }
+    },
+    {
+      "in" : "mm.in",
+      "out" : "rest.clientGET",
+      "commands" : {
+        "give_node $client_id $node_json_body": "toGET resource $client_id $node_json_body"
+      }
+    }
+  ]
+}
+```
+Note that :
+<!-- - A `MatchMaker` of type `Random` is selected
+- The rest server is opened on the local port `4567` 
+- In here both the predefined commands in the [[inputs|Input-Types]] and the control commands in the [[outputs|Output-Types]] are taken into account
+
+
+For this example let's assume we have an edge infrastructure consisting of three processing nodes:
+Node Name | Located in | In port
+---|---|---
+node1 | 68.131.232.215 | 30968
+node2 | 92.183.84.109 | 42589
+node3 | 138.134.15.25 | 25545
+
+We are also going to assume a client application with the id `client1`.
+
+To simulate all the requests and to be able to take a look at the responses, like the client would do, we will be using [Postman API Client](https://www.postman.com/product/api-client/). Following the [[API Specification|REST-API]] the request that will be send are:
+
+URI | Request Type | Purpose
+--- | --- |---
+`localhost:4567/rest/node/register` | POST | Node Registration (3X)
+`localhost:4567/rest/client/register` | POST | Client Registration
+`localhost:4567/rest/client/assign/client1` | POST | Assign Request
+`localhost:4567/rest/client/get_node/client1` | GET | Get assigned node information
+
+To see the body definitions for the request, again, check the [[API Specification|REST-API]].
+
+Once all of that is defined, the next steps can be followed by running the platform, starting the server and the threads and simulating the requests:
+##The gif here is not correct anymore, need to put `/rest/node/register`, not `/node/register`
+![match_m](https://user-images.githubusercontent.com/64461123/103353345-e3b23400-4aa8-11eb-929c-0463108c784e.gif)
+
+
+As we can see above:
+<!-- - The rest server is started with the command `start_rest_server` that was defined in the configuration file.
+
+- The input threads are started with `startRunner Runner_rest_in` and `startRunner Runner_match_m`, this is also defined in the configuration file and the runner names, follow the specification explained [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#master-utility) -->
+
+<!-- - The match making process was a success, with the client getting assigned the `node2` and getting the needed information to connect to it. -->
+
