@@ -11,8 +11,8 @@ To understand the theoretical background behind the Match-Making process, refer 
 The different types of Match-making algorithms, perform this allocation based on different criteria. For each "type" of match-making, the platform has a different module that can be defined and used.
 
 Currently the supported match-making modules are:
-- Random Match-making
-- Naive Match-making
+- [Random Match-making](Random-Match-Making-Module)   
+- [Naive Match-making](Naive-Match-Making-Module)   
 - Score-Based Match-making
 
 
