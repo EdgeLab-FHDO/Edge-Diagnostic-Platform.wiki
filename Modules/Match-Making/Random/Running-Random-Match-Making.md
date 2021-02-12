@@ -99,12 +99,8 @@ node2 | 92.183.84.109 | 42589
 node3 | 138.134.15.25 | 25545
 
 We are also going to assume a client application with the id `client1`.
-<!-- 
 
-
-
-
-To simulate all the requests and to be able to take a look at the responses, like the client would do, we will be using [Postman API Client](https://www.postman.com/product/api-client/). Following the [[API Specification|REST-API]] the request that will be send are:
+To simulate all the requests and to be able to take a look at the responses, like the client would do, we will be using [Postman API Client](https://www.postman.com/product/api-client/). The request that will be send are:
 
 URI | Request Type | Purpose
 --- | --- |---
@@ -113,17 +109,16 @@ URI | Request Type | Purpose
 `localhost:4567/rest/client/assign/client1` | POST | Assign Request
 `localhost:4567/rest/client/get_node/client1` | GET | Get assigned node information
 
-To see the body definitions for the request, again, check the [[API Specification|REST-API]].
+> For the requests, we will assume that the platform and the requests tool are in the same computer, in other words, we will make our request to `http://localhost`. If the platform is deployed else where, its IP address should be used.
+
+To see the body definitions for the request for this type of match-making module, check [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Random-Match-Making-Module#nodes-and-clients)
 
 Once all of that is defined, the next steps can be followed by running the platform, starting the server and the threads and simulating the requests:
-##The gif here is not correct anymore, need to put `/rest/node/register`, not `/node/register`
-![match_m](https://user-images.githubusercontent.com/64461123/103353345-e3b23400-4aa8-11eb-929c-0463108c784e.gif)
 
+![2HgnVqwEp5](https://user-images.githubusercontent.com/64461123/107761676-0f713c80-6d2c-11eb-8a1a-38e66dc7c64d.gif)
 
 As we can see above:
-<!-- - The rest server is started with the command `start_rest_server` that was defined in the configuration file.
-
-- The input threads are started with `startRunner Runner_rest_in` and `startRunner Runner_match_m`, this is also defined in the configuration file and the runner names, follow the specification explained [here](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Output-Types#master-utility) -->
-
-<!-- - The match making process was a success, with the client getting assigned the `node2` and getting the needed information to connect to it. -->
+- The platform was run using the custom path flag arguments to set the configuration file to `src/test/resources/Modules/MatchMaking/MatchMakingConfiguration.json`
+- The match making process was a success, with the client getting assigned the `node2` and getting the needed information to connect to it.
+- All the requests were made according to the paths set in the configuration file. They were also all made to `localhost` which should not be the case if the request tool and the platform are in different computers.
 
