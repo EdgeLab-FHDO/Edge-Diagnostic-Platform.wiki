@@ -20,7 +20,7 @@
 
 # Example
 
-Like mentioned above, the first step is to configure the platform before running . Like mentioned [before] , when defining the configuration file, there are two options possible. In this example, we will simply rewrite the `/src/main/resources/Configuration.json` file, so no arguments have to be passed when running. After following the steps, the configuration file would look like:
+Like mentioned above, the first step is to configure the platform before running . Like mentioned [before](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform#running-the-app) , when defining the configuration file, there are two options possible. In this example, we will create a new file in `src/test/resources/Modules/MatchMaking/MatchMakingConfiguration.json`, so no arguments have to be passed when running. After following the steps, the configuration file would look like:
 
 ```json
 {
@@ -84,9 +84,11 @@ Like mentioned above, the first step is to configure the platform before running
 }
 ```
 Note that :
-<!-- - A `MatchMaker` of type `Random` is selected
-- The rest server is opened on the local port `4567` 
-- In here both the predefined commands in the [[inputs|Input-Types]] and the control commands in the [[outputs|Output-Types]] are taken into account
+- A `MatchMakingModule-Random` is used for match-making
+- All requests will be done via REST (exposed on port 4567)
+- Registering clients should make a POST request to `/rest/client/register`
+- Registering nodes should make a POST request to `/rest/node/register`
+- Once a client is registered, it should make a POST request to `/rest/client/assign` and a GET request to `/rest/client/get_node/:client_id` (where `:client_id` will be specific to client) in order to get the information about the assigned node.
 
 
 For this example let's assume we have an edge infrastructure consisting of three processing nodes:
@@ -97,6 +99,10 @@ node2 | 92.183.84.109 | 42589
 node3 | 138.134.15.25 | 25545
 
 We are also going to assume a client application with the id `client1`.
+<!-- 
+
+
+
 
 To simulate all the requests and to be able to take a look at the responses, like the client would do, we will be using [Postman API Client](https://www.postman.com/product/api-client/). Following the [[API Specification|REST-API]] the request that will be send are:
 

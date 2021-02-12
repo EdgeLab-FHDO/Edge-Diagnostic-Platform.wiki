@@ -79,6 +79,24 @@ In order to drive an output of this type, the following commands need to be used
 - `matchMaker assign_client $CLIENT_ID`: Perform match-making on the client given by `$CLIENT_ID`, selecting a node from the available registered node list. The match-making process is done according to a random algorithm. 
 
 
+# Nodes and Clients
+
+To perform Match-making using this module, the following information should be contained in the bodies of nodes and clients (json strings):
+
+Nodes:
+Field | Type | Example
+---|---|---
+id | String |  `"node_1"`
+ipAddress | String  | `"172.10.0.111:10800"`
+
+Clients:
+
+Field | Type  | Example
+---|---|---
+id | String |  `"client_1"`
+
+
+
 # Example of usage
 
 To understand the use of this module a step-by-step example can be seen in the [Running Random Match Making Example](Running-Random-Match-Making) page. 

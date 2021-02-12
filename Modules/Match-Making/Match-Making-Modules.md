@@ -16,4 +16,6 @@ Currently the supported match-making modules are:
 - Score-Based Match-making
 
 
+# Node and client specification
 
+<!-- TO DO: Add how the body of a node and the body of a client should be (for all cases of match-making)>
