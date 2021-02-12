@@ -19,10 +19,10 @@ where
 It provides the following inputs :
 
 <!-- - A `DebugInput`: This type of input is present in all modules, and serves for delivering debug messages from the internal functionalities of the platform. For more information see the [wiki page](Debug-Input). -->
-- `MatchMakerInput`
+- `MatchMakerInput`: Gives information about node assignments to be sent to the requesting applications.
 
 and the following outputs:
-- `MatchMakerOutput`
+- `MatchMakerOutput`:  Deals with client and node registering as well as node assignment.
 
 Inputs and outputs modules are named in a hardcoded way. This is important to remember while configuring the platform to create the [connections](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform#connections). In the case of this particular module, the IOs are named in the following way:
 
@@ -46,11 +46,13 @@ FOR EACH MODULE WILL READ DIFFERENT THINGS, STILL NOT DONE IN PLATFORM CODE -->
 
 ### - `MatchMakerInput` (hardcoded name: `.in`)
 
-<!-- SHORT DESCRIPTION OF INPUT -->
+Once the node assignment was done, this input allows the platform to automatically create the REST resource that contains the connection information about the selected node, that the application will eventually consume.
 
 #### **Predefined Commands**
 
-<!-- PREDEFINED COMMANDS -->
+In order to automatically create the REST resource, this input gives a pre-defined command (Intended to be connected to a [REST GET Output](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/REST-Module#--getoutput)): 
+
+- `give_node $CLIENT_ID $NODE_DATA_JSON`: Where `$CLIENT_ID` corresponds to the client that was assigned and `$NODE_DATA_JSON` contains a JSON representation of a node, with all required information to connect to it.
 
 
 ## **Outputs**
@@ -59,33 +61,62 @@ In this section the output types that are included within this module and their 
 
 ### - `MatchMakerOutput` (hardcoded name: `.out`)
 
-This type of output is used for <!-- FUNCTIONALITY DESCRIPTION-->.
+This type of output is used for handling client (applications) and node registrations as well as performing the Match-making operation based on the defined algorithm (in this case, naive).
 
 It provides the following functionalities:
-<!-- FUNCTIONALITY LIST -->
+- Client and Node registration for match making
+- Match-making
 
 #### **Driving Commands**
 
 In order to drive an output of this type, the following commands need to be used:
 
-<!-- COMMANDS LIST -->
+- `matchMaker register_client $CLIENT_AS_JSON_STRING`: Creates a client based on its JSON representation and registers it for match making. Normally comes straight from a [POST Input](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/REST-Module#--postinput), where the JSON was sent by the client as body of the request.
 
+- `matchMaker register_node $NODE_AS_JSON_STRING`: Creates a node based on its JSON representation and registers it as available for match making. Normally comes straight from a [POST Input](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/REST-Module#--postinput), where the JSON was sent by the node as body of the request. 
+
+- `matchMaker disconnect_client $CLIENT_AS_JSON_STRING`: Allows to remove a registered client given its JSON representation
+
+- `matchMaker assign_client $CLIENT_ID`: Perform match-making on the client given by `$CLIENT_ID`, selecting a node from the available registered node list. The match-making process is done according to a naive algorithm based on location. 
+
+# Nodes and Clients
+
+To perform Match-making using this module, the following information should be contained in the bodies of nodes and clients (json strings):
+
+Nodes:
+
+Field | Type | Example
+---|---|---
+id | String |  `"node_1"`
+ipAddress | String  | `"172.10.0.111:10800"`
+connected | boolean  | `true`
+resource | Number | 100
+totalResource | Number | 200
+network | Number| 100
+totalNetwork | Number| 200
+location | Number| 55
+
+> In nodes, `resource` and `network` represent currently available computational resources and network bandwidth. `totalResource` and `totalNetwork` represent how much of each the node has (including non available)
+
+Clients:
+
+Field | Type  | Example
+---|---|---
+id | String |  `"client_1"`
+reqNetwork | Number | 40
+reqResource | Number | 20
+location | Number | 30
+
+> In clients, reqNetwork and reqResource represent the required bandwidth and computation resources of the client to run.
 
 # Example of usage
 
-To understand the use of the different inputs and outputs of this module, see the following example:
+To understand the use of this module a step-by-step, the example in the [Running Random Match Making Example](Running-Random-Match-Making) page is a good basis. 
 
-1. We will need to [configure](../Using-the-platform) the platform. For this, in this case we will modify the file at `src/main/resources/Configuration.json` in the following way:
-   
+However, is important to remember that nodes and clients need to pass additional information to a module of this type (naive) than to a random match-making module. This means the requests will be different than the ones in the example.
+
+Also, don't forget to change the module type in the configuration file to use a 
 ```json
-
+{"type" : "MatchMakingModule-Naive", "name":  "$NAME"}
 ```
-
-<!-- EXPLANATION ABOUT CONNECTIONS AND COMMANDS -->
-
-2. Once configured we can [run](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform#running-the-app) the platform using the default command (Default path and *autostart* enabled)
-
-<!-- GIF SHOWING THINGS -->
-
-As we could see, <!-- EXPLAINED WHAT HAPPENED IN GIF -->
 

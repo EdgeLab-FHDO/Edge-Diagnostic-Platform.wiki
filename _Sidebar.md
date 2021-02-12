@@ -1,4 +1,4 @@
-## [Home](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki)
+### [Home](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki)
 ## [Basics](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Basics)
 ## [Using the platform](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Using-the-platform)
 ## [Modules](Modules)
@@ -19,7 +19,7 @@
 - [Match-Making Modules](Match-Making-Modules)
   - [Random](Random-Match-Making-Module)
     - [Random match-making example](Running-Random-Match-Making)
-## [Demo: Marker Detection Application](https://github.com/EdgeLab-FHDO/Edge-Diagnostic-Platform/wiki/Demo--Marker-Detection-Application)
+  - [Naive](Naive-Match-Making-Module)
 ## Developing the platform
 - ### [Platform's Configuration Process](Creating-Modules)
 - ### [Adding new Modules](Adding-New-Modules)

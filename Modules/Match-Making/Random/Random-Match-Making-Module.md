@@ -95,8 +95,6 @@ Field | Type  | Example
 ---|---|---
 id | String |  `"client_1"`
 
-
-
 # Example of usage
 
 To understand the use of this module a step-by-step example can be seen in the [Running Random Match Making Example](Running-Random-Match-Making) page. 
