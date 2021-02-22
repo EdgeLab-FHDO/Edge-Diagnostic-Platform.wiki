@@ -21,6 +21,7 @@
     - [Random match-making example](Running-Random-Match-Making)
   - [Naive](Naive-Match-Making-Module)
 ## Developing the platform
+- ### [Javadocs](https://edgelab-fhdo.github.io/Edge-Diagnostic-Platform/)
 - ### [Platform's Configuration Process](Creating-Modules)
 - ### [Adding new Modules](Adding-New-Modules)
 - ### [Using Built-in debug](Using-debug-input)
