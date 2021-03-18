@@ -13,7 +13,7 @@ If your deployment requires any type of file reading (Custom configuration or sc
 - `Scenarios/`
 - `FileOutput/`
 
-In the first two, put all the configuration and scenario files that you deployment requires. The third one will be used to access files created by the platform. The process for passing this folders into the platform is explained below. **Be aware that if no folder is mounted, the platform will not have access to any Scenario files, would only run with default Configuration and you will not have access to any file output of the platform*
+In the first two, put all the configuration and scenario files that you deployment requires. The third one will be used to access files created by the platform. The process for passing this folders into the platform is explained below. **Be aware that if no folder is mounted, the platform will not have access to any Scenario files, would only run with default Configuration and you will not have access to any file output of the platform**
 
 >When configuring Scenarios and FileOutputs, have in mind that the paths you use are in the context of the container. So for example, using the structure above, a Scenario module will be declared as:
 >```json
