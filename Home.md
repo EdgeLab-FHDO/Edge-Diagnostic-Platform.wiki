@@ -42,5 +42,7 @@ For detailed instructions on how to configure and use the platform, check out th
 
 ## Developers
 
-For contributing to the development of the platform, or to understand the implementation and how the platform works, check out the [[Software Design and Development|Software-Design-and-Development]] section.
+For contributing to the development of the platform, or to understand the implementation and how the platform works, check out the `Developing the platform` section.
+
+Also, the documentation for the platform's code (Javadocs) are always accessible in [Here](https://edgelab-fhdo.github.io/Edge-Diagnostic-Platform/)
 
