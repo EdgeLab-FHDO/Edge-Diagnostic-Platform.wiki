@@ -88,7 +88,7 @@ Note that:
 
 The platform will start running, and the rest server will be online. First, in other terminal we will do a POST request (In this case using cURL but any other way of doing it also works):
 ```sh
-curl --request POST 'localhost:4567/rest/post_test1' --header 'Content-Type: application/json' --data-raw '{ "name" : "exampleName", "number": 157 }'
+curl --request POST 'localhost:4567/rest/post_test' --header 'Content-Type: application/json' --data-raw '{ "name" : "exampleName", "number": 157 }'
 ```
 >For the requests, we will assume that the platform and the requests tool are in the same computer, in other words, we will make our request to `http://localhost`. If the platform is deployed else where, its IP address should be used.
 
