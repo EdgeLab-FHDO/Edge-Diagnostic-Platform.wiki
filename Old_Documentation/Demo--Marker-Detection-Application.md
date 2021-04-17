@@ -84,8 +84,14 @@ Parameter | Argument | Description | Example
 ---|---|--- |--
 Client ID | -i | The identification name that would be registered to the Master | client13 
 MasterURL | -m | URL of the Master | https://localhost:4567
-Beat Command | -b  | REST End Point for the Client registry in the Master | /client/register
+Register Command | -r | REST End Point for the Client registry in the Master | /client/register
+Heartbeat Command | -b  | REST End Point for sending the Client Heartbeat to the Master | /client/beat
 Get Server Command | -s  | REST End Point for getting the Server from Master | /client/get_node
+Latency Report Command | -l | REST End Point for sending the latency report to the Master | /client/report
+Heartbeat Interval | -v | (Optional) Interval value in ms for sending the Heartbeat to the Master, default value is 1000ms | 2000
+Required Network | -n | Required Network Resource value for matchmaking | 250
+Required Resouce | -e | Required Computing Resouce value for matchmaking | 200
+Location | -o  | Location value resource value for matchmaking | 50
 
 #### Running the sample Server application
 The run script for Server is `server_exe.sh`and it has the following parameters:
@@ -96,8 +102,13 @@ Server ID | -i | The identification name that would be registered to the Master 
 Server IP | -a | Address for that would be given to the Client by Master to establish TCP Connection | edge-app
 Port | -p  | Port that would be given to the Client by Master to establish TCP Connection, this must correspond to the port exposed in `Setup in AdvantEDGE` | 10300
 MasterURL | -m | URL of the Master | https://localhost:4567
-Beat Command | -b  | REST End Point for the Server registry in the Master | /node/register
-Connected | -c  | OPTIONAL connected value of the Server | true
+Register Command | -r | REST End Point for the Server registry in the Master | /client/register
+Heartbeat Command | -b  | REST End Point for sending the Server Heartbeat to the Master | /node/register
+Connected | -c  | (Deprecated) connected value of the Server | true
+Heartbeat Interval | -v | (Optional) Interval value in ms for sending the Heartbeat to the Master, default value is 1000ms | 2000
+Total Network | -n | Network resource value that the server can provide for matchmaking | 250
+Total Resouce | -e | Computing Resouce value that the server can provide for matchmaking | 200
+Location | -o  | Location value resource value for matchmaking | 50
 
 ### Heartbeat Debugging
 You can check if the `Master` received Heartbeat request from its members by adding the following connection to the `Configurations.json`
