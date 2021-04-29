@@ -6,7 +6,7 @@ We've included a sample demo application where we deploy an Aruco Marker Detecti
 2. Dockerize the sample Client and Server application
     - Download and copy the project source files to your Virtual Machine
     - Move the Dockerfile of the application you're building from `src/main/resources/<application_name>` to `src/main/`
-    - Run `docker build --tag meep-docker-registry:30001/<application_name>` and `docker push meep-docker-registry:30001/<application_name>`
+    - Run `docker build --tag meep-docker-registry:30001/<application_name> .` and `docker push meep-docker-registry:30001/<application_name>`
 3. Run AdvantEDGE create a new Scenario and import `marker-detection-test.yaml`
 4. Create new Sandbox and run the previously created Scenario in the newly created sandbox
 5. In another terminal, use ´docker attach´ to check if both applications were working correctly, it is expected that they would return ´404´ error for their heartbeat since we haven't started the `Master` yet
